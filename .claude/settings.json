@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm test *)",
+      "Bash(npm run lint)",
+      "Bash(npx tsc --noEmit)",
+      "Bash(uv run --directory data-pipeline pytest *)",
+      "PowerShell(npm test *)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npx tsc --noEmit)",
+      "PowerShell(uv run --directory data-pipeline pytest *)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./credentials.json)"
+    ]
+  },
+  "enabledPlugins": {
+    "expo@claude-plugins-official": true
+  }
+}

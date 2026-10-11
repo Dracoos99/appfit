@@ -1,0 +1,9 @@
+# LF in every text file, so Prettier does not flag CRLF on Windows.
+* text=auto eol=lf
+
+# Binary files: no line-ending conversion and no text diff.
+*.db binary
+*.png binary
+*.jpg binary
+*.ttf binary
+*.jks binary
