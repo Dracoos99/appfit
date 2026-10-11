@@ -58,7 +58,7 @@ CREATE VIRTUAL TABLE foods_fts USING fts5(
 
 # Same query as src/features/foods/search-demo-repository.ts.
 SEARCH_SQL = """
-SELECT f.name
+SELECT f.id, f.name, f.group_name
 FROM foods_fts
 JOIN foods f ON f.id = foods_fts.rowid
 WHERE foods_fts MATCH ?
@@ -85,7 +85,7 @@ def build_database(path: Path) -> None:
 
 
 def search(conn: sqlite3.Connection, fts_query: str) -> list[str]:
-    return [row[0] for row in conn.execute(SEARCH_SQL, (fts_query,))]
+    return [name for _id, name, _group in conn.execute(SEARCH_SQL, (fts_query,))]
 
 
 def validate(path: Path) -> None:

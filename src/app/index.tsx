@@ -1,6 +1,14 @@
-import { View } from 'react-native';
+import { Stack } from 'expo-router';
+import { useTranslation } from 'react-i18next';
 
-// Placeholder until the search demo screen lands.
+import { FoodSearchDemo } from '@/features/foods/food-search-demo';
+
 export default function IndexScreen() {
-  return <View />;
+  const { t } = useTranslation();
+  return (
+    <>
+      <Stack.Screen options={{ title: t('searchDemo.title') }} />
+      <FoodSearchDemo />
+    </>
+  );
 }
