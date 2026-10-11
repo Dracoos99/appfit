@@ -67,6 +67,8 @@ Alcance, según `02-datos-alimentos.md`:
 
 Notas de la implementación: la fuente es la web de las TPCA, con el PDF como referencia (F1-1 a F1-7 en `01-decisiones.md`). No hace falta una compilación de EAS, porque no hay módulos nativos nuevos. Mientras `tests/golden_tpca.csv` esté vacío, el pipeline solo copia a `assets/db/` con `--skip-golden`; la fase no se cierra sin la muestra.
 
+**Estado (11 de octubre de 2026)**: implementada pero abierta, sin la etiqueta `fase-1`. Por decisión del dueño, se sigue con la fase 2 y las dos pruebas pendientes se hacen antes de empezar la fase 3: la muestra de control de 30 alimentos y la búsqueda en el teléfono (con su tiempo por debajo de 100 ms).
+
 Criterios de aceptación:
 
 - Los conteos coinciden con la fuente: 1 125 alimentos y 1 103 filas de preparaciones antes de consolidar.
