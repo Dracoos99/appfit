@@ -1,0 +1,5 @@
+docs/
+*.md
+data-pipeline/
+assets/
+package-lock.json

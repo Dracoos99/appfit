@@ -10,11 +10,7 @@
       "PowerShell(npx tsc --noEmit)",
       "PowerShell(uv run --directory data-pipeline pytest *)"
     ],
-    "deny": [
-      "Read(./.env)",
-      "Read(./.env.*)",
-      "Read(./credentials.json)"
-    ]
+    "deny": ["Read(./.env)", "Read(./.env.*)", "Read(./credentials.json)"]
   },
   "enabledPlugins": {
     "expo@claude-plugins-official": true
