@@ -41,6 +41,8 @@ Estas pautas vienen de la documentación oficial de Claude Code y son las que m�
 
 En la fase 0 Claude creará `.claude/settings.json`. Esta es la forma que debe tener: permite sin preguntar los comandos de verificación y bloquea la lectura de secretos.
 
+En tu equipo, Claude Code tiene dos terminales: Bash (Git Bash) y PowerShell, que es la principal. Las reglas `Bash(...)` no cubren PowerShell, así que cada comando lleva una regla para cada una. Según la [documentación de permisos](https://code.claude.com/docs/en/permissions), las reglas `Read(...)` de `deny` bloquean las herramientas de lectura de archivos, pero no está documentado que bloqueen un `cat .env` desde la terminal.
+
 ```json
 {
   "permissions": {
@@ -48,7 +50,11 @@ En la fase 0 Claude creará `.claude/settings.json`. Esta es la forma que debe t
       "Bash(npm test *)",
       "Bash(npm run lint)",
       "Bash(npx tsc --noEmit)",
-      "Bash(uv run pytest *)"
+      "Bash(uv run --directory data-pipeline pytest *)",
+      "PowerShell(npm test *)",
+      "PowerShell(npm run lint)",
+      "PowerShell(npx tsc --noEmit)",
+      "PowerShell(uv run --directory data-pipeline pytest *)"
     ],
     "deny": [
       "Read(./.env)",
@@ -92,12 +98,15 @@ docs/01-decisiones.md antes de planificar.
 Objetivo: un proyecto Expo que compile, se instale en mi teléfono Android y
 demuestre que la búsqueda de alimentos funciona sin conexión.
 
-Esta carpeta ya contiene CLAUDE.md, README.md, PROMPTS.md y docs/. Crea el
-proyecto aquí mismo sin borrar ni sobrescribir esos archivos.
+Esta carpeta ya contiene CLAUDE.md, README.md, PROMPTS.md, docs/, la
+estructura de carpetas y el repositorio Git. Crea el proyecto aquí sin borrar
+ni sobrescribir esos archivos, siguiendo la sección "Cómo crear el proyecto en
+esta carpeta" de la fase 0.
 
 Alcance:
 - Proyecto Expo SDK 57 con TypeScript estricto, expo-router, ESLint, Prettier
-  y Jest con jest-expo, en la estructura de carpetas de CLAUDE.md.
+  y Jest con jest-expo, en la estructura de carpetas de CLAUDE.md
+  (pantallas en src/app/).
 - expo-dev-client y dos perfiles en eas.json: "development" para la
   development build y "preview" para generar un APK.
 - Prueba técnica de búsqueda: una base SQLite con 20 nombres de alimentos de
@@ -110,7 +119,9 @@ Alcance:
   propón una opción (por ejemplo una prueba en Python o una dependencia de
   desarrollo de SQLite para Node) y espera mi aprobación.
 - .claude/settings.json con los permisos de la sección "Configuración
-  sugerida" de PROMPTS.md, .gitignore y docs/desarrollo.md con los comandos.
+  sugerida" de PROMPTS.md, .gitattributes, .gitignore y docs/desarrollo.md
+  con los comandos.
+- Las dos variantes de identificador de docs/01-decisiones.md.
 
 Fuera de alcance: datos reales, diseño visual, navegación definitiva y
 cualquier otra pantalla.
@@ -198,9 +209,13 @@ Orden de trabajo:
    crees que un valor del documento está mal, detente y muéstrame el cálculo.
    Un objetivo bloqueado es un resultado con su código de motivo, no una
    excepción.
-3. Crea user.db con Drizzle y sus migraciones (profile, goals con historial,
-   settings), con las columnas de sincronización que indica CLAUDE.md.
-4. Construye el onboarding y la pantalla de perfil y objetivos.
+3. Crea user.db con Drizzle y sus migraciones (profile, goals con historial
+   y copia de los datos de cada cálculo, weight_log, settings), con las
+   columnas de sincronización que indica CLAUDE.md.
+4. Construye el onboarding y la pantalla de perfil y objetivos con el estilo
+   de docs/05-estilos.md, en tema claro y oscuro. Antes, propón cómo convertir
+   docs/estilos/tokens.json en los tokens tipados de src/theme/ y los íconos
+   que hacen falta.
 
 Requisitos de las pantallas:
 - Usa los términos del documento: tasa metabólica basal, gasto energético

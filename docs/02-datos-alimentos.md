@@ -169,13 +169,13 @@ Una tabla `products` con las mismas columnas nutricionales que `foods`, `barcode
 
 ### `user.db` (lectura y escritura, con migraciones)
 
-Todas las tablas llevan `id` UUID, `created_at`, `updated_at` y `deleted_at`.
+Todas las tablas llevan `id` UUID, `created_at`, `updated_at` y `deleted_at`. Esas tres marcas de tiempo van en UTC con formato ISO 8601. El día al que pertenece un registro (del diario, del peso, del agua o de `day_status`) se guarda aparte, como fecha local en texto (`2026-10-11`).
 
 | Tabla | Contenido |
 |---|---|
 | `profile` | Sexo para la fórmula, fecha de nacimiento, estatura, porcentaje de grasa opcional, nivel de actividad |
-| `goals` | Historial de objetivos: tipo, ritmo, calorías, macros, modo de macros, fecha de inicio |
-| `weight_log` | Fecha y peso |
+| `goals` | Historial de objetivos: tipo, ritmo, calorías, macros, modo de macros, fecha de inicio. Cada fila guarda además una copia de los datos con que se calculó (peso, edad, estatura, porcentaje de grasa, nivel de actividad y fórmula), para poder explicar el resultado y comparar después contra el peso actual |
+| `weight_log` | Fecha y peso. Se crea en la fase 2, con el peso del onboarding como primer registro |
 | `diary_entries` | Fecha, comida del día, origen del alimento, clave del alimento, nombre, gramos y copia de los valores nutricionales por 100 g |
 | `day_status` | Fecha y marca de "día completo" |
 | `custom_foods` | Alimentos y productos propios, con `barcode` opcional y las mismas columnas nutricionales |
@@ -192,9 +192,16 @@ Un registro del diario referencia su alimento con dos campos: el origen (`catalo
 
 Al iniciar, la app compara el `catalog_version` de la tabla `meta` del archivo instalado con el del archivo incluido en los assets. Si difieren, vuelve a copiar el archivo desde los assets. Lo mismo para `off.db`. `user.db` nunca se reemplaza.
 
+Lo que esto implica con `expo-sqlite` en el SDK 57, verificado en su documentación y su código:
+
+- `SQLiteProvider` con `assetSource` copia la base desde los assets solo si todavía no existe en el teléfono. Un APK nuevo con otro catálogo **no** reemplaza la copia instalada. La comparación de versiones la hace la app, y cuando difieren fuerza la copia con `forceOverwrite`. Para conocer la versión incluida sin abrir el archivo, el pipeline puede generar una constante de TypeScript junto a los `.db`; se decide en la fase 1.
+- No existe una opción para abrir una base en modo de solo lectura. La app ejecuta `PRAGMA query_only = ON` al abrir `catalog.db` y `off.db`.
+- `useSQLiteContext` devuelve un solo proveedor. Las otras bases se abren con `openDatabaseAsync` después de copiarlas.
+- Metro ya reconoce la extensión `.db` como asset, así que no hace falta configurarlo.
+
 ## 9. Búsqueda
 
-- Índice FTS5 con `tokenize = "unicode61 remove_diacritics 2"`, de modo que "aji" encuentra "ají" y "platano" encuentra "plátano". Efecto secundario conocido: la `ñ` se trata como `n`, así que "ano" coincide con "año".
+- Índice FTS5 con `tokenize = "unicode61 remove_diacritics 2"`, de modo que "aji" encuentra "ají" y "platano" encuentra "plátano". Efecto secundario conocido: la `ñ` se trata como `n`, así que "ano" coincide con "año". La opción `remove_diacritics 2` existe desde SQLite 3.27, y `expo-sqlite` del SDK 57 trae la 3.50.3 con FTS5 activado.
 - Consulta por prefijo: cada palabra escrita se convierte en `"palabra"*` y se combinan con Y lógico. La entrada del usuario se limpia antes de pasarla a `MATCH`. Esa conversión es una función pura con sus propias pruebas.
 - La búsqueda consulta cada origen por separado y combina los resultados en TypeScript en este orden: alimentos propios, recientes y frecuentes del usuario; recetas estándar; resto del catálogo; productos de Open Food Facts. Dentro de cada bloque se ordena por la relevancia de FTS5.
 - Alias iniciales para nombres regionales: palta y aguacate, camote y batata, choclo y maíz, betarraga y remolacha, cebiche y ceviche, culantro y cilantro, kion y jengibre, vainita y judía verde, arveja y guisante, maní y cacahuate, frejol y frijol.
@@ -218,6 +225,8 @@ data-pipeline/
 ```
 
 El pipeline genera los archivos en `out/` y, si todas las validaciones pasan, los copia a `assets/db/` en la raíz del proyecto. Los dos `.db` de `assets/db/` se versionan en git, para que la app compile sin tener que ejecutar el pipeline.
+
+Los `source_id` de los alimentos propios (`source = 'curated'`) llevan siempre un prefijo que indica su tipo, como `dish-lomo-saltado` o `prod-7750000000000`. Así nunca coinciden con un código de las TPCA (`A12`, `SE25`), y las columnas de `curated/` que solo guardan `source_id` no son ambiguas. El pipeline falla si encuentra un `source_id` propio sin prefijo.
 
 Archivos de `curated/`. Todos llevan una columna `source` obligatoria, y el pipeline falla si está vacía:
 

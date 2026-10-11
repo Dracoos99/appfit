@@ -33,25 +33,27 @@ Alternativas y cuándo convendrían:
 
 | Pieza | Elección | Nota |
 |---|---|---|
-| Base | `expo` 57 (React Native 0.86, React 19.2) | La Nueva Arquitectura es obligatoria desde SDK 55 |
-| Navegación | `expo-router` | Viene en la plantilla por defecto |
-| Base de datos | `expo-sqlite` | FTS5 activado por defecto; permite abrir una base precargada desde los assets |
-| ORM | `drizzle-orm` 0.45.x + `drizzle-kit` | Para la base del usuario y sus migraciones. La versión 1.0 sigue en RC |
+| Base | `expo` 57 (React Native 0.86.3, React 19.2.3), fijado con `@sdk-57` | La Nueva Arquitectura es obligatoria desde el SDK 55. El SDK 58 está en beta: se migra entre dos fases, cuando sea estable y las librerías del plan lo soporten |
+| Navegación | `expo-router` | Pantallas en `src/app/`, como en la plantilla del SDK 57, con el alias `@/` apuntando a `src/` |
+| Base de datos | `expo-sqlite` | Trae FTS5 y SQLite 3.50.3. Abre una base precargada desde los assets con `SQLiteProvider` y `assetSource`. Ver la sección 8 de `02-datos-alimentos.md` |
+| ORM | `drizzle-orm` 0.45.x + `drizzle-kit` 0.31.x | Para la base del usuario y sus migraciones. No usar la 1.0 RC ni `expo-sqlite@next` (que es del SDK 58), aunque la documentación de Drizzle los indique. Ninguna migración puede quedar vacía, porque un bloque vacío hace caer la app |
 | Búsqueda | FTS5 con SQL directo | Drizzle no documenta tablas virtuales FTS5 |
-| Estado de interfaz | `zustand` | Los datos se leen de SQLite con consultas reactivas |
-| Formularios | `react-hook-form` + `zod` | Validación de perfil y de alimentos propios |
-| Estilos | `nativewind` 4.2.x (Tailwind 3) | Ver decisión abierta A2 |
-| Gráficos | `victory-native` (Skia) | Alternativa más simple: `react-native-gifted-charts` |
-| Escáner | `expo-camera` (`CameraView`) | Lee EAN-13, EAN-8 y UPC |
-| Recordatorios | `expo-notifications` | Notificaciones locales programadas |
-| Respaldo | `expo-file-system`, `expo-sharing` y `expo-document-picker` | Respaldo en JSON, restauración y exportación a CSV |
-| Fechas | `date-fns` | |
-| Textos | `i18next` + `react-i18next` | Español de Perú como único idioma al inicio |
-| Pruebas | `jest-expo` + React Native Testing Library | Maestro para pruebas de extremo a extremo más adelante |
-| Calidad | ESLint (`eslint-config-expo`) + Prettier | `npx expo lint` genera la configuración |
+| Estado de interfaz | `zustand` | Los datos se leen de SQLite con consultas reactivas. `useLiveQuery` de Drizzle exige abrir la base con `enableChangeListener` y solo observa la tabla principal de la consulta |
+| Formularios | `react-hook-form` 7 + `zod` 4 + `@hookform/resolvers` 5 | Validación de perfil y de alimentos propios |
+| Estilos | `StyleSheet` de React Native con tokens tipados | Decisión A2. Sin librerías de estilos. Ver `05-estilos.md` |
+| Gráficos | `victory-native` 42.x (Skia 2) | Quedarse en la 42 mientras se use el SDK 57: la siguiente versión pasa a Skia 3. Alternativa más simple: `react-native-gifted-charts` |
+| Diseño | Estilo de la guía "Instrumento Sereno", con tema claro y oscuro | Ver `05-estilos.md` |
+| Íconos | Propios, como componentes TypeScript dibujados con `react-native-svg` | Viene en el SDK 57 (15.15.4) y no necesita otra herramienta. Se propone formalmente en la fase 2 |
+| Escáner | `expo-camera` (`CameraView`) | Lee EAN-13, EAN-8, UPC-A y UPC-E con ML Kit, sin conexión |
+| Recordatorios | `expo-notifications` | Notificaciones locales programadas. Sin alarma exacta pueden llegar hasta una hora tarde: se decide en la fase 5 |
+| Respaldo | `expo-file-system`, `expo-sharing` y `expo-document-picker` | Respaldo en JSON, restauración y exportación a CSV. La API nueva de `expo-file-system` (`File`, `Directory`) incluye `File.pickFileAsync`, que podría reemplazar a `expo-document-picker` |
+| Fechas | `date-fns` 4 con el locale `es` | No existe un locale `es-PE` |
+| Textos | `i18next` + `react-i18next` | Español de Perú como único idioma al inicio. Hermes no trae `Intl.PluralRules`: en la fase 0 se decide entre un polyfill o limitarse a singular y plural, que basta para el español |
+| Pruebas | `jest-expo` ~57 con `jest@^29.7.0` + React Native Testing Library 14 | Fijar Jest 29, porque `npx expo install jest` instala la 30. La biblioteca 14 es asíncrona y necesita `test-renderer@~1.2.0`. Maestro para pruebas de extremo a extremo más adelante |
+| Calidad | ESLint 9 (`eslint-config-expo`) + Prettier | `npx expo lint` genera la configuración. Prettier se integra con `eslint-plugin-prettier` |
 | Pipeline de datos | Python 3.12+ con `uv`, `pandas`, `duckdb` | Carpeta separada dentro del mismo repositorio |
 
-Regla práctica: instala los paquetes de Expo con `npx expo install <paquete>`, que elige la versión compatible con el SDK. Instalar la última versión de npm de Reanimated, Skia o gesture-handler rompe la compatibilidad.
+Regla práctica: instala los paquetes de Expo con `npx expo install <paquete>`, que elige la versión compatible con el SDK. Instalar la última versión de npm de Reanimated, Skia o gesture-handler rompe la compatibilidad. Los números de versión de esta tabla se verificaron el 11 de octubre de 2026 contra `bundledNativeModules.json` de `expo@57.0.27` y el registro de npm.
 
 ### Fuera del alcance inicial
 
@@ -82,20 +84,26 @@ Consecuencia importante: cada registro del diario guarda una **copia de los valo
 ## 4. Compilación y distribución
 
 - **Development build desde el primer día**, no Expo Go. Varias librerías previstas (Health Connect, widgets) no funcionan en Expo Go, y Expo lo desaconseja para proyectos reales.
-- **APK con EAS Build**: perfil `preview` con `"android": { "buildType": "apk" }` y el comando `eas build -p android --profile preview`. El plan gratuito da 15 compilaciones de Android al mes con cola de baja prioridad. Los cambios que solo tocan JavaScript no necesitan compilar de nuevo.
-- **Alternativa local**: `npx expo prebuild` y luego Gradle (`:app:assembleRelease`) con Android Studio y JDK 17. Tu computadora usa Windows, y `eas build --local` no tiene soporte oficial en ese sistema, así que la vía local es Gradle directo.
+- **APK con EAS Build en la nube** (decisión A3): perfil `preview` con `"android": { "buildType": "apk" }` y el comando `eas build -p android --profile preview`. El plan gratuito da 15 compilaciones de Android al mes, de a una por vez, en una cola de baja prioridad que en horas pico puede pasar de 90 minutos. Los cambios que solo tocan JavaScript no necesitan compilar de nuevo.
+- **Alternativa local, si la cuota o la cola se vuelven un problema**: `npx expo run:android --variant release` con Android Studio, JDK 17 y el SDK de Android 36. `eas build --local` no tiene soporte oficial en Windows. Antes de compilar en local hay que mover el proyecto a una ruta sin espacios, porque la guía de Reanimated advierte que con espacios la compilación puede fallar.
 - **Firma**: respalda el keystore (`eas credentials`). Un APK firmado con otra clave no se instala encima del anterior y obliga a desinstalar, con pérdida de datos.
+- **Dos variantes en el mismo teléfono**: la development build usa el identificador `com.jeijei.appfit.dev` y el APK de uso diario `com.jeijei.appfit`. Así conviven sin reemplazarse, y los datos reales del APK no se pierden mientras se desarrolla. Es importante porque el respaldo llega recién en la fase 5.
+- **Módulos nativos y cuota**: un módulo nativo es una librería con código Android propio (`expo-sqlite`, `expo-camera`, la de SVG, Skia). Agregar uno obliga a compilar de nuevo la development build; cambiar solo JavaScript no. Conviene agrupar los módulos nativos de cada fase para compilar pocas veces.
 
 ## 5. Idioma y convenciones
 
 - Interfaz en español de Perú, con los textos en archivos de traducción.
+- Números con el formato de Perú (`es-PE`): punto decimal y coma para los miles, como en "79.5 kg" y "1,234.5 kcal". Los campos numéricos aceptan coma o punto como separador decimal, porque el teclado de Android muestra uno u otro según el idioma del teléfono.
 - Código, nombres de tablas y commits en inglés. Documentación del proyecto en español.
 - Unidades internas: gramos, mililitros, kilocalorías, kilogramos y centímetros. Valores nutricionales siempre por 100 g o 100 ml, más una tabla de porciones.
+- Fechas: el día de un registro (diario, peso, agua, día completo) se guarda como fecha local en texto, `2026-10-11`. Las marcas de tiempo (`created_at`, `updated_at`, `deleted_at`) se guardan en UTC con formato ISO 8601. Así, un registro hecho a las 11 p. m. en Lima no pasa al día siguiente.
+- Fines de línea: un `.gitattributes` fija LF en los archivos de texto y marca los `.db` como binarios. Sin él, Git en Windows convierte los archivos a CRLF y Prettier marca error en cada línea.
 
 ## 6. Salud, seguridad y privacidad
 
 - La app da estimaciones, no consejo médico. Se muestra un aviso en el onboarding y en la pantalla de objetivos.
-- Límites de seguridad en el cálculo: mínimo de calorías, tope de déficit, bloqueo del déficit con bajo peso y solo mantenimiento para menores de 18 años. El detalle está en `03-motor-calculo.md`.
+- La app es solo para adultos: el perfil exige 18 años o más.
+- Límites de seguridad en el cálculo: mínimo de calorías, tope de déficit, bloqueo del déficit con bajo peso y solo mantenimiento para menores de 18 años, que se mantiene en el motor como protección. El detalle está en `03-motor-calculo.md`.
 - Mientras todo sea local, los datos no salen del teléfono. Al llegar a la etapa con cuentas, los datos de peso y alimentación son datos de salud y por tanto sensibles bajo la Ley 29733 de Protección de Datos Personales. Antes de esa fase hay que revisar el reglamento vigente, redactar la política de privacidad y pedir consentimiento explícito.
 - La clave de cualquier API de IA nunca va dentro del APK: se guarda en una función del servidor.
 
@@ -109,18 +117,26 @@ Consecuencia importante: cada registro del diario guarda una **copia de los valo
 | Cronometer | Escáner de código de barras gratuito y detalle de micronutrientes |
 | MyFitnessPal, Lose It!, Yazio, FatSecret | Flujo de registro rápido. Varias cobran por el escáner y el registro por foto |
 
-## Decisiones abiertas
+## Decisiones del arranque
 
-Resuélvelas antes del primer prompt. Cada una tiene un valor por defecto que se usará si no decides otra cosa.
+Resueltas el 11 de octubre de 2026, en la revisión del plan previa a la fase 0.
 
-| # | Decisión | Por defecto | Qué cambia |
+| # | Decisión | Resultado | Motivo o consecuencia |
 |---|---|---|---|
-| A1 | Nombre de la app e identificador del paquete | `app-calorias`, `com.jose.appcalorias` | El identificador no se puede cambiar sin reinstalar |
-| A2 | Kit de interfaz | NativeWind (diseño propio con Tailwind) | React Native Paper da componentes Material ya hechos y avanza más rápido, con un aspecto menos propio |
-| A3 | Compilar en la nube o en local | EAS Build en la nube | La vía local exige instalar Android Studio y JDK 17, pero no tiene cuota mensual |
-| A4 | Teléfono de pruebas | Un Android físico con depuración USB | Sin teléfono hay que usar el emulador de Android Studio |
-| A5 | Escribir al INS/CENAN para confirmar la reutilización de datos | Sí, antes de compartir el APK con otras personas | Ver `02-datos-alimentos.md`, sección de licencias |
+| A1 | Nombre e identificador | Nombre visible "AppFit", slug `appfit`, identificador `com.jeijei.appfit`. La development build usa `com.jeijei.appfit.dev` | El identificador no se puede cambiar sin reinstalar. El nombre visible sí |
+| A2 | Kit de interfaz | `StyleSheet` de React Native con tokens tipados, sin librerías de estilos | NativeWind 4.2.7 tiene un error abierto con React Native 0.86 en el estado presionado, y su versión 5 sigue en RC. `StyleSheet` es la API propia de React Native y lo que recomienda la guía de estilos. React Native Paper impone Material Design |
+| A3 | Compilar en la nube o en local | EAS Build en la nube | Sin instalar Android Studio. La vía local queda como alternativa (sección 4) |
+| A4 | Teléfono de pruebas | Un Android físico con depuración USB | Falta anotar el modelo y la versión de Android, que importan para los recordatorios y el formato de números |
+| A5 | Escribir al INS/CENAN | Sí, antes de compartir el APK con otras personas | Requisito de la lista "Antes de compartir el APK" de la fase 5 |
 | A6 | Comidas del día | Desayuno, almuerzo, cena y snacks, editables | Solo afecta a la pantalla del diario |
+| A7 | SDK | Expo SDK 57, fijado con `@sdk-57` | El 58 está en beta. Se migra entre fases cuando sea estable |
+| A8 | Ubicación de las pantallas | `src/app/`, con todo el código bajo `src/` | Igual que la plantilla del SDK 57 y las skills de Expo |
+| A9 | Edad mínima | 18 años | La ecuación de Mifflin-St Jeor se desarrolló con personas de 19 a 78 años |
+| A10 | Formato de números | El de Perú (`es-PE`) | Ver sección 5 |
+| A11 | Tema | Claro y oscuro, con la opción "Automática" por defecto | Ver `05-estilos.md` |
+| A12 | Íconos | Propios, con la gramática de la guía de estilos | Ver `05-estilos.md` |
+
+Las fechas locales en texto, el `.gitattributes`, las dos variantes de identificador, el `weight_log` desde la fase 2 y los prefijos de `curated/` también se acordaron en el arranque y están en sus secciones.
 
 ## Fuentes
 
@@ -135,6 +151,16 @@ Resuélvelas antes del primer prompt. Cada una tiene un valor por defecto que se
 - [Precios de Expo EAS](https://expo.dev/pricing)
 - [Plugin y habilidades de Expo para Claude Code](https://docs.expo.dev/skills/)
 - [NativeWind: instalación](https://www.nativewind.dev/docs/getting-started/installation)
+- [Expo Router: carpeta src](https://docs.expo.dev/router/reference/src-directory/)
+- [Expo: Nueva Arquitectura](https://docs.expo.dev/guides/new-architecture/)
+- [Expo SDK 58 beta](https://expo.dev/changelog/sdk-58-beta)
+- [expo-sqlite en el SDK 57](https://docs.expo.dev/versions/v57.0.0/sdk/sqlite/)
+- [expo-notifications en el SDK 57](https://docs.expo.dev/versions/v57.0.0/sdk/notifications/)
+- [Expo: pruebas unitarias](https://docs.expo.dev/develop/unit-testing/)
+- [Expo: ESLint y Prettier](https://docs.expo.dev/guides/using-eslint/)
+- [React Native Testing Library: migración a la v14](https://oss.callstack.com/react-native-testing-library/docs/start/migration-v14)
+- [Hermes: APIs de Intl](https://github.com/facebook/hermes/blob/main/doc/IntlAPIs.md)
+- [Reanimated: compilar en Windows](https://docs.swmansion.com/react-native-reanimated/docs/guides/building-on-windows)
 - [Precios de Supabase](https://supabase.com/pricing)
 - [Búsqueda de texto en Firestore](https://firebase.google.com/docs/firestore/solutions/search)
 - [react-native-health-connect](https://matinzd.github.io/react-native-health-connect/docs/get-started)

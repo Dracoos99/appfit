@@ -1,6 +1,6 @@
 # 05 · Estilos de la interfaz
 
-La referencia visual de la app es el sistema de diseño "Instrumento Sereno", del dueño del proyecto. Este documento indica dónde está la copia, qué se aplica tal cual, qué se adapta a Android con React Native y qué falta decidir.
+La referencia visual de la app es el sistema de diseño "Instrumento Sereno", que el dueño del proyecto creó para otro proyecto. Aquí se usa **solo por su estilo**: color, tipografía, espaciado, forma, profundidad, estados, movimiento, voz y accesibilidad. Su contenido propio (el nombre del sistema, los íconos, los ejemplos y las referencias a ese otro proyecto) no forma parte de esta app. Este documento indica dónde está la copia, qué se aplica, qué se adapta a Android con React Native y qué se decidió.
 
 ## Origen
 
@@ -15,7 +15,7 @@ La referencia visual de la app es el sistema de diseño "Instrumento Sereno", de
 | `02-plataformas.md` | Cómo aplicarlo en web, Tailwind, iOS, Android, Flutter y React Native |
 | `03-fuentes-y-referencias.md` | Tipografías, licencias y referencias de diseño |
 | `tokens.json` | Todos los valores: 63 colores en tema claro y oscuro, escala tipográfica, espacios, radios, sombras, duraciones y curvas |
-| `iconos.md` | Familia de íconos y sus tamaños |
+| `iconos.md` | Gramática y tamaños de los íconos. La lista de íconos es del otro proyecto y no se usa |
 | `componentes/*.md` | Guía de cada componente: cuándo usarlo, medidas, estados y lo que no se hace |
 | `componentes/bundle.css` | Implementación web de los componentes. Sirve para consultar medidas exactas, no se usa en la app |
 
@@ -38,23 +38,25 @@ No se copiaron los archivos de fuentes `.woff2`, que React Native no usa en Andr
 | Sombras | `box-shadow` doble | React Native admite `boxShadow` con la Nueva Arquitectura, lo que permitiría usar los mismos valores. Si no funciona, `elevation` 2 en reposo y 8 en lo flotante, según `02-plataformas.md`. Se comprueba al implementar |
 | Vidrio (`TabBar`, `GlassFigure`) | Desenfoque de 14 a 20 px | Hay que comprobar el desenfoque en Android. La guía ya define la versión sólida, que es la opción segura |
 | Reducir movimiento | `prefers-reduced-motion` | El ajuste de accesibilidad de Android, leído desde React Native |
-| Tema oscuro | `@media` y `data-theme` | `useColorScheme()`. La forma depende de la decisión abierta A2 |
+| Tema oscuro | `@media` y `data-theme` | Un hook `useTheme()` en `src/theme/` elige los tokens según la preferencia guardada en `settings` y, en "Automática", según `useColorScheme()` |
 | Gráficos | SVG propio, sin librería | `01-decisiones.md` prevé `victory-native`. Las reglas 46 a 51 se aplican sea cual sea la librería |
 | Mouse, columna lateral, píldora de tableta, `localStorage` | Sí | No aplican: la app es solo para teléfono |
 
-## Relación con las decisiones abiertas
+## Cómo se escriben los estilos (decisión A2)
 
-- **A2, kit de interfaz.** `02-plataformas.md` trae una configuración de Tailwind 3 que apunta a variables, y NativeWind 4.2 usa Tailwind 3, así que encaja con la opción por defecto. React Native Paper trae el aspecto de Material Design, que habría que reemplazar casi por completo para seguir esta guía.
+Con `StyleSheet` de React Native y tokens tipados, sin librerías de estilos. Es lo que la propia guía indica para React Native en `02-plataformas.md`: exportar los tokens a un objeto y elegir el tema con `useColorScheme()`. Se descartó NativeWind, a pesar de que la guía trae su configuración de Tailwind, porque la 4.2.7 tiene un error abierto con React Native 0.86 en el estado presionado y su versión 5 sigue en RC. React Native Paper impone Material Design.
 
-## Pendiente de decidir
+La configuración de Tailwind de `02-plataformas.md` y `componentes/bundle.css` quedan solo como referencia de valores.
 
-1. **Formato de los números.** La guía escribe con coma decimal y espacio para los miles ("1,3", "1 166 ms"). El formato `es-PE` de JavaScript usa punto decimal y coma para los miles ("79.5 kg", "1,234.5 kcal"). Hay que elegir uno y usarlo en toda la app.
-2. **Tema oscuro en la primera versión.** La guía define los dos temas y el selector "Automática", "Clara" y "Oscura". Si los componentes solo leen tokens, el tema oscuro cuesta poco de construir, pero cada pantalla hay que probarla dos veces.
-3. **Íconos.** La familia del sistema tiene 32 íconos de trazo y le faltan varios que esta app necesita, como buscar, escáner, balanza, agua, cámara y calendario. La guía recomienda Lucide para los que falten. En React Native sería `lucide-react-native`, una dependencia nueva que se propone al construir la primera pantalla.
+## Decisiones tomadas en el arranque
+
+1. **Formato de los números: el de Perú (`es-PE`).** Punto decimal y coma para los miles: "79.5 kg", "1,234.5 kcal". Reemplaza la regla de la guía que escribe "1,3" y "1 166 ms". Se mantiene el resto de esa regla: cifras tabulares y la unidad separada por un espacio.
+2. **Tema claro y oscuro desde la primera pantalla.** La persona elige entre "Automática" (sigue al teléfono, por defecto), "Clara" y "Oscura". Los componentes solo leen tokens, así que cada pantalla se prueba en los dos temas.
+3. **Íconos propios.** No se usan los 32 íconos de la guía, que pertenecen al otro proyecto, ni Lucide. Los íconos de la app se crean para ella con la gramática de la guía: cuadrícula de 24 × 24, trazo de 2 px, extremos y uniones redondeados, sin relleno y con el color del texto. Se crean a medida que una pantalla los necesita, empezando en la fase 2. La librería para dibujarlos se propone en ese momento.
 
 ## Cómo se usa durante el desarrollo
 
 - Se aplica desde la primera pantalla definitiva (fase 2). La pantalla de prueba de la fase 0 no lo necesita.
 - Toda tarea de interfaz lee este documento, `estilos/README.md` y la guía de los componentes que use.
-- Los valores salen de `estilos/tokens.json`. La forma de llevarlos al código se define junto con A2.
+- Los valores salen de `estilos/tokens.json` y se convierten en un objeto TypeScript tipado en `src/theme/`, con los dos temas. Cómo se hace la conversión (`rem` a números, los alias como `{color-sheet}`, las sombras) se diseña en la fase 2. Ningún componente escribe un valor a mano.
 - Antes de dar por terminada una pantalla, se revisa contra las reglas de `estilos/01-reglas.md` que aplican en Android.

@@ -22,7 +22,7 @@ Las fórmulas y los rangos citados provienen de las fuentes listadas al final. L
 | Dato | Unidad | Validación |
 |---|---|---|
 | Sexo para la fórmula | masculino o femenino | Obligatorio siempre, porque el piso de calorías depende de él |
-| Fecha de nacimiento | fecha | La edad se toma en años cumplidos a la fecha del cálculo |
+| Fecha de nacimiento | fecha | La edad se toma en años cumplidos a la fecha del cálculo. Mínimo 18 años: la app es solo para adultos |
 | Estatura | cm | 120 a 230 |
 | Peso | kg | 30 a 300 |
 | Porcentaje de grasa corporal | % | Opcional, de 3 a 60 |
@@ -100,6 +100,7 @@ Se aplican en este orden después de calcular el objetivo.
 | 6 | Objetivo por debajo de la TMB | Todos | Nota informativa, sin bloqueo |
 
 - **Bloqueado** significa que el motor no devuelve un objetivo: devuelve un resultado de tipo bloqueo con el código del motivo, y la pantalla ofrece las alternativas permitidas.
+- El formulario no acepta perfiles de menores de 18 años. La regla 1 se mantiene en el motor como protección por si un dato llega sin pasar por el formulario, por ejemplo desde un respaldo restaurado.
 - Si el GET ya está por debajo del piso (regla 4), el objetivo queda igual al GET, es decir, mantenimiento, y la app explica que no hay margen para un déficit seguro.
 - Cuando un límite modifica el objetivo, la app lo dice y muestra el **ritmo real estimado** en lugar del solicitado: `ritmo real (kg/semana) = (GET − objetivo) × 7 / 7700`.
 - Los pisos de 1 200 y 1 500 kcal son una decisión de diseño conservadora dentro de los rangos de las guías del NHLBI para dietas bajas en calorías. Esas guías recomiendan perder de 1 a 2 libras por semana con una reducción de 500 a 1 000 kcal al día, y no usar de forma rutinaria dietas de menos de 800 kcal.
@@ -185,7 +186,7 @@ Qué comprueba cada caso:
 - **H**: recomposición al 90 % del GET. El peso de referencia es 68.06 kg.
 - **I**: el GET (1 111.8 kcal) ya está por debajo del piso de 1 200, así que el objetivo es el GET y el ritmo real es cero.
 
-Casos adicionales que las pruebas deben cubrir: valores fuera de rango en cada entrada, edad menor de 18 con cada objetivo, superávit que supera el tope del 20 %, porcentajes que no suman 100 y una configuración que deja los carbohidratos en negativo.
+Casos adicionales que las pruebas deben cubrir: valores fuera de rango en cada entrada, edad menor de 18 con cada objetivo en el motor (regla 1) y en la validación del formulario (rechazo), superávit que supera el tope del 20 %, porcentajes que no suman 100 y una configuración que deja los carbohidratos en negativo.
 
 ## 9. Tendencia de peso
 

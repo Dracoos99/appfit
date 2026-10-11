@@ -20,14 +20,15 @@ Fecha de la investigación: 11 de octubre de 2026. Las versiones, precios y lím
 ## Cómo usarlo
 
 1. Crea la carpeta del proyecto (por ejemplo `app-calorias`) y copia dentro todo este kit, respetando la estructura (`CLAUDE.md` en la raíz, la carpeta `docs/` al lado).
-2. Lee `docs/01-decisiones.md` y resuelve la sección "Decisiones abiertas". Son pocas y cambian lo que Claude Code va a construir.
+2. Lee `docs/01-decisiones.md`. Las decisiones abiertas ya se resolvieron en el arranque, el 11 de octubre de 2026, y están en la sección "Decisiones del arranque".
 3. Sigue la sección "Antes del primer prompt" de `PROMPTS.md` para dejar listo el entorno.
 4. Abre la carpeta en VS Code, inicia Claude Code y usa los prompts en orden, una fase por sesión.
 
 ## Resumen de lo decidido
 
 - **Producto**: app Android (APK) local y sin cuentas en la primera versión, pensada para abrirse después a tus cercanos y a un público más amplio.
-- **Stack**: React Native con Expo (TypeScript), SQLite en el dispositivo con búsqueda de texto completo, y un pipeline de datos en Python que genera la base de alimentos.
+- **App**: AppFit (`com.jeijei.appfit`), solo para adultos, con números en formato de Perú y tema claro y oscuro.
+- **Stack**: React Native con Expo SDK 57 (TypeScript), estilos con `StyleSheet` y tokens tipados, SQLite en el dispositivo con búsqueda de texto completo, y un pipeline de datos en Python que genera la base de alimentos. El APK se compila con EAS en la nube.
 - **Datos**: Tablas Peruanas de Composición de Alimentos del INS/CENAN (edición 2025) como base, Open Food Facts para códigos de barras y USDA para completar nutrientes faltantes.
 - **Cálculo**: Mifflin-St Jeor o Katch-McArdle para la tasa metabólica basal, factor de actividad para el gasto total, objetivo por ritmo semanal, proteína por kilo de peso, grasa como porcentaje de las calorías y carbohidratos como el resto.
 - **Orden de trabajo**: cimientos, datos, motor de cálculo, diario, código de barras, seguimiento y recetas. Después, gasto adaptativo, cuentas y sincronización, IA y publicación.

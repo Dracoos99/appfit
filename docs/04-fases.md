@@ -22,7 +22,7 @@ Cada fase termina en algo que se puede probar en el teléfono o ejecutar en la t
 | Progreso | Peso con tendencia, calorías y macros por semana, adherencia |
 | Recetas | Recetas propias y recetas estándar |
 | Perfil y objetivos | Datos, objetivo actual, macros y su historial |
-| Ajustes | Recordatorios, respaldo y restauración, comidas del día, "Acerca de" con las atribuciones |
+| Ajustes | Recordatorios, respaldo y restauración, comidas del día, apariencia (automática, clara u oscura), "Acerca de" con las atribuciones |
 
 ## Fase 0 · Cimientos
 
@@ -34,7 +34,17 @@ Alcance:
 - Perfiles de EAS `development` (development build) y `preview` (APK).
 - Development build instalada en el teléfono o en el emulador.
 - Prueba técnica de búsqueda: una base SQLite precargada con 20 nombres de alimentos de ejemplo, sin valores nutricionales, incluida en los assets y con índice FTS5.
-- Estructura de carpetas, configuración de Claude Code (`.claude/settings.json`), `docs/desarrollo.md` con los comandos y Git.
+- Configuración de Claude Code (`.claude/settings.json`), `.gitattributes`, `.gitignore` y `docs/desarrollo.md` con los comandos. La estructura de carpetas y el repositorio Git ya existen desde el arranque.
+- Dos variantes en `app.config.ts`: la development build con el identificador `com.jeijei.appfit.dev` y el APK con `com.jeijei.appfit`, nombre visible "AppFit" y slug `appfit`.
+- Textos de la pantalla de prueba en `src/i18n/`. Al instalar i18next se decide cómo resolver la falta de `Intl.PluralRules` en Hermes (ver `01-decisiones.md`).
+
+Cómo crear el proyecto en esta carpeta, según lo verificado en el arranque:
+
+- `create-expo-app` se niega a crear el proyecto en una carpeta que ya tiene archivos, y además no acepta nombres de carpeta con espacios. El proyecto se genera en una carpeta hermana con nombre válido, por ejemplo `npx create-expo-app@latest fit-tmp --template default@sdk-57`, y se fusiona a mano con esta. Hay que fijar `@sdk-57`, porque en cuanto salga el SDK 58 la herramienta lo elegiría por defecto.
+- No se copia `scripts/reset-project.js`: mueve o borra `src/` y eliminaría la estructura del proyecto.
+- La plantilla trae pantallas y componentes de ejemplo (`src/app/explore.tsx`, `src/components/`, `src/constants/theme.ts`, `src/hooks/`) y dependencias que la app no usa (`@expo/ui`, `expo-glass-effect`, `expo-symbols`). En el plan de la fase se propone qué se conserva.
+- `create-expo-app` genera un `AGENTS.md` y, al detectar Claude Code, un `.claude/settings.json` que activa el plugin de Expo. Se fusionan con la configuración de la sección "Configuración sugerida" de `PROMPTS.md`.
+- Jest se fija en `^29.7.0` y React Native Testing Library 14 con `test-renderer@~1.2.0`.
 
 Criterios de aceptación:
 
@@ -53,6 +63,7 @@ Alcance, según `02-datos-alimentos.md`:
 - Archivos curados iniciales: `aliases.csv` con los alias del documento y la plantilla vacía de `servings.csv`.
 - Reporte de calidad.
 - La pantalla de búsqueda de la fase 0 lee el catálogo real.
+- La copia de `catalog.db` y `off.db` desde los assets, con la comparación de versiones y la solo lectura que describe la sección 8 de `02-datos-alimentos.md`.
 
 Criterios de aceptación:
 
@@ -70,15 +81,18 @@ Criterios de aceptación:
 Alcance, según las secciones 1 a 8 de `03-motor-calculo.md`:
 
 - Módulo de cálculo puro con pruebas.
-- `user.db` con migraciones: `profile`, `goals` y `settings`.
-- Onboarding y pantalla de perfil y objetivos, con los tres modos de macros.
+- `user.db` con migraciones: `profile`, `goals` (con la copia de los datos usados en cada cálculo), `weight_log` y `settings`. El peso del onboarding es el primer registro de `weight_log`.
+- Onboarding y pantalla de perfil y objetivos, con los tres modos de macros. El formulario rechaza menores de 18 años y acepta coma o punto como separador decimal.
 - Avisos de seguridad y texto de descargo.
+- Las primeras pantallas con el estilo de `05-estilos.md`, en tema claro y oscuro. La preferencia de apariencia (automática, clara u oscura) se guarda en `settings`.
+- Los íconos propios que necesiten estas pantallas.
 
 Criterios de aceptación:
 
 - Los nueve casos de prueba del documento pasan dentro de la tolerancia.
 - Cuando un límite de seguridad modifica el objetivo, la pantalla lo explica y muestra el ritmo real.
 - Cambiar el objetivo guarda un registro nuevo en el historial sin borrar el anterior.
+- En el teléfono, las cifras se ven con el formato de Perú, por ejemplo "1,234.5". Se comprueba a mano, porque Jest usa el ICU de Node y no el de Android.
 
 Esta fase no depende de la fase 1 y puede hacerse antes o en paralelo.
 
@@ -96,6 +110,11 @@ Alcance:
 - Marca de "día completo".
 - Editar y eliminar registros.
 - Tablas nuevas en `user.db`: `diary_entries`, `day_status`, `custom_foods` y `favorites`.
+
+Decisiones que se toman al planificar esta fase:
+
+- Cómo se registran los alimentos y productos por 100 ml, si el diario y las porciones solo guardan gramos.
+- Cómo se guarda un ingreso rápido, que no tiene alimento ni gramos, en una tabla que copia los valores por 100 g.
 
 Criterios de aceptación:
 
@@ -131,11 +150,11 @@ Criterios de aceptación:
 
 Alcance:
 
-- Registro de peso con la tendencia suavizada de la sección 9 de `03-motor-calculo.md` y su gráfico.
+- Pantalla de registro de peso con la tendencia suavizada de la sección 9 de `03-motor-calculo.md` y su gráfico. La tabla `weight_log` existe desde la fase 2.
 - Gráficos semanales de calorías y macros.
 - Adherencia: porcentaje de días marcados como completos cuya energía quedó dentro del ±10 % del objetivo.
 - Registro de agua.
-- Recordatorios locales para registrar comidas y pesarse.
+- Recordatorios locales para registrar comidas y pesarse. Sin alarma exacta pueden llegar hasta una hora tarde, y la alarma exacta exige que la persona active "Alarmas y recordatorios" en los ajustes de Android. Se elige al planificar la fase.
 - Respaldo a un archivo JSON con número de versión del esquema, y restauración desde un archivo elegido con `expo-document-picker`.
 - Exportación a CSV del diario, con una fila por registro.
 - Sugerencia de recalcular el objetivo cuando el peso cambia más de un 2 % desde el último cálculo.

@@ -2,13 +2,13 @@
 
 App Android para calcular objetivos de calorías y macronutrientes y registrar comidas, con un catálogo de alimentos, productos y platos peruanos. Es un proyecto personal de aprendizaje: el dueño conoce TypeScript y Python y está aprendiendo React Native. Por eso, cuando propongas una decisión que no sea evidente, explícala.
 
-Responde en español. Código, nombres de tablas y commits en inglés. Textos de la interfaz en español de Perú, siempre en los archivos de traducción.
+Responde en español. Código, nombres de tablas y commits en inglés. Textos de la interfaz en español de Perú, siempre en los archivos de traducción. Números con el formato de Perú (`es-PE`): "79.5 kg", "1,234.5 kcal".
 
 ## Documentos del proyecto
 
 Lee el que corresponda a la tarea antes de planificar. No los cargues todos en cada sesión.
 
-- `docs/01-decisiones.md`: stack, arquitectura y decisiones abiertas.
+- `docs/01-decisiones.md`: stack, arquitectura y decisiones del arranque.
 - `docs/02-datos-alimentos.md`: fuentes, licencias, modelo de datos y pipeline.
 - `docs/03-motor-calculo.md`: fórmulas, límites de seguridad y casos de prueba.
 - `docs/04-fases.md`: alcance y criterios de aceptación de cada fase.
@@ -18,13 +18,14 @@ Si una tarea contradice estos documentos, detente y pregunta antes de seguir. Si
 
 ## Stack
 
-- Expo SDK 57 (React Native 0.86, React 19.2), TypeScript estricto, `expo-router`.
-- `expo-sqlite` con FTS5. Drizzle ORM para `user.db`. SQL directo para las consultas FTS.
+- Expo SDK 57 fijo (React Native 0.86, React 19.2), TypeScript estricto, `expo-router` con las pantallas en `src/app/`.
+- `expo-sqlite` con FTS5. Drizzle ORM 0.45.x para `user.db`. SQL directo para las consultas FTS.
+- Estilos con `StyleSheet` de React Native y tokens tipados que salen de `docs/estilos/tokens.json`. Sin librerías de estilos.
 - Zustand para estado de interfaz, `react-hook-form` con `zod` para formularios.
-- Jest con `jest-expo` y React Native Testing Library.
+- Jest 29 con `jest-expo` y React Native Testing Library 14, cuya API es asíncrona (`await render()`).
 - Pipeline de datos en Python con `uv` dentro de `data-pipeline/`.
 
-Instala los paquetes de Expo con `npx expo install <paquete>` para obtener la versión compatible con el SDK. Antes de usar una API de Expo que no hayas usado en este repositorio, consulta su documentación actual, porque cambia entre versiones.
+Instala los paquetes de Expo con `npx expo install <paquete>` para obtener la versión compatible con el SDK. No instales versiones `@next`, `@rc` ni `@beta`, aunque lo indique la documentación de una librería. Antes de usar una API de Expo que no hayas usado en este repositorio, consulta su documentación actual, porque cambia entre versiones.
 
 ## Comandos
 
@@ -36,19 +37,20 @@ npm run lint             # ESLint
 npx tsc --noEmit         # tipos
 npx expo start --dev-client
 eas build -p android --profile preview    # APK
-cd data-pipeline && uv run python -m pipeline.build_catalog
-cd data-pipeline && uv run pytest
+uv run --directory data-pipeline python -m pipeline.build_catalog
+uv run --directory data-pipeline pytest
 ```
 
 ## Estructura
 
 ```
-app/                 # pantallas (expo-router)
-src/
+src/                 # alias @/ → src/
+  app/               # pantallas (expo-router)
   calc/              # motor de cálculo: funciones puras, sin React ni SQLite
   db/                # esquema Drizzle, migraciones, acceso a catalog.db, off.db y user.db
   features/          # diary, foods, profile, progress, recipes, scanner
   components/        # componentes compartidos
+  theme/             # tokens tipados de los dos temas y useTheme()
   i18n/              # textos
 assets/db/           # catalog.db y off.db, copiados aquí por el pipeline y versionados en git
 data-pipeline/       # Python: descarga, normalización y validación
@@ -69,6 +71,7 @@ Estas reglas existen porque un error aquí produce números incorrectos sin que 
 - La identidad estable de un alimento es `source` + `source_id`. No guardes el `id` numérico del catálogo en `user.db`, porque cambia al regenerarlo.
 - Todas las tablas de `user.db` llevan `id` UUID, `created_at`, `updated_at` y `deleted_at`, porque más adelante se sincronizarán. Los borrados son lógicos.
 - Unidades internas: g, ml, kcal, kg y cm. Se calcula con decimales y se redondea solo al mostrar.
+- El día de un registro (diario, peso, agua) es una fecha local en texto (`2026-10-11`). `created_at`, `updated_at` y `deleted_at` van en UTC. Nunca deduzcas el día a partir de una marca de tiempo en UTC.
 - El motor de cálculo respeta los límites de seguridad de `docs/03-motor-calculo.md`. No los relajes sin que se pida de forma explícita.
 - La app funciona sin conexión. No agregues llamadas de red ni analítica fuera de lo que indique la fase en curso.
 
