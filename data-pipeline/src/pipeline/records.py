@@ -43,3 +43,24 @@ class Food:
     provenance: dict | None = None
     # Values without a column in foods (food_nutrients), keyed by INFOODS tag.
     nutrients: dict[str, float | None] = field(default_factory=dict)
+
+
+@dataclass
+class Product:
+    """A row of products in off.db (Open Food Facts, kept apart by its licence)."""
+
+    barcode: str
+    name: str | None
+    brand: str | None
+    basis: str  # '100g' | '100ml'
+    completeness: float | None
+    last_modified: str | None  # ISO 8601, UTC
+    energy_kcal: float | None = None
+    protein_g: float | None = None
+    fat_g: float | None = None
+    carbs_total_g: float | None = None
+    carbs_avail_g: float | None = None
+    fiber_g: float | None = None
+    sugars_g: float | None = None
+    sat_fat_g: float | None = None
+    sodium_mg: float | None = None
