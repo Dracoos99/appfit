@@ -48,6 +48,8 @@ eas build -p android --profile preview       # APK: gasta 1 de las 15 compilacio
 
 `expo export` necesita `--no-bytecode` en este equipo: una directiva de Control de aplicaciones de Windows bloquea `hermesc.exe`. No afecta a `npm start` ni a EAS.
 
+`eas.json` fija `"node"` en la versión local (24.11.1, npm 11). EAS valida el lockfile con `npm ci`, y el npm 10 de su imagen lo rechaza. Si cambia la versión de Node local, actualízala ahí.
+
 ## Estructura
 
 ```

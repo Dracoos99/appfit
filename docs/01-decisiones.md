@@ -150,6 +150,7 @@ Tomadas el 11 de octubre de 2026, al planificar y ejecutar la fase 0.
 | F0-4 | Probar el índice FTS5 fuera del teléfono | Python con pytest en `data-pipeline/` | El índice lo genera el pipeline, y el Python del equipo trae SQLite 3.50.4 con FTS5. Evita una dependencia nativa de SQLite para Node. La prueba de Python y la de `toFtsQuery` en Jest comparten las mismas cadenas de consulta |
 | F0-5 | Base de la prueba técnica | `assets/db/search-demo.db`, no `catalog.db` | `SQLiteProvider` solo copia la base si no existe en el teléfono. Con otro nombre, el `catalog.db` real de la fase 1 no choca con una copia vieja. Mientras exista, se abre con `forceOverwrite` |
 | F0-6 | `react-dom` en `package.json` | Se conserva, fijado en la versión de React | `expo-router` depende de `@radix-ui` y `vaul` (para web), que lo exigen como dependencia par. Sin fijarlo, npm instala la última versión, que pide otra versión de React, y `npm install` falla. No entra en el APK |
+| F0-7 | Versión de Node en EAS | `eas.json` fija `"node": "24.11.1"` en un perfil `base` que heredan `development` y `preview` | Es la misma versión del equipo local, con npm 11.6.2. La imagen de EAS del SDK 57 trae Node 22 con npm 10.9.8, cuyo `npm ci` rechaza el `package-lock.json` que genera npm 11: exige `@emnapi/core` y `@emnapi/runtime`, dependencias par de un paquete opcional que npm 11 no anota. Así falló la primera compilación. Si se actualiza Node en el equipo, se actualiza también en `eas.json` |
 
 ## Fuentes
 

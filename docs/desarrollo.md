@@ -97,6 +97,8 @@ La primera compilación pregunta si EAS genera el keystore de Android: responde 
 
 El proyecto de EAS es `@dracoos98/appfit`, enlazado con `eas init`, que escribió el `projectId` en `app.json`.
 
+`eas.json` fija en el perfil `base` la misma versión de Node que el equipo (24.11.1, con npm 11.6.2), porque EAS instala las dependencias con `npm ci` y el lockfile debe validarse con el mismo npm que lo generó (decisión F0-7). Si actualizas Node en el equipo, cambia también esa versión. Para comprobar que el lockfile pasa con el npm de EAS sin gastar una compilación, copia `package.json` y `package-lock.json` a una carpeta vacía y ejecuta ahí `npm ci --dry-run --ignore-scripts`.
+
 ## Instalar la development build en el teléfono
 
 1. Lanza `eas build -p android --profile development` y espera a que termine.
@@ -125,6 +127,9 @@ Una directiva de Control de aplicaciones de Windows bloquea `node_modules\hermes
 
 **`uv` no se reconoce en la terminal de VS Code.**
 VS Code conserva el `PATH` de cuando se abrió. Ciérralo por completo y vuelve a abrirlo después de instalar uv.
+
+**La compilación de EAS falla en "Install dependencies" con `npm ci` y "Missing: … from lock file".**
+El npm de EAS no coincide con el que generó `package-lock.json`. Revisa que `"node"` en `eas.json` sea la versión de `node --version` en tu equipo. Los logs completos se ven en la página de la compilación en expo.dev.
 
 **`npm install` falla con `ERESOLVE` y `react-dom`.**
 `react-dom` debe seguir en `package.json` con la misma versión que `react` (decisión F0-6). Si se borró, reinstálalo con `npx expo install react-dom`.
