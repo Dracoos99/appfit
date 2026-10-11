@@ -3,10 +3,23 @@ import '@/i18n';
 import { render, screen } from '@testing-library/react-native';
 import { DefaultTheme, ThemeProvider } from 'expo-router';
 
+import type { CatalogFood } from './catalog-repository';
 import { FoodSearchResults } from './food-search-results';
-import type { SearchDemoFood } from './search-demo-repository';
 
-async function renderResults(foods: SearchDemoFood[]) {
+function catalogFood(overrides: Partial<CatalogFood>): CatalogFood {
+  return {
+    key: 'tpca:B1',
+    source: 'tpca',
+    sourceId: 'B1',
+    name: 'Acelga, hojas de, sin tallo',
+    groupCode: 'B',
+    basis: '100g',
+    energyKcal: 8,
+    ...overrides,
+  };
+}
+
+async function renderResults(foods: CatalogFood[]) {
   await render(
     <ThemeProvider value={DefaultTheme}>
       <FoodSearchResults foods={foods} />
@@ -15,20 +28,41 @@ async function renderResults(foods: SearchDemoFood[]) {
 }
 
 describe('FoodSearchResults', () => {
-  it('lists each food with its group and the plural count', async () => {
+  it('shows each food with its group, its kcal and the plural count', async () => {
     await renderResults([
-      { id: 1, name: 'Ají amarillo', groupName: 'Verduras' },
-      { id: 2, name: 'Ají panca', groupName: 'Verduras' },
+      catalogFood({ key: 'tpca:B11', name: 'Ají dulce', energyKcal: 17 }),
+      catalogFood({
+        key: 'tpca:SS155',
+        name: 'Lomo saltado con arroz',
+        groupCode: 'SS',
+        energyKcal: 161,
+      }),
     ]);
 
     expect(screen.getByText('2 resultados')).toBeOnTheScreen();
-    expect(screen.getByText('Ají amarillo')).toBeOnTheScreen();
-    expect(screen.getByText('Ají panca')).toBeOnTheScreen();
-    expect(screen.getAllByText('Verduras')).toHaveLength(2);
+    expect(screen.getByText('Ají dulce')).toBeOnTheScreen();
+    expect(
+      screen.getByText('Verduras, hortalizas y derivados · 17 kcal por 100 g'),
+    ).toBeOnTheScreen();
+    expect(screen.getByText('Plato: segundo · 161 kcal por 100 g')).toBeOnTheScreen();
+  });
+
+  it('says "sin dato" when the source has no energy, never zero', async () => {
+    await renderResults([catalogFood({ energyKcal: null })]);
+
+    expect(screen.getByText('Verduras, hortalizas y derivados · kcal: sin dato')).toBeOnTheScreen();
+  });
+
+  it('labels values per 100 ml', async () => {
+    await renderResults([catalogFood({ basis: '100ml', groupCode: 'H', energyKcal: 42.4 })]);
+
+    expect(
+      screen.getByText('Bebidas (alcohólicas y analcohólicas) · 42 kcal por 100 ml'),
+    ).toBeOnTheScreen();
   });
 
   it('uses the singular count for one food', async () => {
-    await renderResults([{ id: 7, name: 'Piña', groupName: 'Frutas' }]);
+    await renderResults([catalogFood({})]);
 
     expect(screen.getByText('1 resultado')).toBeOnTheScreen();
   });

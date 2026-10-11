@@ -1,20 +1,21 @@
 import { useTheme } from 'expo-router';
-import { useSQLiteContext } from 'expo-sqlite';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 
+import { useCatalogDb } from '@/db/bundled-databases-provider';
+
+import { type CatalogFood, searchCatalog } from './catalog-repository';
 import { FoodSearchResults } from './food-search-results';
 import { toFtsQuery } from './fts-query';
-import { type SearchDemoFood, searchDemoFoods } from './search-demo-repository';
 
 type SearchState =
   | { status: 'idle' }
-  | { status: 'done'; foods: SearchDemoFood[] }
+  | { status: 'done'; foods: CatalogFood[] }
   | { status: 'error'; message: string };
 
-export function FoodSearchDemo() {
-  const db = useSQLiteContext();
+export function FoodSearch() {
+  const db = useCatalogDb();
   const { t } = useTranslation();
   const { colors } = useTheme();
   const [text, setText] = useState('');
@@ -31,7 +32,7 @@ export function FoodSearchDemo() {
       setState({ status: 'idle' });
       return;
     }
-    searchDemoFoods(db, ftsQuery).then(
+    searchCatalog(db, ftsQuery).then(
       (foods) => {
         if (requestId === latestRequest.current) {
           setState({ status: 'done', foods });
@@ -50,7 +51,7 @@ export function FoodSearchDemo() {
       <TextInput
         value={text}
         onChangeText={handleChangeText}
-        placeholder={t('searchDemo.placeholder')}
+        placeholder={t('foodSearch.placeholder')}
         autoCorrect={false}
         autoCapitalize="none"
         autoComplete="off"
@@ -61,11 +62,11 @@ export function FoodSearchDemo() {
         ]}
       />
       {state.status === 'idle' && (
-        <Text style={[styles.message, { color: colors.text }]}>{t('searchDemo.hint')}</Text>
+        <Text style={[styles.message, { color: colors.text }]}>{t('foodSearch.hint')}</Text>
       )}
       {state.status === 'error' && (
         <Text style={[styles.message, { color: colors.notification }]}>
-          {t('searchDemo.error', { message: state.message })}
+          {t('foodSearch.error', { message: state.message })}
         </Text>
       )}
       {state.status === 'done' && <FoodSearchResults foods={state.foods} />}

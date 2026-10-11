@@ -26,18 +26,18 @@ describe('result count plurals', () => {
     mutableIntl.PluralRules = PolyfillPluralRules;
     const i18n = loadI18n();
 
-    expect(i18n.t('searchDemo.resultCount', { count: 1 })).toBe('1 resultado');
-    expect(i18n.t('searchDemo.resultCount', { count: 5 })).toBe('5 resultados');
+    expect(i18n.t('foodSearch.resultCount', { count: 1 })).toBe('1 resultado');
+    expect(i18n.t('foodSearch.resultCount', { count: 5 })).toBe('5 resultados');
     // intl-pluralrules 2.0.1 adds thousands separators before applying the CLDR rule,
     // so exact millions fall to "other" instead of "many".
-    expect(i18n.t('searchDemo.resultCount', { count: 1_000_000 })).toBe('1,000,000 resultados');
+    expect(i18n.t('foodSearch.resultCount', { count: 1_000_000 })).toBe('1,000,000 resultados');
   });
 
   it('uses "many" for exact millions with the full CLDR rules of Node', () => {
     const i18n = loadI18n();
 
-    expect(i18n.t('searchDemo.resultCount', { count: 1 })).toBe('1 resultado');
-    expect(i18n.t('searchDemo.resultCount', { count: 5 })).toBe('5 resultados');
-    expect(i18n.t('searchDemo.resultCount', { count: 1_000_000 })).toBe('1,000,000 de resultados');
+    expect(i18n.t('foodSearch.resultCount', { count: 1 })).toBe('1 resultado');
+    expect(i18n.t('foodSearch.resultCount', { count: 5 })).toBe('5 resultados');
+    expect(i18n.t('foodSearch.resultCount', { count: 1_000_000 })).toBe('1,000,000 de resultados');
   });
 });

@@ -1,12 +1,39 @@
 {
-  "searchDemo": {
-    "title": "Prueba de búsqueda",
-    "placeholder": "Busca un alimento",
-    "hint": "Escribe el nombre de un alimento, con o sin tildes. Por ejemplo: aji, platano o pina.",
+  "foodSearch": {
+    "title": "Buscar alimento",
+    "placeholder": "Busca un alimento o un plato",
+    "hint": "Escribe el nombre de un alimento o un plato, con o sin tildes. Por ejemplo: aji, platano o lomo saltado.",
     "noResults": "Sin resultados",
     "resultCount_one": "{{count, number}} resultado",
     "resultCount_many": "{{count, number}} de resultados",
     "resultCount_other": "{{count, number}} resultados",
-    "error": "No se pudo completar la búsqueda: {{message}}"
+    "error": "No se pudo completar la búsqueda: {{message}}",
+    "energyPer100g": "{{value}} kcal por 100 g",
+    "energyPer100ml": "{{value}} kcal por 100 ml",
+    "energyMissing": "kcal: sin dato"
+  },
+  "databases": {
+    "error": "No se pudo abrir la base de alimentos: {{message}}"
+  },
+  "foodGroups": {
+    "A": "Cereales y derivados",
+    "B": "Verduras, hortalizas y derivados",
+    "C": "Frutas y derivados",
+    "D": "Grasas, aceites y oleaginosas",
+    "E": "Pescados y mariscos",
+    "F": "Carnes y derivados",
+    "G": "Leches y derivados",
+    "H": "Bebidas (alcohólicas y analcohólicas)",
+    "J": "Huevos y derivados",
+    "K": "Productos azucarados",
+    "L": "Misceláneos",
+    "Q": "Alimentos infantiles",
+    "T": "Leguminosas y derivados",
+    "U": "Tubérculos, raíces y derivados",
+    "SE": "Plato: entrada",
+    "SS": "Plato: segundo",
+    "SR": "Plato: refresco",
+    "SB": "Plato: bebida de desayuno",
+    "SP": "Plato: postre"
   }
 }
