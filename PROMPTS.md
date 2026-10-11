@@ -16,7 +16,7 @@ Tu computadora usa Windows, así que los pasos están pensados para ese sistema.
 | 6 | Cuenta de Expo y `eas-cli` | `npm install -g eas-cli` y luego `eas login` |
 | 7 | Teléfono Android | Con las opciones de desarrollador y la depuración USB activadas |
 | 8 | Android Studio y JDK 17 | Opcional al inicio. Necesario para el emulador y para compilar en local |
-| 9 | Plugin de Expo para Claude Code | Dentro de una sesión: `/plugin install expo@claude-plugins-official`. Agrega habilidades de Expo y su servidor MCP |
+| 9 | Plugin de Expo para Claude Code | Agrega habilidades de Expo y su servidor MCP. La extensión de VS Code no admite `/plugin`, así que se instala desde PowerShell con la versión de terminal (`npm install -g @anthropic-ai/claude-code`): `claude plugin marketplace add anthropics/claude-plugins-official` y luego `claude plugin install expo@claude-plugins-official`. Se carga en la siguiente sesión |
 
 Después:
 
