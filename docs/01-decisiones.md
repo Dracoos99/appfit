@@ -51,7 +51,7 @@ Alternativas y cuándo convendrían:
 | Textos | `i18next` + `react-i18next` | Español de Perú como único idioma al inicio. Hermes no trae `Intl.PluralRules`: se resolvió en la fase 0 con el polyfill `intl-pluralrules`, que `src/i18n/index.ts` importa antes que i18next. Los textos están en `src/i18n/es-PE.json` con las claves tipadas, así que `tsc` rechaza una clave que no exista. Los plurales llevan `_one`, `_many` y `_other`. Limitación conocida de `intl-pluralrules` 2.0.1: aplica la regla sobre el número ya formateado con separador de miles, así que en el teléfono los millones exactos usan `_other` ("1,000,000 resultados") y no `_many`, que sí usa Jest con las reglas de Node |
 | Pruebas | `jest-expo` ~57 con `jest@^29.7.0` + React Native Testing Library 14 | Fijar Jest 29, porque `npx expo install jest` instala la 30. La biblioteca 14 es asíncrona y necesita `test-renderer@~1.2.0`. Maestro para pruebas de extremo a extremo más adelante |
 | Calidad | ESLint 9 (`eslint-config-expo`) + Prettier | `npx expo lint` genera la configuración. Prettier se integra con `eslint-plugin-prettier` |
-| Pipeline de datos | Python 3.12+ con `uv`, `pandas`, `duckdb` | Carpeta separada dentro del mismo repositorio |
+| Pipeline de datos | Python 3.12+ con `uv` y `duckdb` | Carpeta separada dentro del mismo repositorio. En la fase 1 no hizo falta `pandas`: la biblioteca estándar lee el HTML y escribe SQLite |
 
 Regla práctica: instala los paquetes de Expo con `npx expo install <paquete>`, que elige la versión compatible con el SDK. Instalar la última versión de npm de Reanimated, Skia o gesture-handler rompe la compatibilidad. Los números de versión de esta tabla se verificaron el 11 de octubre de 2026 contra `bundledNativeModules.json` de `expo@57.0.27` y el registro de npm.
 
@@ -148,9 +148,23 @@ Tomadas el 11 de octubre de 2026, al planificar y ejecutar la fase 0.
 | F0-2 | Plurales sin `Intl.PluralRules` | Polyfill `intl-pluralrules` | Ver la fila "Textos" de la sección 2, con su limitación en los millones exactos |
 | F0-3 | `APP_VARIANT` en local | `cross-env` como dependencia de desarrollo | `APP_VARIANT=development expo start` no funciona en PowerShell ni en cmd. `npm start` fija la variante con `cross-env`, así que Metro usa el esquema `appfit-dev` de la development build |
 | F0-4 | Probar el índice FTS5 fuera del teléfono | Python con pytest en `data-pipeline/` | El índice lo genera el pipeline, y el Python del equipo trae SQLite 3.50.4 con FTS5. Evita una dependencia nativa de SQLite para Node. La prueba de Python y la de `toFtsQuery` en Jest comparten las mismas cadenas de consulta |
-| F0-5 | Base de la prueba técnica | `assets/db/search-demo.db`, no `catalog.db` | `SQLiteProvider` solo copia la base si no existe en el teléfono. Con otro nombre, el `catalog.db` real de la fase 1 no choca con una copia vieja. Mientras exista, se abre con `forceOverwrite` |
+| F0-5 | Base de la prueba técnica | `assets/db/search-demo.db`, no `catalog.db` | `SQLiteProvider` solo copia la base si no existe en el teléfono. Con otro nombre, el `catalog.db` real de la fase 1 no choca con una copia vieja. Mientras exista, se abre con `forceOverwrite`. Se eliminó en la fase 1 |
 | F0-6 | `react-dom` en `package.json` | Se conserva, fijado en la versión de React | `expo-router` depende de `@radix-ui` y `vaul` (para web), que lo exigen como dependencia par. Sin fijarlo, npm instala la última versión, que pide otra versión de React, y `npm install` falla. No entra en el APK |
 | F0-7 | Versión de Node en EAS | `eas.json` fija `"node": "24.11.1"` en un perfil `base` que heredan `development` y `preview` | Es la misma versión del equipo local, con npm 11.6.2. La imagen de EAS del SDK 57 trae Node 22 con npm 10.9.8, cuyo `npm ci` rechaza el `package-lock.json` que genera npm 11: exige `@emnapi/core` y `@emnapi/runtime`, dependencias par de un paquete opcional que npm 11 no anota. Así falló la primera compilación. Si se actualiza Node en el equipo, se actualiza también en `eas.json` |
+
+## Decisiones de la fase 1
+
+Tomadas el 11 de octubre de 2026, al planificar y ejecutar la fase 1. El detalle técnico está en `02-datos-alimentos.md`.
+
+| # | Decisión | Resultado | Motivo o consecuencia |
+|---|---|---|---|
+| F1-1 | Fuente de las TPCA | La web, no el PDF | La web ya viene estructurada: cada fila del grupo S trae su código y su estrato, y los nombres llegan completos. El PDF coincide en las filas comparadas, pero leerlo es más frágil. Queda como referencia de la muestra de control y de la leyenda de las marcas |
+| F1-2 | Platos de laboratorio del grupo S | `quality='table'`, sin rango | Son 52 platos de análisis químico, no estimados de menú; la etiqueta "Estimado de menú" sería falsa |
+| F1-3 | Carbohidratos de Open Food Facts | A `carbs_total_g` | Las etiquetas peruanas declaran "Carbohidratos totales". En productos con etiqueta europea el valor es el disponible; queda anotado en `meta` de `off.db` |
+| F1-4 | Valores imposibles en Open Food Facts | Se excluye el producto y se lista en el reporte | En las TPCA son un error de lectura y detienen el pipeline; en Open Food Facts son errores de carga. Tope de energía: 950 kcal por 100 g |
+| F1-5 | Versión de las bases incluidas | Hash del contenido, `manifest.json` y un proveedor propio | Los mismos datos dan el mismo archivo y la misma versión, así la app solo vuelve a copiar cuando algo cambió. `SQLiteProvider` solo da una base por contexto |
+| F1-6 | Resultados de búsqueda | Nombre, grupo y kcal por 100 g, o "sin dato" | Permite comprobar en el teléfono algunos valores contra el PDF. `off.db` no se muestra hasta la fase 4, que agrega la atribución de la ODbL |
+| F1-7 | Contacto en las descargas | `AppFit-pipeline/0.1 (jose.montoya.delpozo@gmail.com)` | El formato que pide Open Food Facts; quien administre la web del INS puede escribir si algo le molesta |
 
 ## Fuentes
 

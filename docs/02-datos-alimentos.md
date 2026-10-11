@@ -10,7 +10,7 @@ Regla que gobierna todo el pipeline: **ningún valor nutricional se inventa ni s
 |---|---|---|---|---|
 | Tablas Peruanas de Composición de Alimentos (TPCA), INS/CENAN, 11.ª edición | Base de alimentos genéricos y platos preparados | 1 125 alimentos y 567 preparaciones | PDF y tablas HTML en la web oficial | Reproducción permitida citando la fuente |
 | Tablas Auxiliares (TAFERA), CENAN, 2016 | Porciones en medidas caseras y factores de cocido a crudo | 1 027 porciones, 228 factores | Solo PDF | Reproducción permitida citando la fuente |
-| Open Food Facts | Productos envasados por código de barras | 2 816 productos etiquetados para Perú | API, CSV, JSONL, Parquet | ODbL, con atribución y obligación de compartir igual |
+| Open Food Facts | Productos envasados por código de barras | 2 823 productos etiquetados para Perú (11 de octubre de 2026) | API, CSV, JSONL, Parquet | ODbL, con atribución y obligación de compartir igual |
 | USDA FoodData Central (SR Legacy) | Completar nutrientes que las TPCA no traen | Genéricos | CSV, JSON, API | Dominio público (CC0) |
 | Catálogo propio | Productos locales, recetas estándar, alias y porciones | Lo que el dueño agregue | CSV versionados en el repositorio | Propia |
 
@@ -21,14 +21,18 @@ Regla que gobierna todo el pipeline: **ningún valor nutricional se inventa ni s
 - **Nutrientes**: energía (kcal y kJ), agua, proteínas, grasa total, carbohidratos totales y disponibles, fibra dietaria, cenizas, calcio, fósforo, zinc, hierro, sodio, potasio, vitamina A, tiamina, riboflavina, niacina, vitamina C y ácido fólico.
 - **Lo que no trae**: grasa saturada, azúcares ni colesterol. Además, muchas celdas están vacías, incluso fibra y sodio en alimentos comunes. En la web oficial un dato faltante aparece como `-1`.
 - **Grupos**: cereales (198), verduras (133), frutas (170), grasas y oleaginosas (49), pescados y mariscos (103), carnes (134), lácteos (38), bebidas (32), huevos (16), azucarados (8), misceláneos (51), infantiles (18), leguminosas (88) y tubérculos (87), más el grupo S de alimentos preparados.
-- **Acceso**: la web `tablasperuanas.ins.gob.pe` muestra las tablas ya estructuradas, 100 filas por página, con los códigos de nutriente de INFOODS. No ofrece descarga en Excel o CSV ni una API, y no se encontró ninguna digitalización abierta y confiable. El pipeline tendrá que leer el HTML o extraer el PDF.
+- **Acceso**: la web `tablasperuanas.ins.gob.pe` muestra las tablas ya estructuradas, 100 filas por página, con los códigos de nutriente de INFOODS. No ofrece descarga en Excel o CSV ni una API, y no se encontró ninguna digitalización abierta y confiable.
+- **Fuente que usa el pipeline (fase 1)**: la web. Es HTML generado en el servidor (Drupal), con paginación `?page=0..11` y cada celda identificada por su columna; su `robots.txt` permite las dos listas. Cada valor trae su unidad (`351kcal`, `9.20g`, `57µg`) y un dato faltante aparece como `-1` (`-1mg`, `-1.00g`). El PDF de la 11.ª edición (187 páginas, texto real) coincide en las filas comparadas y marca el faltante con "•"; leerlo es más frágil, porque los nombres se parten en varias líneas y la celda de código del grupo S está combinada entre estratos. El PDF sirve de referencia: la muestra de control `tests/golden_tpca.csv` se copia de él.
+- **Marcas en los nombres**: algunos nombres terminan en asteriscos que la web conserva pero no explica. Según la leyenda al pie de las páginas del PDF, en los alimentos `*` es un valor imputado de la tabla INCAP 2012, `**` de la Tabla Boliviana 2005, `***` de la Tabla Uruguaya y `****` de FAO (50 alimentos en total); en el grupo S, `*` significa "información proveniente de análisis químico". El pipeline quita la marca del nombre y guarda su significado en `provenance`.
 
 ### Platos preparados (grupo S)
 
 Este grupo es la razón por la que la app puede ser mejor que las extranjeras, y también su punto más delicado.
 
 - **Origen**: una encuesta de INEI y CENAN sobre menús consumidos fuera del hogar en 1 738 establecimientos de Lima Metropolitana y Callao, separada por estrato socioeconómico (A a E).
-- **Estructura**: entradas (SE), segundos (SS), refrescos (SR), bebidas de desayuno (SB) y postres (SP). La web lista 1 103 filas, una por plato y estrato. Al consolidar los estratos deberían quedar las 567 preparaciones que declara el PDF.
+- **Estructura**: entradas (SE, 144 platos), segundos (SS, 377), refrescos (SR, 20), bebidas de desayuno (SB, 9) y postres (SP, 17). La web lista 1 103 filas, una por plato y estrato; el código del plato se repite en cada estrato, así que agrupar por código da exactamente las 567 preparaciones que declara el PDF. Hay que agrupar por código y no por nombre: SS277 tiene dos grafías y "Cebiche de pescado" existe como SE25 y como SS59.
+- **Platos de laboratorio**: 52 filas no tienen estrato (SS335–SS377 y SB1–SB9). Según el PDF son platos analizados químicamente, no de la encuesta de menús, y solo traen los valores proximales.
+- **Agua**: en las sopas y bebidas, agua + macros + cenizas queda lejos de 100 g (en SE1, estrato A, suma unos 27 g), igual en la web y en el PDF. La energía sí cuadra con los macros. Se guarda como se publicó; el agua no tiene columna en `foods`.
 - **Limitaciones**:
   - Son promedios por 100 g, en su mayoría calculados. No incluyen receta ni ingredientes.
   - No incluyen el peso de la porción. Saber que el cebiche tiene unas 90 kcal por 100 g no dice cuánto pesa un plato.
@@ -42,7 +46,8 @@ Este grupo es la razón por la que la app puede ser mejor que las extranjeras, y
 | 2 | Receta estándar calculada por ingredientes desde las TPCA | "Receta estándar", con la receta visible | `recipe` | Los platos que más se comen |
 | 3 | Receta del usuario | "Mi receta" | No aplica, vive en `user.db` | La versión real de cada plato |
 
-- **Regla de consolidación del nivel 1**: una fila por plato. Para cada nutriente se guarda la mediana de los estratos que tengan dato (con un número par de estratos, el promedio de los dos valores centrales). Para la energía se guardan además el mínimo y el máximo. Si el máximo supera el doble del mínimo, el plato se marca como de alta variabilidad.
+- **Regla de consolidación del nivel 1**: una fila por plato, con el código como `source_id` estable. Para cada nutriente se guarda la mediana de los estratos que tengan dato (con un número par de estratos, el promedio de los dos valores centrales). Para la energía se guardan además el mínimo y el máximo. Si el máximo supera el doble del mínimo, el plato es de alta variabilidad; eso se calcula al leer el mínimo y el máximo, sin columna propia, y se lista en el reporte (37 platos). `provenance` guarda los estratos usados.
+- **Excepción, decidida en la fase 1**: los 52 platos de laboratorio no se consolidan. Llevan `kind='dish'` y `quality='table'`, sin rango, porque su valor es un análisis y no un estimado de menú.
 - **Recetas del nivel 2**: se arman con ingredientes en crudo y sus gramos. Los recetarios regionales de CENAN ("Almuerzos familiares saludables") sirven de referencia de ingredientes y cantidades. Cuando existe el estimado de menú del mismo plato, la receta lo referencia para que la búsqueda muestre primero la receta.
 - **Porciones**: la app pide gramos y ofrece porciones guardadas. La forma más precisa y barata de calibrar es pesar el plato habitual una vez y guardarlo como porción personal.
 
@@ -60,8 +65,14 @@ Solo existe en PDF. Su extracción se hace en la fase 6. Hasta entonces, los pes
 
 ### Open Food Facts
 
-- **Tamaño**: 2 816 productos etiquetados para Perú, con predominio de snacks, galletas y bebidas. La proporción con información nutricional completa no se pudo medir, y el pipeline debe reportarla.
-- **Descarga**: para más de unos cientos de productos piden usar las exportaciones. Hay un Parquet en Hugging Face con la columna `countries_tags`, que se filtra por `en:peru` en local con DuckDB.
+- **Tamaño**: 2 823 productos etiquetados para Perú (11 de octubre de 2026), con predominio de snacks, galletas y bebidas. 1 665 traen kcal, proteína, grasa y carbohidratos por 100 g (59 %); el reporte de calidad da el detalle por nutriente en cada generación.
+- **Descarga**: para más de unos cientos de productos piden usar las exportaciones. El pipeline usa el Parquet de Hugging Face (unos 8 GB, se actualiza dos veces al día): DuckDB lo lee a distancia y solo baja las columnas y los grupos de filas con `en:peru` (unos 375 MB, ~5 minutos). Hugging Face limita las solicitudes a su URL `/resolve/`, así que el pipeline resuelve una vez la redirección y DuckDB lee de la CDN. El extracto queda en `raw/off/peru.parquet`.
+- **Cómo se normaliza, sin estimar nada**:
+  - `energy_kcal` solo desde `energy-kcal`; los productos que solo traen kJ quedan sin kcal.
+  - `sodium_mg` solo desde `sodium` (cambio de g a mg), nunca desde la sal.
+  - Open Food Facts guarda un solo valor de carbohidratos, el de la etiqueta. Va a `carbs_total_g`, porque las etiquetas peruanas siguen el formato estadounidense ("Carbohidratos totales"); en productos con etiqueta europea es en realidad el disponible. `carbs_avail_g` queda vacío en `off.db`.
+  - No hay un indicador fiable de líquidos. `basis='100ml'` si `nutrition_data_per='100ml'` o `product_quantity_unit='ml'`; si no, `'100g'`. Se revisa en la fase 4, cuando los octógonos dependan de esto.
+  - Nombre: la entrada en español, si no la del idioma principal, si no la primera no vacía. Un producto sin nombre se conserva para la búsqueda por código.
 - **API para productos que no estén en el catálogo**: `GET /api/v3/product/{código}.json`. El límite es de 15 consultas por minuto por IP para lectura de productos y exige un `User-Agent` propio con el formato `NombreApp/Versión (correo)`. La búsqueda por texto no debe usarse para autocompletar.
 - **Licencia y lo que exige**:
   - Atribución visible en la app: "Contiene datos de Open Food Facts, disponibles bajo la Open Database License", con enlaces.
@@ -161,11 +172,15 @@ Reglas:
 
 - Un dato sin valor es `NULL`. Nunca `0` ni `-1`, porque un cero se sumaría como si fuera real. Esto incluye la energía y los macronutrientes.
 - La identidad estable de un alimento es el par `source` + `source_id`. El `id` numérico solo sirve dentro de una misma versión del archivo.
-- Valores de `quality`: `table` para los alimentos genéricos de las TPCA, `menu_estimate` para el grupo S, `recipe` para las recetas estándar y `label` para productos cargados desde una etiqueta.
+- Valores de `quality`: `table` para los alimentos genéricos de las TPCA y los 52 platos de laboratorio del grupo S, `menu_estimate` para los platos de la encuesta de menús del grupo S, `recipe` para las recetas estándar y `label` para productos cargados desde una etiqueta.
+- `group_code`: la letra del código de las TPCA (`A12` → `A`) o el prefijo del plato (`SE25` → `SE`). Las etiquetas para mostrar están en `src/i18n/es-PE.json`.
+- `food_nutrients` guarda solo los valores presentes, con la etiqueta INFOODS como `nutrient_code` (`ENERC_KJ` para la energía en kJ). El ácido fólico, que no trae etiqueta en las TPCA, usa el código literal `ACIDO_FOLICO`. Las unidades están en `meta.nutrient_units`.
+- `foods_fts` es una tabla FTS5 normal (guarda el texto) sobre `name`, `aliases` (concatenados) y `brand`, con `rowid = foods.id` y más peso para el nombre que para los alias.
+- `meta` guarda `catalog_version` (hash del contenido), `schema_version`, las fuentes y el texto de atribución. No guarda fechas de generación: los mismos datos producen el mismo archivo.
 
 ### `off.db` (solo lectura, generado por el pipeline)
 
-Una tabla `products` con las mismas columnas nutricionales que `foods`, `barcode` como clave primaria, más `completeness` y `last_modified`. Tiene su propio índice FTS5 y su tabla `meta`.
+Una tabla `products` con las mismas columnas nutricionales que `foods`, `barcode` como clave primaria, más `name`, `brand`, `basis`, `completeness` y `last_modified` (UTC, ISO 8601). Tiene su propio índice FTS5 (`products_fts`, sobre nombre y marca) y su tabla `meta` con `off_version`, la fecha del dato más reciente (`off_snapshot`), la atribución de la ODbL y la nota sobre los carbohidratos.
 
 ### `user.db` (lectura y escritura, con migraciones)
 
@@ -194,9 +209,10 @@ Al iniciar, la app compara el `catalog_version` de la tabla `meta` del archivo i
 
 Lo que esto implica con `expo-sqlite` en el SDK 57, verificado en su documentación y su código:
 
-- `SQLiteProvider` con `assetSource` copia la base desde los assets solo si todavía no existe en el teléfono. Un APK nuevo con otro catálogo **no** reemplaza la copia instalada. La comparación de versiones la hace la app, y cuando difieren fuerza la copia con `forceOverwrite`. Para conocer la versión incluida sin abrir el archivo, el pipeline puede generar una constante de TypeScript junto a los `.db`; se decide en la fase 1.
+- `SQLiteProvider` con `assetSource` copia la base desde los assets solo si todavía no existe en el teléfono. Un APK nuevo con otro catálogo **no** reemplaza la copia instalada. La comparación de versiones la hace la app, y cuando difieren fuerza la copia con `forceOverwrite`.
+- Cómo quedó en la fase 1: el pipeline escribe `assets/db/manifest.json` con `catalog_version` y `off_version`, que la app importa como módulo JSON. Al arrancar, `src/db/bundled-databases.ts` abre cada archivo instalado, lee su versión en `meta` y lo cierra; si falta la tabla (archivo nuevo o vacío) o la versión difiere, lo reemplaza con `importDatabaseFromAssetAsync(nombre, { assetId, forceOverwrite: true })`.
 - No existe una opción para abrir una base en modo de solo lectura. La app ejecuta `PRAGMA query_only = ON` al abrir `catalog.db` y `off.db`.
-- `useSQLiteContext` devuelve un solo proveedor. Las otras bases se abren con `openDatabaseAsync` después de copiarlas.
+- `useSQLiteContext` devuelve un solo proveedor, así que no se usa `SQLiteProvider` para estas bases: `BundledDatabasesProvider` las abre y expone `useCatalogDb()` y `useOffDb()`.
 - Metro ya reconoce la extensión `.db` como asset, así que no hace falta configurarlo.
 
 ## 9. Búsqueda
@@ -205,6 +221,7 @@ Lo que esto implica con `expo-sqlite` en el SDK 57, verificado en su documentaci
 - Consulta por prefijo: cada palabra escrita se convierte en `"palabra"*` y se combinan con Y lógico. La entrada del usuario se limpia antes de pasarla a `MATCH`. Esa conversión es una función pura con sus propias pruebas.
 - La búsqueda consulta cada origen por separado y combina los resultados en TypeScript en este orden: alimentos propios, recientes y frecuentes del usuario; recetas estándar; resto del catálogo; productos de Open Food Facts. Dentro de cada bloque se ordena por la relevancia de FTS5.
 - Alias iniciales para nombres regionales: palta y aguacate, camote y batata, choclo y maíz, betarraga y remolacha, cebiche y ceviche, culantro y cilantro, kion y jengibre, vainita y judía verde, arveja y guisante, maní y cacahuate, frejol y frijol.
+- Cómo se generaron en la fase 1 (143 filas en `curated/aliases.csv`): para cada alimento cuyo nombre contiene el término peruano, el alias es el nombre con el otro término ("Palta Hass" → "Aguacate Hass"), así funcionan los plurales. No se aplica al revés, porque "Maíz morado" no es "choclo morado"; solo los pares de grafía (cebiche y ceviche, frejol y frijol) van en los dos sentidos. Se omite el alias si el nombre ya contiene el otro término. Desde ahora el archivo se edita a mano.
 
 ## 10. Pipeline
 
@@ -213,18 +230,24 @@ Carpeta `data-pipeline/` en Python con `uv`:
 ```
 data-pipeline/
   src/pipeline/
-    fetch_tpca.py      # descarga las tablas HTML con caché local y pausas entre solicitudes
-    parse_tpca.py      # normaliza columnas, convierte -1 en NULL, consolida los estratos del grupo S
-    fetch_off.py       # filtra el Parquet de Open Food Facts por en:peru
-    build_catalog.py   # escribe catalog.db y off.db con sus índices FTS5 y los copia a assets/db/
+    http_cache.py      # descargas con caché en raw/, User-Agent con contacto y pausas
+    fetch_tpca.py      # descarga las 24 páginas de las dos listas de la web
+    parse_tpca.py      # lee las tablas HTML, comprueba unidades, convierte -1 en NULL, separa las marcas
+    normalize_tpca.py  # alimentos y consolidación de los estratos del grupo S
+    curated.py         # carga y valida los CSV de curated/
+    fetch_off.py       # extrae los productos de Perú del Parquet de Open Food Facts
+    normalize_off.py   # productos de off.db y exclusión de valores imposibles
+    catalog_db.py      # escribe catalog.db y off.db con sus índices FTS5
+    validate.py        # las validaciones de abajo
     quality_report.py  # genera out/quality-report.md
+    build_catalog.py   # comando único: todo lo anterior y la copia a assets/db/
   curated/             # CSV versionados, ver abajo
   raw/                 # caché de descargas, fuera de git
   out/                 # catalog.db, off.db y quality-report.md recién generados
   tests/               # pruebas del pipeline y muestra de control
 ```
 
-El pipeline genera los archivos en `out/` y, si todas las validaciones pasan, los copia a `assets/db/` en la raíz del proyecto. Los dos `.db` de `assets/db/` se versionan en git, para que la app compile sin tener que ejecutar el pipeline.
+El pipeline genera los archivos en `out/` y, si todas las validaciones pasan, los copia a `assets/db/` en la raíz del proyecto junto con `manifest.json`. Los dos `.db` y el manifiesto se versionan en git, para que la app compile sin tener que ejecutar el pipeline. El comando único es `uv run --directory data-pipeline python -m pipeline.build_catalog`; con `--refresh` vuelve a descargar todo. `--skip-golden` omite la muestra de control y solo sirve mientras se llena: el reporte lo advierte.
 
 Los `source_id` de los alimentos propios (`source = 'curated'`) llevan siempre un prefijo que indica su tipo, como `dish-lomo-saltado` o `prod-7750000000000`. Así nunca coinciden con un código de las TPCA (`A12`, `SE25`), y las columnas de `curated/` que solo guardan `source_id` no son ambiguas. El pipeline falla si encuentra un `source_id` propio sin prefijo.
 
@@ -243,10 +266,10 @@ Archivos de `curated/`. Todos llevan una columna `source` obligatoria, y el pipe
 Validaciones que el pipeline ejecuta siempre:
 
 1. **Conteos contra la fuente**: 1 125 alimentos y 1 103 filas de preparaciones antes de consolidar los estratos. Si no coinciden, el pipeline falla. Tras consolidar se esperan 567 preparaciones. Si el número es otro, se anota en el reporte para investigarlo.
-2. **Rangos**: ningún valor negativo y ningún macronutriente mayor que 100 g por 100 g. Si ocurre, el pipeline falla, porque indica un error de lectura.
+2. **Rangos**: ningún valor negativo y ningún macronutriente mayor que 100 g por 100 g. Si ocurre en las TPCA, el pipeline falla, porque indica un error de lectura. En Open Food Facts un valor imposible es un error de quien cargó el producto: el producto se excluye de `off.db` y se lista en el reporte. Ahí cuentan como imposibles un macronutriente o el sodio por encima de 100 g por 100 g y más de 950 kcal por 100 g (la grasa pura da 900 con el factor de Atwater, pero su energía bruta ronda 9.4 kcal/g y hay etiquetas de aceite que declaran 929). También se excluyen los códigos que no son GTIN.
 3. **Coherencia energética**: comparar las kcal declaradas con `4 × proteína + 4 × carbohidratos disponibles + 9 × grasa + 2 × fibra`. Si faltan los carbohidratos disponibles, se usan los totales menos la fibra. Si falta algún otro término, la comprobación se omite para ese alimento. Las diferencias mayores al 15 % se listan en el reporte, sin corregirlas.
 4. **Duplicados** por nombre normalizado y por código de barras, listados en el reporte.
-5. **Muestra de control**: `tests/golden_tpca.csv` con 30 alimentos copiados a mano desde el PDF oficial por el dueño del proyecto. El pipeline debe reproducirlos con exactitud. Esta muestra no la genera Claude Code, porque es la única verificación independiente del proceso.
+5. **Muestra de control**: `tests/golden_tpca.csv` con 30 alimentos copiados a mano desde el PDF oficial por el dueño del proyecto. El pipeline debe reproducirlos con exactitud, y falla si el archivo tiene menos de 30 filas. Esta muestra no la genera Claude Code, porque es la única verificación independiente del proceso.
 6. **Búsqueda**: una prueba en Python abre el `catalog.db` generado y confirma que "aji" encuentra "ají" y que "platano" encuentra "plátano".
 7. **Reporte de cobertura**: porcentaje de valores nulos por nutriente y por grupo, y completitud de los productos de Open Food Facts.
 
@@ -254,14 +277,17 @@ Buenas prácticas al leer la web del INS: revisar su `robots.txt`, identificarse
 
 ## 11. Pendientes por verificar
 
-Lo siguiente no se pudo confirmar durante la investigación y queda como primera tarea de la fase de datos:
+Resuelto en la fase 1 (11 de octubre de 2026):
 
-- **Qué platos trae exactamente el grupo S.** Solo se pudieron ver los primeros 45 (hasta "Chupe de pescado"), porque la herramienta de lectura devolvía siempre la primera página. Falta confirmar que estén lomo saltado, ají de gallina, arroz con pollo y los demás segundos. Los códigos SS llegan al menos hasta SS377, lo que sugiere buena cobertura.
-- Que las 1 103 filas de la web correspondan a las 567 preparaciones del PDF.
-- Completitud nutricional de los productos peruanos en Open Food Facts.
+- **Qué platos trae el grupo S**: la lista completa de los 567 platos está al final de `out/quality-report.md`. De los platos consultados están lomo saltado (SS155, "con arroz"), arroz con pollo (SS33), seco de res (SS294 a SS297), arroz chaufa de pollo (SS23), pollo a la brasa (SS196, "con papas fritas"), causa (SE15, SE17, SE18) y papa a la huancaína (SE74). No están tal cual: ají de gallina (solo SS335, de laboratorio; existe SS10 "Ají de pollo con arroz"), tallarines verdes solos (SS325 y SS327 los traen con pollo o res) y tacu tacu solo (SS307 a SS311, siempre con proteína).
+- Las 1 103 filas de la web corresponden a los 567 códigos del PDF.
+- Completitud de Open Food Facts: ver la sección 4.
+
+Sigue pendiente:
+
 - Si el proyecto de 2022 que cambiaba los parámetros de los octógonos fue adoptado.
 - Ubicación actual de la "Tabla de Composición de Alimentos Industrializados" de 2002, cuyo enlace oficial está roto.
-- Términos de reutilización de datos de la web de las TPCA.
+- Términos de reutilización de datos de la web de las TPCA: la web no tiene términos de uso ni cláusula de reutilización. El PDF autoriza la reproducción citando la fuente.
 
 ## Fuentes
 

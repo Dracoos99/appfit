@@ -36,8 +36,8 @@ uv sync --directory data-pipeline
 | `npm run lint` | ESLint con las reglas de Prettier |
 | `npm run format` | Aplica Prettier a todo el proyecto |
 | `npx tsc --noEmit` | Verificación de tipos |
-| `uv run --directory data-pipeline pytest` | Pruebas del pipeline, incluida la del índice FTS5 |
-| `uv run --directory data-pipeline python -m pipeline.build_search_demo` | Regenera `assets/db/search-demo.db` |
+| `uv run --directory data-pipeline pytest` | Pruebas del pipeline, incluidas las de los archivos de `assets/db/` |
+| `uv run --directory data-pipeline python -m pipeline.build_catalog` | Regenera `catalog.db`, `off.db` y `manifest.json` y los copia a `assets/db/` |
 
 Antes de dar un cambio por terminado: `npm test`, `npm run lint`, `npx tsc --noEmit` y, si se tocó el pipeline, `uv run --directory data-pipeline pytest`.
 
@@ -73,9 +73,28 @@ npx cross-env APP_VARIANT=preview npx expo config --type public
 
 ## Pipeline de datos
 
-Vive en `data-pipeline/` y es un paquete de Python (`pipeline`) gestionado con uv. Escribe en `data-pipeline/out/`, valida lo generado y solo entonces copia los archivos a `assets/db/`, que se versiona en git para que la app compile sin ejecutar el pipeline.
+Vive en `data-pipeline/` y es un paquete de Python (`pipeline`) gestionado con uv. El detalle de fuentes, modelo y validaciones está en `02-datos-alimentos.md` §8 a §10.
 
-En la fase 0 solo existe `build_search_demo`, que genera la base de la prueba técnica: 20 nombres de alimentos con su grupo, sin valores nutricionales, y un índice FTS5 con `unicode61 remove_diacritics 2`. La prueba `test_committed_asset_is_up_to_date` falla si se cambia la lista y no se regenera el archivo. En la fase 1 se reemplaza por `build_catalog`.
+```powershell
+uv run --directory data-pipeline python -m pipeline.build_catalog              # desde la caché, ~2 s
+uv run --directory data-pipeline python -m pipeline.build_catalog --refresh    # descarga todo de nuevo, ~6 min
+```
+
+- **Descargas**: las 24 páginas de la web de las TPCA (3 s de pausa entre una y otra) y el extracto peruano de Open Food Facts, que DuckDB saca del Parquet de Hugging Face (~5 min, ~375 MB transferidos). Quedan en `data-pipeline/raw/`, fuera de git; sin `--refresh` no se vuelve a pedir nada.
+- **Salida**: `catalog.db`, `off.db`, `manifest.json` y `quality-report.md` en `data-pipeline/out/`. Solo si las siete validaciones pasan, los tres primeros se copian a `assets/db/`, que se versiona en git para que la app compile sin ejecutar el pipeline.
+- **Determinismo**: los archivos no llevan fechas de generación y su versión es un hash del contenido. Regenerar con los mismos datos no produce cambios en git, y la app solo vuelve a copiar una base cuando su versión cambia.
+- **Revisar el reporte** después de cada generación: coberturas, incoherencias energéticas, duplicados, platos de alta variabilidad, productos excluidos y la lista de los 567 platos del grupo S.
+
+### La muestra de control (`data-pipeline/tests/golden_tpca.csv`)
+
+Es la única verificación independiente del pipeline, por eso se llena a mano y nunca la genera Claude Code.
+
+1. Abre el PDF de las TPCA, 11.ª edición (enlace en `02-datos-alimentos.md`, "Fuentes"). La tabla principal está en las páginas 16 a 104.
+2. Elige 30 alimentos de grupos distintos. Conviene incluir alguno con "•" (sin dato).
+3. Copia una fila por alimento con estas columnas: `source_id, name, energy_kcal, protein_g, fat_g, carbs_total_g, carbs_avail_g, fiber_g, sodium_mg`. El código va sin espacio (`A3`, no `A 3`), los números con punto decimal tal como están impresos, y el "•" se deja vacío. Ejemplo: `A3,Arroz blanco corriente,358,7.8,0.7,77.6,,,19`.
+4. Ejecuta `build_catalog` sin `--skip-golden`. Si un valor no coincide, el error dice el código, la columna y los dos valores.
+
+Mientras el archivo tenga menos de 30 filas, `build_catalog` falla sin copiar nada, salvo con `--skip-golden`. La prueba de pytest que compara la muestra con el `catalog.db` versionado se salta, con aviso, mientras el archivo esté vacío.
 
 ## Compilaciones con EAS
 
@@ -91,7 +110,7 @@ Cuándo hay que compilar de nuevo la development build:
 - Al agregar o quitar un paquete con código nativo (por ejemplo `expo-camera`).
 - Al cambiar configuración nativa: identificador, nombre, esquema, ícono, splash, plugins o permisos en `app.json` o `app.config.ts`.
 
-No hace falta compilar al cambiar TypeScript, textos, estilos ni `assets/db/search-demo.db`: Metro los sirve.
+No hace falta compilar al cambiar TypeScript, textos, estilos ni los archivos de `assets/db/` (`catalog.db`, `off.db`, `manifest.json`): Metro los sirve, y la app vuelve a copiar una base cuando cambia su versión.
 
 La primera compilación pregunta si EAS genera el keystore de Android: responde que sí. Después, descárgalo con `eas credentials -p android` (opción del keystore) y guárdalo fuera del repositorio. Un APK firmado con otra clave no se instala encima del anterior.
 
@@ -130,6 +149,9 @@ VS Code conserva el `PATH` de cuando se abrió. Ciérralo por completo y vuelve 
 
 **La compilación de EAS falla en "Install dependencies" con `npm ci` y "Missing: … from lock file".**
 El npm de EAS no coincide con el que generó `package-lock.json`. Revisa que `"node"` en `eas.json` sea la versión de `node --version` en tu equipo. Los logs completos se ven en la página de la compilación en expo.dev.
+
+**`build_catalog --refresh` falla al descargar Open Food Facts con HTTP 429.**
+Hugging Face limita las solicitudes a su URL `/resolve/` (3 000 cada 5 minutos). El pipeline la resuelve una sola vez; si aun así aparece, espera 5 minutos y vuelve a intentar. El extracto anterior sigue en `raw/off/` mientras no termine uno nuevo.
 
 **`npm install` falla con `ERESOLVE` y `react-dom`.**
 `react-dom` debe seguir en `package.json` con la misma versión que `react` (decisión F0-6). Si se borró, reinstálalo con `npx expo install react-dom`.

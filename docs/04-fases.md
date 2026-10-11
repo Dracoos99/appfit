@@ -65,6 +65,8 @@ Alcance, según `02-datos-alimentos.md`:
 - La pantalla de búsqueda de la fase 0 lee el catálogo real. Se eliminan `assets/db/search-demo.db`, `data-pipeline/src/pipeline/build_search_demo.py` y su prueba, y el `forceOverwrite` permanente de `src/app/_layout.tsx`.
 - La copia de `catalog.db` y `off.db` desde los assets, con la comparación de versiones y la solo lectura que describe la sección 8 de `02-datos-alimentos.md`.
 
+Notas de la implementación: la fuente es la web de las TPCA, con el PDF como referencia (F1-1 a F1-7 en `01-decisiones.md`). No hace falta una compilación de EAS, porque no hay módulos nativos nuevos. Mientras `tests/golden_tpca.csv` esté vacío, el pipeline solo copia a `assets/db/` con `--skip-golden`; la fase no se cierra sin la muestra.
+
 Criterios de aceptación:
 
 - Los conteos coinciden con la fuente: 1 125 alimentos y 1 103 filas de preparaciones antes de consolidar.
@@ -183,7 +185,7 @@ Alcance:
 - Extracción de TAFERA: porciones en medidas caseras (tabla I) y factores de cocido a crudo (tabla II) hacia `curated/`.
 - Uso de los factores: registrar un alimento pesado ya cocido y estimar el peso final de una receta cuando no se conoce.
 - Completado de azúcares, grasa saturada y fibra desde USDA con `usda_map.csv`.
-- Las primeras 10 recetas estándar de platos peruanos, con la receta visible y su fuente. La lista crece después hasta 30 o 50.
+- Las primeras 10 recetas estándar de platos peruanos, con la receta visible y su fuente. La lista crece después hasta 30 o 50. Candidatos naturales: los que el grupo S no trae tal cual (ají de gallina, tallarines verdes y tacu tacu solos, ver 02 §11).
 - Porciones personales guardadas, por ejemplo "mi plato de almuerzo".
 
 Criterios de aceptación:
