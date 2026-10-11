@@ -25,21 +25,28 @@ Si una tarea contradice estos documentos, detente y pregunta antes de seguir. Si
 - Jest 29 con `jest-expo` y React Native Testing Library 14, cuya API es asíncrona (`await render()`).
 - Pipeline de datos en Python con `uv` dentro de `data-pipeline/`.
 
-Instala los paquetes de Expo con `npx expo install <paquete>` para obtener la versión compatible con el SDK. No instales versiones `@next`, `@rc` ni `@beta`, aunque lo indique la documentación de una librería. Antes de usar una API de Expo que no hayas usado en este repositorio, consulta su documentación actual, porque cambia entre versiones.
+Instala los paquetes de Expo con `npx expo install <paquete>` para obtener la versión compatible con el SDK. No instales versiones `@next`, `@rc` ni `@beta`, aunque lo indique la documentación de una librería. Antes de usar una API de Expo que no hayas usado en este repositorio, consulta su documentación actual, porque cambia entre versiones. La del SDK 57 está en https://docs.expo.dev/versions/v57.0.0/.
+
+TypeScript 6 no carga los paquetes `@types` globales por defecto: `tsconfig.json` los lista en `types` (hoy solo `jest`).
 
 ## Comandos
 
-Actualiza esta sección al cerrar la fase 0 con los comandos reales.
+Detalle, compilaciones y solución de problemas en `docs/desarrollo.md`.
 
 ```
-npm test                 # pruebas unitarias
-npm run lint             # ESLint
+npm test                 # pruebas unitarias (Jest)
+npm run lint             # ESLint con Prettier
 npx tsc --noEmit         # tipos
-npx expo start --dev-client
-eas build -p android --profile preview    # APK
-uv run --directory data-pipeline python -m pipeline.build_catalog
+npm run format           # aplica Prettier
+npm start                # Metro para la development build (APP_VARIANT=development)
 uv run --directory data-pipeline pytest
+uv run --directory data-pipeline python -m pipeline.build_search_demo   # regenera assets/db/search-demo.db
+npx cross-env APP_VARIANT=development npx expo export --platform android --no-bytecode   # comprueba el empaquetado; borra dist/ después
+eas build -p android --profile development   # development build: gasta 1 de las 15 compilaciones del mes
+eas build -p android --profile preview       # APK: gasta 1 de las 15 compilaciones del mes
 ```
+
+`expo export` necesita `--no-bytecode` en este equipo: una directiva de Control de aplicaciones de Windows bloquea `hermesc.exe`. No afecta a `npm start` ni a EAS.
 
 ## Estructura
 

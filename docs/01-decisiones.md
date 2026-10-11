@@ -85,7 +85,7 @@ Consecuencia importante: cada registro del diario guarda una **copia de los valo
 
 - **Development build desde el primer día**, no Expo Go. Varias librerías previstas (Health Connect, widgets) no funcionan en Expo Go, y Expo lo desaconseja para proyectos reales.
 - **APK con EAS Build en la nube** (decisión A3): perfil `preview` con `"android": { "buildType": "apk" }` y el comando `eas build -p android --profile preview`. El plan gratuito da 15 compilaciones de Android al mes, de a una por vez, en una cola de baja prioridad que en horas pico puede pasar de 90 minutos. Los cambios que solo tocan JavaScript no necesitan compilar de nuevo.
-- **Alternativa local, si la cuota o la cola se vuelven un problema**: `npx expo run:android --variant release` con Android Studio, JDK 17 y el SDK de Android 36. `eas build --local` no tiene soporte oficial en Windows. Antes de compilar en local hay que mover el proyecto a una ruta sin espacios, porque la guía de Reanimated advierte que con espacios la compilación puede fallar.
+- **Alternativa local, si la cuota o la cola se vuelven un problema**: `npx expo run:android --variant release` con Android Studio, JDK 17 y el SDK de Android 36. `eas build --local` no tiene soporte oficial en Windows. La guía de Reanimated advierte que la compilación puede fallar en una ruta con espacios: desde la fase 0 el proyecto está en `C:\dev\appfit`, sin espacios y fuera de OneDrive (ver "Decisiones de la fase 0").
 - **Firma**: respalda el keystore (`eas credentials`). Un APK firmado con otra clave no se instala encima del anterior y obliga a desinstalar, con pérdida de datos.
 - **Dos variantes en el mismo teléfono**: la development build usa el identificador `com.jeijei.appfit.dev` y el APK de uso diario `com.jeijei.appfit`. Así conviven sin reemplazarse, y los datos reales del APK no se pierden mientras se desarrolla. Es importante porque el respaldo llega recién en la fase 5.
 - **Módulos nativos y cuota**: un módulo nativo es una librería con código Android propio (`expo-sqlite`, `expo-camera`, la de SVG, Skia). Agregar uno obliga a compilar de nuevo la development build; cambiar solo JavaScript no. Conviene agrupar los módulos nativos de cada fase para compilar pocas veces.
@@ -137,6 +137,19 @@ Resueltas el 11 de octubre de 2026, en la revisión del plan previa a la fase 0.
 | A12 | Íconos | Propios, con la gramática de la guía de estilos | Ver `05-estilos.md` |
 
 Las fechas locales en texto, el `.gitattributes`, las dos variantes de identificador, el `weight_log` desde la fase 2 y los prefijos de `curated/` también se acordaron en el arranque y están en sus secciones.
+
+## Decisiones de la fase 0
+
+Tomadas el 11 de octubre de 2026, al planificar y ejecutar la fase 0.
+
+| # | Decisión | Resultado | Motivo o consecuencia |
+|---|---|---|---|
+| F0-1 | Ubicación del proyecto | `C:\dev\appfit`, fuera de OneDrive | OneDrive intenta sincronizar `node_modules`, con cientos de miles de archivos, y puede bloquearlos durante la instalación. La ruta no tiene espacios, lo que también evita el problema de Reanimated de la sección 4 |
+| F0-2 | Plurales sin `Intl.PluralRules` | Polyfill `intl-pluralrules` | Ver la fila "Textos" de la sección 2, con su limitación en los millones exactos |
+| F0-3 | `APP_VARIANT` en local | `cross-env` como dependencia de desarrollo | `APP_VARIANT=development expo start` no funciona en PowerShell ni en cmd. `npm start` fija la variante con `cross-env`, así que Metro usa el esquema `appfit-dev` de la development build |
+| F0-4 | Probar el índice FTS5 fuera del teléfono | Python con pytest en `data-pipeline/` | El índice lo genera el pipeline, y el Python del equipo trae SQLite 3.50.4 con FTS5. Evita una dependencia nativa de SQLite para Node. La prueba de Python y la de `toFtsQuery` en Jest comparten las mismas cadenas de consulta |
+| F0-5 | Base de la prueba técnica | `assets/db/search-demo.db`, no `catalog.db` | `SQLiteProvider` solo copia la base si no existe en el teléfono. Con otro nombre, el `catalog.db` real de la fase 1 no choca con una copia vieja. Mientras exista, se abre con `forceOverwrite` |
+| F0-6 | `react-dom` en `package.json` | Se conserva, fijado en la versión de React | `expo-router` depende de `@radix-ui` y `vaul` (para web), que lo exigen como dependencia par. Sin fijarlo, npm instala la última versión, que pide otra versión de React, y `npm install` falla. No entra en el APK |
 
 ## Fuentes
 

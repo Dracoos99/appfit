@@ -40,10 +40,10 @@ Alcance:
 
 Cómo crear el proyecto en esta carpeta, según lo verificado en el arranque:
 
-- `create-expo-app` se niega a crear el proyecto en una carpeta que ya tiene archivos, y además no acepta nombres de carpeta con espacios. El proyecto se genera en una carpeta hermana con nombre válido, por ejemplo `npx create-expo-app@latest fit-tmp --template default@sdk-57`, y se fusiona a mano con esta. Hay que fijar `@sdk-57`, porque en cuanto salga el SDK 58 la herramienta lo elegiría por defecto.
+- `create-expo-app` se niega a crear el proyecto en una carpeta que ya tiene archivos, y además no acepta nombres de carpeta con espacios. El proyecto se generó en una carpeta hermana con `npx create-expo-app@latest fit-tmp --template default@sdk-57 --no-install --no-agents-md` y se fusionó a mano con esta. Hay que fijar `@sdk-57`, porque en cuanto salga el SDK 58 la herramienta lo elegiría por defecto.
 - No se copia `scripts/reset-project.js`: mueve o borra `src/` y eliminaría la estructura del proyecto.
-- La plantilla trae pantallas y componentes de ejemplo (`src/app/explore.tsx`, `src/components/`, `src/constants/theme.ts`, `src/hooks/`) y dependencias que la app no usa (`@expo/ui`, `expo-glass-effect`, `expo-symbols`). En el plan de la fase se propone qué se conserva.
-- `create-expo-app` genera un `AGENTS.md` y, al detectar Claude Code, un `.claude/settings.json` que activa el plugin de Expo. Se fusionan con la configuración de la sección "Configuración sugerida" de `PROMPTS.md`.
+- La plantilla trae pantallas y componentes de ejemplo (`src/app/explore.tsx`, `src/components/`, `src/constants/theme.ts`, `src/hooks/`) y dependencias que la app no usa. Se quitaron del `package.json` `@expo/ui`, `expo-glass-effect`, `expo-symbols`, `expo-device`, `expo-image`, `expo-web-browser` y `react-native-web`. Las tres primeras son dependencias del propio `expo-router`, así que siguen en la compilación nativa: quitarlas solo evita usarlas por error. `react-dom` se conserva (ver F0-6 en `01-decisiones.md`).
+- `create-expo-app` ya no genera `CLAUDE.md`, y con `--no-agents-md` tampoco genera `AGENTS.md` (que duplicaría `CLAUDE.md`) ni `.claude/settings.json`. Ese archivo se escribió a mano con la configuración de la sección "Configuración sugerida" de `PROMPTS.md` y el plugin de Expo.
 - Jest se fija en `^29.7.0` y React Native Testing Library 14 con `test-renderer@~1.2.0`.
 
 Criterios de aceptación:
@@ -62,7 +62,7 @@ Alcance, según `02-datos-alimentos.md`:
 - Subconjunto peruano de Open Food Facts.
 - Archivos curados iniciales: `aliases.csv` con los alias del documento y la plantilla vacía de `servings.csv`.
 - Reporte de calidad.
-- La pantalla de búsqueda de la fase 0 lee el catálogo real.
+- La pantalla de búsqueda de la fase 0 lee el catálogo real. Se eliminan `assets/db/search-demo.db`, `data-pipeline/src/pipeline/build_search_demo.py` y su prueba, y el `forceOverwrite` permanente de `src/app/_layout.tsx`.
 - La copia de `catalog.db` y `off.db` desde los assets, con la comparación de versiones y la solo lectura que describe la sección 8 de `02-datos-alimentos.md`.
 
 Criterios de aceptación:

@@ -16,6 +16,7 @@ Fecha de la investigación: 11 de octubre de 2026. Las versiones, precios y lím
 | `docs/03-motor-calculo.md` | Fórmulas, objetivos, macros, límites de seguridad y casos de prueba | Tú y Claude Code |
 | `docs/04-fases.md` | Funcionalidades y plan por fases con criterios de aceptación | Tú y Claude Code |
 | `docs/05-estilos.md` | Sistema de diseño de la interfaz, su adaptación a Android y lo pendiente. La copia del sistema está en `docs/estilos/` | Tú y Claude Code |
+| `docs/desarrollo.md` | Instalación, comandos, compilaciones con EAS y solución de problemas | Tú y Claude Code |
 
 ## Cómo usarlo
 
