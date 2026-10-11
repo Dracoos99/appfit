@@ -1,0 +1,12 @@
+{
+  "searchDemo": {
+    "title": "Prueba de búsqueda",
+    "placeholder": "Busca un alimento",
+    "hint": "Escribe el nombre de un alimento, con o sin tildes. Por ejemplo: aji, platano o pina.",
+    "noResults": "Sin resultados",
+    "resultCount_one": "{{count, number}} resultado",
+    "resultCount_many": "{{count, number}} de resultados",
+    "resultCount_other": "{{count, number}} resultados",
+    "error": "No se pudo completar la búsqueda: {{message}}"
+  }
+}
