@@ -62,7 +62,10 @@ def run(refresh: bool = False, skip_golden: bool = False) -> None:
     catalog_version = write_catalog(OUT_DIR / "catalog.db", catalog, aliases, servings)
     off_version = write_off(OUT_DIR / "off.db", off.products)
     manifest = {"catalog_version": catalog_version, "off_version": off_version}
-    (OUT_DIR / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+    # newline="\n": on Windows write_text would otherwise turn "\n" into CRLF.
+    (OUT_DIR / "manifest.json").write_text(
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
+    )
     with closing(sqlite3.connect(OUT_DIR / "catalog.db")) as conn:
         check_search(conn)
 
@@ -88,7 +91,7 @@ def run(refresh: bool = False, skip_golden: bool = False) -> None:
             off_version=off_version,
         )
     )
-    (OUT_DIR / "quality-report.md").write_text(report, encoding="utf-8")
+    (OUT_DIR / "quality-report.md").write_text(report, encoding="utf-8", newline="\n")
     if golden_error is not None:
         raise golden_error
 
