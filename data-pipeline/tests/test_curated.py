@@ -245,3 +245,26 @@ def test_rejects_bad_ingredients(tmp_path, row, match):
     path = write(tmp_path, "dish_items.csv", f"dish_id,ingredient_source_id,grams_raw,source\n{row}\n")
     with pytest.raises(ValueError, match=match):
         load_dish_items(path, dishes, PHASE6_KNOWN)
+
+
+def test_a_recipe_can_name_the_nutrients_its_source_leaves_without_amount(tmp_path):
+    # «Sal yodada con moderación»: the salt has no amount, so the sodium stays unknown.
+    path = write(
+        tmp_path,
+        "dishes.csv",
+        "dish_id,name,servings,final_cooked_grams,related_source_id,missing_nutrients,source\n"
+        "dish-lomo,Lomo saltado,4,1500,,sodium_mg,CENAN p. 26\n"
+        "dish-tacu,Tacu tacu,4,1400,,,CENAN p. 40\n",
+    )
+    assert [d.missing_nutrients for d in load_dishes(path, PHASE6_KNOWN)] == [("sodium_mg",), ()]
+
+
+def test_rejects_a_missing_nutrient_that_is_not_a_catalog_column(tmp_path):
+    path = write(
+        tmp_path,
+        "dishes.csv",
+        "dish_id,name,servings,final_cooked_grams,related_source_id,missing_nutrients,source\n"
+        "dish-lomo,Lomo saltado,4,1500,,salt,CENAN p. 26\n",
+    )
+    with pytest.raises(ValueError, match="salt"):
+        load_dishes(path, PHASE6_KNOWN)

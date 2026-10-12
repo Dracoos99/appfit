@@ -291,7 +291,7 @@ Archivos de `curated/`. Todos llevan una columna `source` obligatoria, y el pipe
 | `aliases.csv` | `source_id`, `alias`, `source` | 1 |
 | `servings.csv` | `source_id`, `label`, `grams`, `is_default`, `source` | 1 (plantilla) y 6 |
 | `products.csv` | Productos locales cargados a mano desde la etiqueta, con las columnas de `foods` | 4 |
-| `dishes.csv` | `dish_id`, `name`, `servings`, `final_cooked_grams`, `related_source_id`, `source` | 6 |
+| `dishes.csv` | `dish_id`, `name`, `servings`, `final_cooked_grams`, `related_source_id`, `missing_nutrients`, `source` | 6 |
 | `dish_items.csv` | `dish_id`, `ingredient_source_id`, `grams_raw`, `source` | 6 |
 | `cooking_factors.csv` | `source_id`, `method`, `cooked_to_raw_factor`, `source` | 6 |
 | `usda_map.csv` | `source_id`, `fdc_id`, `nutrients`, `source` | 6 |

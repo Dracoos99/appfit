@@ -10,6 +10,8 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
+from pipeline.records import NUTRITION_COLUMNS
+
 CURATED_PREFIXES = ("dish-", "prod-")
 _TPCA_CODE = re.compile(r"^[A-Z]{1,2}\d+$")
 # Group S of the TPCA (prepared dishes): two letters, SS155, SE25.
@@ -106,6 +108,8 @@ class Dish:
     # The group S menu estimate of the same dish, which the recipe goes before in the search.
     related_source_id: str | None
     source: str
+    # Nutrients the source leaves without amount (salt «con moderación»): unknown, not zero.
+    missing_nutrients: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -198,7 +202,13 @@ def load_dishes(path: Path, known_ids: set[str]) -> list[Dish]:
         related = row["related_source_id"] or None
         if related is not None and (related not in known_ids or not _TPCA_DISH.match(related)):
             raise ValueError(f"{where}: related_source_id {related!r} is not a group S dish of the catalog")
-        dishes.append(Dish(dish_id, row["name"], int(row["servings"]), grams, related, row["source"]))
+        missing = tuple(n.strip() for n in row.get("missing_nutrients", "").split(";") if n.strip())
+        for nutrient in missing:
+            if nutrient not in NUTRITION_COLUMNS:
+                raise ValueError(f"{where}: missing_nutrients {nutrient!r} is not a nutrient column")
+        dishes.append(
+            Dish(dish_id, row["name"], int(row["servings"]), grams, related, row["source"], missing)
+        )
     return dishes
 
 

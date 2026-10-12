@@ -89,3 +89,14 @@ def test_a_recipe_notes_the_values_its_ingredients_got_from_usda():
 def test_a_recipe_without_usda_values_has_no_note():
     [dish], _items, _servings = build_dishes([DISH], ITEMS, [RICE, CHICKEN])
     assert "completed" not in dish.provenance
+
+
+def test_a_nutrient_the_source_leaves_without_amount_is_unknown_in_the_recipe():
+    dish = Dish(
+        "dish-arroz-con-pollo", "Arroz con pollo", 4, 1800.0, None, "CENAN", missing_nutrients=("sodium_mg",)
+    )
+    [recipe], _items, _servings = build_dishes([dish], ITEMS, [RICE, CHICKEN])
+
+    assert recipe.sodium_mg is None
+    assert recipe.energy_kcal == pytest.approx((4 * 358 + 6 * 120) / 18)
+    assert recipe.provenance["missing"] == ["sodium_mg"]

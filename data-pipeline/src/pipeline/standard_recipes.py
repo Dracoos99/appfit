@@ -2,7 +2,8 @@
 
 The values per 100 g are calculated over the final cooked weight from the raw grams of
 TPCA ingredients. Nothing is estimated: a value that any ingredient lacks stays missing
-in the recipe, as in the app's own recipes (decision F6-1).
+in the recipe, as in the app's own recipes (decision F6-1), and so does a nutrient the
+source leaves without amount (salt «con moderación» leaves the sodium unknown).
 """
 
 from pipeline.curated import Dish, DishItem, Serving
@@ -39,6 +40,8 @@ def build_dishes(
                     total = None
                     break
                 total += value * item.grams_raw / 100
+            if column in dish.missing_nutrients:
+                total = None
             values[column] = None if total is None else total * 100 / dish.final_cooked_grams
             from_usda = [
                 item.ingredient_source_id
@@ -62,6 +65,7 @@ def build_dishes(
                     "recipe_source": dish.source,
                     "servings": dish.servings,
                     "final_cooked_grams": dish.final_cooked_grams,
+                    **({"missing": list(dish.missing_nutrients)} if dish.missing_nutrients else {}),
                     **({"completed": completed} if completed else {}),
                 },
                 **values,
