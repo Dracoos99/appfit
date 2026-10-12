@@ -1,0 +1,229 @@
+page,group,food,food_notes,method,factor,from_1985
+76,,Arroz blanco corriente,,Sancochado,0.51,0
+76,,Arroz blanco corriente,,Graneado,0.43,0
+76,,Arroz blanco corriente,,Panetela,0.28,1
+76,,Arroz blanco corriente,,Tostado,1.18,1
+76,,"Avena, hojuelas de",,Sancochada,0.13,1
+76,,Cebada perlada,,Sancochada,0.37,1
+76,,Cebada,,Tostada,1.16,1
+76,,Fideo tallarín delgado,,Sancochado,0.34,0
+76,,Fideo tallarín grueso,,Sancochado,0.4,0
+76,,Fideo cabello de angel,,Sancochado,0.25,0
+76,,Fideo corbata,,Sancochado,0.52,1
+76,,Fideo entrefino,,Sancochado,0.31,1
+76,,Fideo entrefino,,Tostado,1.13,1
+76,,Fideo especial de huevo,,Frito,0.93,1
+76,,Fideo especial de huevo,,Tostado,1.11,1
+76,,Kiwicha,,Tostado,1.16,0
+76,,Maiz fresco (choclo) en grano,,Sancochado,0.94,0
+76,,Maiz fresco (choclo) entero,,Sancochado,1.02,0
+76,,Maíz pelado seco,,Sancochado,0.44,1
+76,,Maíz mote,,Sancochado,0.46,1
+76,,Maíz,,Tostado c/aceite,0.93,1
+76,,Maíz,,Tostado s/ aceite,1.17,1
+76,,Pan,,Frito,0.92,1
+76,,Quinua blanca,,Sancochado,0.23,0
+76,,Quinua blanca,,Tostada,1.18,0
+76,,Quinua roja,,Sancochada,0.23,0
+76,,Trigo pelado,,Sancochado,0.41,0
+77,,Ajo,,Sancochado,1.01,1
+77,,Acelga,,Sancochada,1.25,1
+77,,Ají verde,,Sancochado,1.19,1
+77,,Albahaca,,Sancochada,1.51,1
+77,,Alcachofa,,Sancochada,2.81,1
+77,,Apio,,Sancochado,0.99,1
+77,,Berenjena,,Sancochada,0.85,1
+77,,Brócoli,,Al dente,0.84,0
+77,,Brócoli,,Sancochado,0.89,0
+77,,Caigua,,Sancochado,1.2,0
+77,,Calabaza china,,Sancochada,1.05,1
+77,,Calabaza china,,Saltada,2.36,1
+77,,Cebolla china,,Frita,1.29,1
+77,,Cebolla china,,Sancochada,1.01,1
+77,,Cebolla de cabeza (roja),,Sancochada,1.09,0
+77,,Cebolla de cabeza (roja),,Frita,1.59,0
+77,,Col,,Sancochada,0.99,1
+77,,Coliflor,,Saltada,1.25,1
+77,,Coliflor,,Sancochada,0.85,1
+77,,Culantro,,Sancochada,0.91,1
+77,,Espárrago,,Sancochada,2.74,1
+77,,Espinaca,,Sancochada,1.69,1
+77,,Frijolito chino,,Saltado,2.02,1
+77,,Frijolito chino,,Sancochado,1.03,1
+77,,Nabo,,Sancochado,1.07,1
+77,,Pacchoy,,Sancochado,0.98,1
+77,,Pimiento fresco,,Sancochado,1.01,1
+77,,Rocoto,,Sancochado,1,1
+77,,Tomate italiano (marsano),,Sancochado,1.06,0
+77,,Tomate,,Frito,1.59,1
+77,,Vainitas,,Sancochado,0.95,0
+77,,Zanahoria amarilla,,Sancochado,1.01,0
+77,,Zapallo macre,,Sancochado,1.14,0
+77,,Zapallito italiano,,Sancochado,1.17,1
+78,,Aceituna,,Sancochada,0.52,1
+78,,Guindones secos,,Sancochados,0.69,1
+78,,Higo seco,,Sancochado,0.67,1
+78,,Huesillo seco,,Sancochado,0.58,1
+78,,Manzana,,Sancochada,0.9,1
+78,,Melocotón,,Sancochado,0.99,1
+78,,Membrillo,,Sancochado,0.96,1
+78,,Piña,,Sancochada,1.14,1
+78,,Plátano bellaco verde,,Frito,1.15,0
+78,,Plátano bellaco verde,,Sancochado,1.03,0
+78,,Plátano bellaco maduro,,Frito,1.15,0
+78,,Plátano bellaco maduro,,Horneado,1.34,1
+78,,Plátano bellaco maduro,,Sancochado,1.03,0
+78,,Plátano de isla,,Frito,1.14,1
+78,,Plátano de isla,,Sancochado,0.91,1
+79,PESCADO,"Boquichico, trozo mediano",,Sancochado,1.13,0
+79,PESCADO,"Caballa, trozo mediano",,Sancochado,1.05,0
+79,PESCADO,"Caballa, filete",,Frito,1.56,0
+79,PESCADO,Coco,,Al vapor,1.21,1
+79,PESCADO,Coco,,Frito,1.6,1
+79,PESCADO,Coco,,Sancochado,1.18,1
+79,PESCADO,Huevera de cojinova,,Frita,1.7,1
+79,PESCADO,Jurel,,Sancochado,1.24,0
+79,PESCADO,Jurel,,Frito,1.41,0
+79,PESCADO,Lisa,,Sancochado,1.58,1
+79,PESCADO,Lorna,,Frita,1.55,1
+79,PESCADO,Lorna,,Sancochado,1.36,1
+79,PESCADO,Machete,,Sancochado,1.23,1
+79,PESCADO,"Merluza, filete",,Sancochado,1.31,0
+79,PESCADO,Merluza filete,,Frito,1.54,0
+79,PESCADO,"Merluza, trozo mediano",,Sancochado,1.31,0
+79,PESCADO,Merluza,,Al vapor,1.2,1
+79,PESCADO,Palometa,,Sancochado,1.04,0
+79,PESCADO,Palometa,,Frito,1.94,0
+79,PESCADO,Palometa,,A la parrilla,1.42,0
+79,PESCADO,Pejerrey,,Sancochado,1.5,0
+79,PESCADO,Pejerrey,,Frito,2.12,0
+79,PESCADO,Toyo,,Sancochado,1.43,1
+79,PESCADO,Trucha,,Frito,1.52,0
+79,PESCADO,Trucha,,A la parrilla,1.3,0
+79,CRUSTÁCEOS Y MOLUSCOS,Almeja,ω,Sancochado,1.98,0
+79,CRUSTÁCEOS Y MOLUSCOS,Camarón de río,φ,Sancochado,1.06,0
+79,CRUSTÁCEOS Y MOLUSCOS,Camarón de río,φφ,Sancochado,1.24,0
+79,CRUSTÁCEOS Y MOLUSCOS,Camarón de río,φ,Frito,1.52,0
+79,CRUSTÁCEOS Y MOLUSCOS,Camarón de río,φφ,Frito,1.56,0
+79,CRUSTÁCEOS Y MOLUSCOS,Choros,,Sancochado,1.64,0
+79,CRUSTÁCEOS Y MOLUSCOS,Conchas de abanico,,Sancochado,2.12,0
+79,CRUSTÁCEOS Y MOLUSCOS,Conchas de abanico,,Frito,2.13,0
+79,CRUSTÁCEOS Y MOLUSCOS,Pota,,Sancochado,2.06,0
+79,CRUSTÁCEOS Y MOLUSCOS,Pota,,Frito,2.06,0
+80,POLLO,Ala,,Sancochado,1.18,0
+80,POLLO,Ala,,Frito,1.58,0
+80,POLLO,Brazuelo,,Sancochado,1.38,0
+80,POLLO,Brazuelo,,Frito,1.5,0
+80,POLLO,Ala - brazuelo,,Sancochado,1.3,0
+80,POLLO,Ala - brazuelo,,Frito,1.53,0
+80,POLLO,Carne,,Asado a la olla,1.41,1
+80,POLLO,Corazón,,Sancochado,1.45,0
+80,POLLO,Entero con menudencia,,Sancochado,1.33,1
+80,POLLO,Entero sin menudencia,,Sancochado,1.25,1
+80,POLLO,"Pollo, espinazo de",,Sancochado,1.39,0
+80,POLLO,"Pollo, espinazo de",,Frito,1.44,0
+80,POLLO,"Pollo, entrepierna de",,Sancochado,1.44,0
+80,POLLO,"Pollo, entrepierna de",,Frito,1.65,0
+80,POLLO,Hígado,,Sancochado,1.39,0
+80,POLLO,Hígado,,Frito,1.37,0
+80,POLLO,Filete,,Frito,1.59,0
+80,POLLO,"Pechuga, trozo de",α,Sancochado,1.48,0
+80,POLLO,"Pechuga, trozo de",α,Frito,1.46,0
+80,POLLO,"Pollo, pescuezo de",,Sancochado,1.42,0
+80,POLLO,"Pollo, pescuezo de",,Frito,1.58,0
+80,POLLO,Pierna,,Sancochado,1.22,0
+80,POLLO,Pierna,,Frita,1.42,0
+80,POLLO,Rabadilla,,Sancochada,1.25,0
+80,POLLO,Rabadilla,,Frita,1.51,0
+80,LLAMA / ALPACA,"Llama/alpaca, charqui de",,Sancochado,1.06,0
+80,RES,Bofe,,Sancochado,1.19,0
+80,RES,Hígado,,Frito,1.57,0
+80,RES,Carne,,Asada a la olla,1.75,1
+80,RES,Carne,,Frito,1.78,0
+80,RES,Carne,,Guisada,1.4,1
+80,RES,Carne,,Horneada,1.86,1
+80,RES,Carne,,Sancochado,1.83,0
+80,RES,Carne molida (hamburguesa),,Frito,1.16,1
+80,RES,Criadilla,,Sancochada,2.15,1
+80,RES,Mondongo,,Sancochado,1.45,1
+80,RES,Pata,,Sancochada,1.04,1
+80,RES,Riñón,,Sancochado,2,1
+80,RES,Riñón,,Frito,1.91,1
+80,RES,Seso,,Sancochado,1.11,1
+80,RES,Seso,,Saltado,1.8,1
+81,CARNERO,Carne,,Sancochado,1.6,1
+81,CARNERO,Corazón,,Sancochado,1.67,1
+81,CARNERO,Hígado,,Frito,1.38,1
+81,CARNERO,Mondongo,,Sancochado,1.97,1
+81,CARNERO,Seso,,Sancochado,1.06,1
+81,CARNERO,Charqui,,Sancochado,1.08,1
+81,CONEJO,Carne,π,Sancochada,1.77,0
+81,CONEJO,Carne,π,Frita,2.01,0
+81,CUY,Carne,π,Sancochada,1.77,0
+81,CUY,Carne,π,Frita,2.45,0
+81,CERDO,Carne,,Asado a la olla,1.62,1
+81,CERDO,Carne,,Sancochado,1.66,1
+81,CERDO,Chicharon,,Frito,1.78,1
+81,CERDO,Chuleta,,Frito,1.73,1
+81,CERDO,Pata,,Sancochado,1.27,1
+81,CERDO,Pellejo,,Frito,1.5,1
+81,CERDO,Relleno,,Frito,1.27,1
+81,PATO,Carne,,Asado a la olla,2.13,1
+81,PATO,Carne,,Horneado,2.78,1
+81,PATO,Carne,,Sancochado,1.75,1
+81,PATO,Carne,,Sancochado y frito,2.37,1
+81,PATO,Corazón,,Sancochado,1.73,1
+81,PATO,Hígado,,Sancochado,1.62,1
+81,PATO,Molleja,,Sancochado,1.58,1
+81,PATO,Pata,,Sancochado,1.02,1
+81,PAVO,Carne,,Asado a la olla,1.96,1
+81,PAVO,Carne,,Horneado,1.77,1
+81,PAVO,Carne,,Sancochado,1.46,1
+82,,Maní,,Tostado,1.11,1
+82,,Maní,,Sancochado,0.66,1
+82,HUEVO DE CODORNIZ,Entero,,Sancochado,1.04,0
+82,HUEVO DE GALLINA,Entero,,Sancochado,1.04,0
+82,HUEVO DE GALLINA,Clara,,Sancochado,1.03,0
+82,HUEVO DE GALLINA,Yema,,Sancochado,1.06,0
+82,HUEVO DE GALLINA,Entero,,Pasado,1.03,1
+82,HUEVO DE GALLINA,Entero,,Frito,1.1,0
+82,HUEVO DE GALLINA,Clara,,Frito,1.04,0
+82,HUEVO DE GALLINA,Yema,,Frito,0.95,0
+83,,Arveja fresca,,Sancochado,1.03,0
+83,,Arveja seca partida,,Sancochado,0.44,0
+83,,Frijol canario,,Sancochado,0.51,0
+83,,Frijol castilla,,Sancochado,0.48,0
+83,,Frijol negro,,Sancochado,0.51,0
+83,,Frijol panamito,,Sancochado,0.48,0
+83,,Frijol zarandaja,,Sancochado,0.47,0
+83,,Garbanzo,,Sancochado,0.49,0
+83,,Haba fresca con cáscara,,Sancochado,0.92,0
+83,,Haba fresca sin cáscara,,Sancochado,0.8,0
+83,,Haba seca partida,,Sancochado,0.46,0
+83,,Haba seca con cáscara,,Tostado,1.35,1
+83,,Lenteja chica,,Sancochado,0.43,0
+83,,Lenteja grande,,Sancochado,0.39,0
+83,,Pallar seco (con cáscara),,Sancochado,0.56,0
+83,,Pallar seco (sin cáscara),,Sancochado,0.44,1
+83,,"Betarraga, entero",,Sancochado,1.05,0
+83,,"Betarraga, rodajas",,Sancochado,1.09,0
+83,,"Betarraga, cubos",,Sancochado,1.08,0
+83,,"Camote amarillo, entero",,Sancochado,1.03,0
+83,,"Camote amarillo, rodajas",,Frito,1.34,0
+83,,"Camote morado, entero",,Sancochado,1.02,0
+83,,Mashua,,Sancochada,1.11,0
+83,,"Oca, entero",,Sancochado,0.99,0
+83,,"Olluco, picado tipo juliana",,Sancochado,1.05,0
+83,,"Papa amarilla, entera",,Sancochado,1.02,0
+83,,"Papa blanca perricholi, entera",,Sancochado,1.02,0
+83,,"Papa blanca perricholi, bastones",,Frito,1.72,0
+83,,"Papa blanca, entera",,Horneada,1.43,1
+83,,"Papa huayro, entera",,Sancochado,1.03,0
+83,,"Papa huayro, bastones",,Frito,1.44,0
+83,,Papa seca,,Sancochado,0.35,0
+83,,Yacón,,Sancochado,1.16,0
+83,,"Yuca amarilla, trozo",,Sancochado,1.02,0
+83,,"Yuca amarilla, bastones",,Frito,1.35,0
+83,,"Yuca blanca, trozo",,Sancochado,0.98,0
+83,,"Yuca blanca, bastones",,Frito,1.36,0
+83,,"Yuca blanca, trozo",,Horneado,1.55,1

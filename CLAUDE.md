@@ -45,6 +45,7 @@ uv run --directory data-pipeline pytest
 uv run --directory data-pipeline python -m pipeline.build_catalog       # catalog.db, off.db y manifest.json → assets/db/
 uv run --directory data-pipeline python -m pipeline.build_catalog --refresh       # descarga todo de nuevo (~6 min)
 uv run --directory data-pipeline python -m pipeline.build_catalog --skip-golden   # solo mientras golden_tpca.csv esté incompleto
+uv run --directory data-pipeline python -m pipeline.extract_tafera   # tablas I y II de TAFERA 2016 → curated/tafera_table*.csv
 npx cross-env APP_VARIANT=development npx expo export --platform android --no-bytecode   # comprueba el empaquetado; borra dist/ después
 eas build -p android --profile development   # development build: gasta 1 de las 15 compilaciones del mes
 eas build -p android --profile preview       # APK: gasta 1 de las 15 compilaciones del mes

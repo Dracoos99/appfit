@@ -59,7 +59,18 @@ Las Tablas Auxiliares para la Formulación y Evaluación de Regímenes Alimentar
 - **Tabla II**: factores de conversión de peso de alimentos cocidos a crudos, con 228 entradas. Sirve para registrar un alimento pesado ya cocido y para calcular recetas cuando no se conoce el peso final.
 - **Tabla III**: guía visual de dimensiones de las unidades de consumo, con 557 entradas.
 
-Solo existe en PDF. Su extracción se hace en la fase 6. Hasta entonces, los pesos de las porciones los ingresa el dueño en `curated/servings.csv` a partir de TAFERA o de su propia balanza, siempre con la fuente anotada.
+Solo existe en PDF. La extracción (fase 6) usa la copia del repositorio del INS (registro 20.500.14196/989), cuyo MD5 publica el propio repositorio; la de `lamejorreceta.ins.gob.pe` corta la conexión. `python -m pipeline.extract_tafera` la descarga a `raw/`, comprueba el MD5 y escribe cada fila con su página en `curated/tafera_table1.csv` y `curated/tafera_table2.csv`. El dueño contrastó 20 filas de cada tabla con el PDF (`tests/tafera_sample.csv`), y una prueba las compara con lo extraído cuando el PDF está en `raw/`.
+
+Cómo se lee (`pipeline/tafera.py`), sin estimar nada:
+
+- Las palabras se arman desde los caracteres, línea por línea, porque pdfplumber mezcla las dos líneas de un nombre que están a 6 puntos.
+- Una letra más pequeña es una nota (ε, µ1, Θ2, 1, 2) y nunca forma parte de una cifra. Las notas se guardan aparte.
+- En la tabla I el código ancla cada fila. El alimento es el nombre del bloque de la columna de alimentos donde cae la fila, y la unidad es la celda más cercana dentro de ese bloque: una celda puede abarcar dos o tres filas (una unidad con dos pesos netos) o seguir en la línea de abajo si empieza en minúscula o con paréntesis. Algunas cifras traen punto decimal en lugar de coma (`160.5`).
+- En la tabla II las columnas salen de los encabezados de cada tabla, que pueden ir lado a lado o una debajo de otra. Un título en mayúsculas (POLLO, RES, HUEVO DE GALLINA) es el grupo de las filas siguientes.
+- Un asterisco marca los datos que la edición de 2016 tomó de la de 1985: 111 filas de la tabla I y 106 de la tabla II.
+- La energía impresa en cada fila de la tabla I solo sirve para comprobar que la fila pertenece a su alimento: las kcal por 100 g deben parecerse a las del resto del bloque.
+
+Hallazgos del PDF que no se corrigen solos: en la página 57 las líneas y los nombres ponen las filas 7-6 y 7-13 en la leche fresca, pero sus kcal por 100 g son las de la leche evaporada y la leche en polvo; el código 11-91 aparece dos veces (el segundo debería ser 11-92); y tres alimentos repiten una unidad sin nota que la distinga (harina de trigo, charqui de llama/alpaca y frijol zarandaja sancochado).
 
 ## 4. Productos envasados
 
@@ -314,7 +325,8 @@ Sigue pendiente:
 - [TPCA: lista de alimentos preparados](https://tablasperuanas.ins.gob.pe/lista-alimentos-preparados)
 - [App oficial TPCA para Android](https://play.google.com/store/apps/details?id=app.tpca.ins.gob.pe)
 - [TPCA 2017, 10.ª edición (PDF)](https://lamejorreceta.ins.gob.pe/sites/default/files/2020-12/tablas-peruanas-QR_0.pdf)
-- [TAFERA 2016 (PDF)](https://lamejorreceta.ins.gob.pe/sites/default/files/2020-12/TAFERA%202016%20OK%20final.pdf)
+- [TAFERA 2016 (PDF), repositorio del INS](https://repositorio.ins.gob.pe/handle/20.500.14196/989), la copia que usa el pipeline
+- [TAFERA 2016 (PDF), lamejorreceta](https://lamejorreceta.ins.gob.pe/sites/default/files/2020-12/TAFERA%202016%20OK%20final.pdf), misma edición; el servidor corta la conexión desde el entorno de la nube
 - [Recetario CENAN "Almuerzos familiares saludables", Cajamarca](https://lamejorreceta.ins.gob.pe/sites/default/files/2023-06/06%20Almuerzos%20FAMILIARES%20saludables%20Cajamarca%202023.pdf)
 - [Open Food Facts Perú](https://pe.openfoodfacts.org/)
 - [Open Food Facts: datos y exportaciones](https://world.openfoodfacts.org/data)
