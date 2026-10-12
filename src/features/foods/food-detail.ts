@@ -1,5 +1,6 @@
 import type { FoodSnapshot } from '@/features/diary/entry-from-food';
 import { NUTRIENT_KEYS, type NutritionValues } from '@/features/diary/nutrition';
+import type { OffProduct } from '@/features/scanner/off-normalize';
 
 /** A serving of catalog.db (food_servings): label and weight in grams. */
 export type Serving = { label: string; grams: number; isDefault: boolean };
@@ -55,3 +56,25 @@ export function valuesFromRow(row: NutritionRow): NutritionValues {
 }
 
 export type { NutritionRow };
+
+/** The detail of an Open Food Facts product, from off.db, off_cache or the API. */
+export function offProductDetail(product: OffProduct): FoodDetail {
+  return {
+    origin: 'off',
+    foodKey: product.barcode,
+    source: 'off',
+    kind: 'branded',
+    // A product without a name can only be found by its code, so the code names it.
+    name: product.name ?? product.barcode,
+    brand: product.brand,
+    groupCode: null,
+    quality: 'label',
+    basis: product.basis,
+    values: product.values,
+    needsPreparation: product.needsPreparation,
+    energyKcalMin: null,
+    energyKcalMax: null,
+    provenance: null,
+    servings: [],
+  };
+}

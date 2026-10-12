@@ -235,7 +235,7 @@ En `src/features/progress/`:
 **Fase 4**
 1. ✅ Pipeline de bebidas y preparación, con pytest primero, `--refresh`, `off.db` v2 y el uso en la app (`c3adabb`).
 2. ✅ `expo-camera` y el plugin (`recordAudioAndroid: false`).
-3. Lógica: código, límite, normalización, API, búsqueda del código, octógonos y formulario. ✅ Hechos `barcode.ts` y `rate-limit.ts` con sus pruebas (`c5fab66`); falta el resto.
+3. ✅ Lógica: código, límite, normalización, API, búsqueda del código, octógonos y formulario.
 4. Migración `0002` y repositorios, con pruebas.
 5. Escáner, búsqueda en la caché y carga de los enlazados.
 6. Formulario de etiqueta, enlace, octógonos y porción en el detalle.

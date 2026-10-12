@@ -8,12 +8,17 @@ import { Button } from '@/components/button';
 import { Section, Screen } from '@/components/screen';
 import { SegmentedControl } from '@/components/segmented-control';
 import { TextField } from '@/components/text-field';
-import { createCustomFood, type CustomFoodData } from '@/db/diary-repository';
+import { createCustomFood } from '@/db/diary-repository';
 import { appEnv, userDb } from '@/db/user-db';
 import { useDiaryDay } from '@/features/diary/diary-day';
 import { dateParam, mealParam } from '@/features/diary/route-params';
 
-import { CUSTOM_FOOD_NUTRIENTS, customFoodSchema, type CustomFoodForm } from './custom-food-form';
+import {
+  CUSTOM_FOOD_NUTRIENTS,
+  customFoodSchema,
+  type CustomFoodForm,
+  type CustomFoodValues,
+} from './custom-food-form';
 
 const UNITS = {
   energyKcal: 'kcal',
@@ -29,7 +34,12 @@ const UNITS = {
 const EMPTY_FORM: CustomFoodForm = {
   name: '',
   brand: '',
-  basis: '100g',
+  barcode: '',
+  per: '100g',
+  servingUnit: 'g',
+  servingAmount: '',
+  noLabel: false,
+  linked: null,
   energyKcal: '',
   proteinG: '',
   fatG: '',
@@ -51,12 +61,12 @@ export function CustomFoodScreen() {
   const errorText = (message?: string) =>
     message ? t(message as 'customFood.nameError') : undefined;
 
-  const form = useForm<CustomFoodForm, unknown, CustomFoodData>({
-    resolver: zodResolver(customFoodSchema),
+  const form = useForm<CustomFoodForm, unknown, CustomFoodValues>({
+    resolver: zodResolver(customFoodSchema()),
     mode: 'onTouched',
     defaultValues: EMPTY_FORM,
   });
-  const basis = useWatch({ control: form.control, name: 'basis' });
+  const per = useWatch({ control: form.control, name: 'per' });
 
   const save = form.handleSubmit((data) => {
     const id = createCustomFood(userDb, appEnv, data);
@@ -99,7 +109,7 @@ export function CustomFoodScreen() {
       <Section title={t('customFood.basis')}>
         <Controller
           control={form.control}
-          name="basis"
+          name="per"
           render={({ field }) => (
             <SegmentedControl
               accessibilityLabel={t('customFood.basis')}
@@ -117,7 +127,7 @@ export function CustomFoodScreen() {
           )}
         />
       </Section>
-      <Section title={t(basis === '100ml' ? 'food.per100ml' : 'food.per100g')}>
+      <Section title={t(per === '100ml' ? 'food.per100ml' : 'food.per100g')}>
         {CUSTOM_FOOD_NUTRIENTS.map((key) => (
           <Controller
             key={key}

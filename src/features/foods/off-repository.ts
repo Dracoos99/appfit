@@ -2,7 +2,13 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 
 import type { SearchItem } from '@/features/diary/search';
 
-import { NUTRITION_SQL, valuesFromRow, type FoodDetail, type NutritionRow } from './food-detail';
+import {
+  NUTRITION_SQL,
+  offProductDetail,
+  valuesFromRow,
+  type FoodDetail,
+  type NutritionRow,
+} from './food-detail';
 
 // Products without a name can only be found by barcode (phase 4), so the text search skips them.
 const SEARCH_SQL = `
@@ -52,21 +58,12 @@ export async function getProduct(db: SQLiteDatabase, barcode: string): Promise<F
   if (row === null) {
     return null;
   }
-  return {
-    origin: 'off',
-    foodKey: row.barcode,
-    source: 'off',
-    kind: 'branded',
-    name: row.name ?? row.barcode,
+  return offProductDetail({
+    barcode: row.barcode,
+    name: row.name,
     brand: row.brand,
-    groupCode: null,
-    quality: 'label',
     basis: row.basis,
-    values: valuesFromRow(row),
     needsPreparation: row.needs_preparation === 1,
-    energyKcalMin: null,
-    energyKcalMax: null,
-    provenance: null,
-    servings: [],
-  };
+    values: valuesFromRow(row),
+  });
 }

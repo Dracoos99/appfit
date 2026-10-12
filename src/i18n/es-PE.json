@@ -336,7 +336,11 @@
     "save": "Guardar alimento",
     "nameError": "Escribe un nombre.",
     "over100Error": "No puede pasar de 100 g en 100 g de alimento.",
-    "numberError": "Escribe un número con coma o punto, o déjalo vacío."
+    "numberError": "Escribe un número con coma o punto, o déjalo vacío.",
+    "servingError": "Escribe el tamaño de la porción, mayor que cero.",
+    "barcodeError": "Revisa el código: debe tener 8, 12 o 13 dígitos y el último no coincide.",
+    "barcodeTakenError": "Ya tienes otro producto con este código.",
+    "linkError": "Elige el alimento que se parece a este producto."
   },
   "copy": {
     "title": "Copiar a {{meal}}",
