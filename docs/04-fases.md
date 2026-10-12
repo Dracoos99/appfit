@@ -239,7 +239,7 @@ Notas de la implementación (12 de octubre de 2026): recetas propias y porciones
 
 Cómo se cubren los criterios: `recipe-calc.test.ts` y `test_standard_recipes.py` comparan con el cálculo manual; `test_curated.py`, `test_tafera_curate.py` y `test_dish_measures.py` fallan sin fuente; `catalog-repository.test.ts` y `test_catalog_db.py` ponen la receta antes de su estimado; `test_usda.py` y `test_assets.py` comprueban que cada valor de USDA queda en `provenance.completed` con su `fdc_id`, solo en los alimentos del mapa.
 
-**Estado**: cerrada el 12 de octubre de 2026, etiqueta `fase-6` (creada en la nube; el dueño la sube desde su PC), sin las pruebas en el teléfono, como las fases 3 a 5. Se harán con los pasos 1 a 16 de la fase 6 en `desarrollo.md`. Las pruebas automáticas, el linter y los tipos pasaron; `catalog.db` 4588c2188c0a coincide con la muestra de control en sus 1 125 filas.
+**Estado**: cerrada el 12 de octubre de 2026, etiqueta `fase-6` (creada en la nube; el dueño la sube desde su PC), sin las pruebas en el teléfono, como las fases 3 a 5. Se harán con los pasos de las fases 6 y 7 en `desarrollo.md` (todos menos el 8 y el 9). Las pruebas automáticas, el linter y los tipos pasaron; `catalog.db` 4588c2188c0a coincide con la muestra de control en sus 1 125 filas.
 
 ## Fases 7 a 10
 
@@ -261,7 +261,7 @@ Notas de la implementación (12 de octubre de 2026): decisiones F7-1 a F7-5 en `
 
 Cómo se cubren los criterios: `src/calc/adaptive.test.ts` reproduce las 2 630 kcal a través de la ventana, prueba el suavizado, el tope y cada falta de datos; `goal.test.ts`, los límites de seguridad sobre el gasto observado; `adaptive-proposal.test.ts`, la propuesta, la espera de una semana y que no se proponga nada sin datos; `adaptive-parts.test.tsx`, lo que se muestra.
 
-**Estado**: implementada; faltan las pruebas en el teléfono (pasos en `desarrollo.md`). La fase 6 ya está cerrada: la etiqueta `fase-7` espera la decisión del dueño de cerrarla con o sin esas pruebas.
+**Estado**: cerrada el 12 de octubre de 2026, etiqueta `fase-7` (creada en la nube; el dueño la sube desde su PC), por decisión del dueño sin las pruebas en el teléfono. Se harán con los pasos 8 y 9 de las fases 6 y 7 en `desarrollo.md`. Las pruebas automáticas, el linter y los tipos pasaron.
 
 ### Fase 8 · Cuentas y sincronización
 

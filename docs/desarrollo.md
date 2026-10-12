@@ -180,6 +180,9 @@ Las rutas tipadas salen de `.expo/types/router.d.ts`, que Expo genera al iniciar
 **`npx expo install` falla con "HTTP Proxy Network Error: Forbidden".**
 Pasa en entornos sin acceso a `expo.dev`, como las sesiones de Claude Code en la nube. `EXPO_OFFLINE=1 npx expo install <paquete>` (en PowerShell, `$env:EXPO_OFFLINE=1` antes) toma la versión de `node_modules/expo/bundledNativeModules.json`, la misma tabla del SDK, y no consulta la red.
 
+**Regenerar el catálogo desde una sesión de Claude Code en la nube.**
+El entorno necesita estos dominios: `tablasperuanas.ins.gob.pe` (responde con el `User-Agent` del pipeline), `huggingface.co` y el host al que redirige la descarga del Parquet, `fdc.nal.usda.gov` (SR Legacy), `repositorio.ins.gob.pe` (TAFERA; `lamejorreceta.ins.gob.pe` corta la conexión) y `www.gob.pe` con `cdn.www.gob.pe` (recetarios del CENAN). Un cambio de dominios se aplica a las sesiones nuevas. El proxy no deja pasar HTTP plano: si DuckDB no puede instalar `httpfs`, baja la extensión por HTTPS y descomprímela en `~/.duckdb/extensions/<versión>/linux_amd64/`. Tampoco deja subir etiquetas: se crean en la nube y se suben desde la PC.
+
 **Modo avión y "Metro desconectado".**
 Con la development build, el JavaScript llega desde Metro. Si se corta la red, la app ya cargada sigue funcionando y la búsqueda responde, porque la base está en el teléfono. El aviso de que Metro se desconectó es normal. No recargues la app sin conexión: la development build necesita Metro para volver a cargar. El APK `preview` no tiene esa limitación.
 
