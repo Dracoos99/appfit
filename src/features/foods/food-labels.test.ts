@@ -1,4 +1,4 @@
-import { confidenceKey, isHighVariability, provenanceNote } from './food-labels';
+import { confidenceKey, isHighVariability, provenanceNote, usdaCompleted } from './food-labels';
 
 describe('confidenceKey', () => {
   it('names where the values come from, by quality in the catalog', () => {
@@ -54,5 +54,17 @@ describe('provenanceNote', () => {
   it('has nothing to say for the strata of a menu estimate or without provenance', () => {
     expect(provenanceNote({ groupCode: 'SE', provenance: { strata: ['A', 'B'] } })).toBeNull();
     expect(provenanceNote({ groupCode: 'A', provenance: null })).toBeNull();
+  });
+});
+
+describe('usdaCompleted', () => {
+  it('lists the nutrients completed from USDA, and none for a plain TPCA food', () => {
+    const usda = { source: 'USDA FoodData Central, SR Legacy', fdc_id: 173944 };
+    expect(usdaCompleted({ completed: { sugars_g: usda, fiber_g: usda } })).toEqual([
+      'fiberG',
+      'sugarsG',
+    ]);
+    expect(usdaCompleted({ tpca_note: '*' })).toEqual([]);
+    expect(usdaCompleted(null)).toEqual([]);
   });
 });

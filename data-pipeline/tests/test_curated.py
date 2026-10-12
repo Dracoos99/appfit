@@ -79,3 +79,169 @@ def test_serving_grams_must_be_positive(tmp_path, grams):
 
     with pytest.raises(ValueError):
         load_servings(path, KNOWN)
+
+
+# --- Phase 6: cooking factors, USDA map and standard recipes ---
+
+from pipeline.curated import (  # noqa: E402
+    CookingFactor,
+    Dish,
+    DishItem,
+    UsdaMapping,
+    load_cooking_factors,
+    load_dish_items,
+    load_dishes,
+    load_usda_map,
+)
+
+PHASE6_KNOWN = {"A1", "A12", "C70", "SS155", "SS33"}
+
+
+def test_loads_cooking_factors(tmp_path):
+    path = write(
+        tmp_path,
+        "cooking_factors.csv",
+        "source_id,method,cooked_to_raw_factor,source\nA12,hervido,0.42,TAFERA tabla II p. 120\n",
+    )
+    assert load_cooking_factors(path, PHASE6_KNOWN) == [
+        CookingFactor("A12", "hervido", 0.42, "TAFERA tabla II p. 120")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("row", "match"),
+    [
+        ("A12,hervido,0,TAFERA", "positive"),
+        ("A12,hervido,x,TAFERA", "number"),
+        ("A12,,0.4,TAFERA", "method"),
+        ("A12,hervido,0.4,", "source"),
+        ("Z9,hervido,0.4,TAFERA", "Z9"),
+    ],
+)
+def test_rejects_bad_cooking_factors(tmp_path, row, match):
+    path = write(tmp_path, "cooking_factors.csv", f"source_id,method,cooked_to_raw_factor,source\n{row}\n")
+    with pytest.raises(ValueError, match=match):
+        load_cooking_factors(path, PHASE6_KNOWN)
+
+
+def test_rejects_a_repeated_cooking_method(tmp_path):
+    path = write(
+        tmp_path,
+        "cooking_factors.csv",
+        "source_id,method,cooked_to_raw_factor,source\nA12,hervido,0.4,T\nA12,hervido,0.5,T\n",
+    )
+    with pytest.raises(ValueError, match="repeated"):
+        load_cooking_factors(path, PHASE6_KNOWN)
+
+
+def test_loads_the_usda_map(tmp_path):
+    path = write(
+        tmp_path,
+        "usda_map.csv",
+        "source_id,fdc_id,nutrients,source\nC70,173944,sugars_g;fiber_g,Aprobado por el dueño\n",
+    )
+    assert load_usda_map(path, PHASE6_KNOWN) == [
+        UsdaMapping("C70", 173944, ("sugars_g", "fiber_g"), "Aprobado por el dueño")
+    ]
+
+
+@pytest.mark.parametrize(
+    ("row", "match"),
+    [
+        ("C70,abc,sugars_g,ok", "fdc_id"),
+        ("C70,173944,energy_kcal,ok", "energy_kcal"),
+        ("C70,173944,,ok", "nutrients"),
+        ("C70,173944,sugars_g,", "source"),
+    ],
+)
+def test_rejects_bad_usda_rows(tmp_path, row, match):
+    path = write(tmp_path, "usda_map.csv", f"source_id,fdc_id,nutrients,source\n{row}\n")
+    with pytest.raises(ValueError, match=match):
+        load_usda_map(path, PHASE6_KNOWN)
+
+
+def test_rejects_a_food_mapped_twice_to_usda(tmp_path):
+    path = write(
+        tmp_path,
+        "usda_map.csv",
+        "source_id,fdc_id,nutrients,source\nC70,1,sugars_g,ok\nC70,2,fiber_g,ok\n",
+    )
+    with pytest.raises(ValueError, match="C70"):
+        load_usda_map(path, PHASE6_KNOWN)
+
+
+DISHES = (
+    "dish_id,name,servings,final_cooked_grams,related_source_id,source\n"
+    "dish-arroz-con-pollo,Arroz con pollo,4,1800,SS33,CENAN recetario p. 12\n"
+    "dish-aji-de-gallina,Ají de gallina,6,2100,,CENAN recetario p. 20\n"
+)
+
+
+def test_loads_standard_recipes(tmp_path):
+    path = write(tmp_path, "dishes.csv", DISHES)
+    assert load_dishes(path, PHASE6_KNOWN) == [
+        Dish("dish-arroz-con-pollo", "Arroz con pollo", 4, 1800.0, "SS33", "CENAN recetario p. 12"),
+        Dish("dish-aji-de-gallina", "Ají de gallina", 6, 2100.0, None, "CENAN recetario p. 20"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("row", "match"),
+    [
+        ("arroz,Arroz,4,1800,,src", "dish-"),
+        ("dish-a,Arroz,0,1800,,src", "servings"),
+        ("dish-a,Arroz,2.5,1800,,src", "servings"),
+        ("dish-a,Arroz,4,0,,src", "final_cooked_grams"),
+        ("dish-a,Arroz,4,1800,ZZ1,src", "ZZ1"),
+        ("dish-a,,4,1800,,src", "name"),
+        ("dish-a,Arroz,4,1800,,", "source"),
+    ],
+)
+def test_rejects_bad_recipes(tmp_path, row, match):
+    path = write(
+        tmp_path,
+        "dishes.csv",
+        f"dish_id,name,servings,final_cooked_grams,related_source_id,source\n{row}\n",
+    )
+    with pytest.raises(ValueError, match=match):
+        load_dishes(path, PHASE6_KNOWN)
+
+
+def test_loads_recipe_ingredients_and_needs_one_per_recipe(tmp_path):
+    dishes = load_dishes(write(tmp_path, "dishes.csv", DISHES), PHASE6_KNOWN)
+    items = write(
+        tmp_path,
+        "dish_items.csv",
+        "dish_id,ingredient_source_id,grams_raw,source\n"
+        "dish-arroz-con-pollo,A12,400,CENAN recetario p. 12\n"
+        "dish-aji-de-gallina,A1,300,CENAN recetario p. 20\n",
+    )
+    assert load_dish_items(items, dishes, PHASE6_KNOWN) == [
+        DishItem("dish-arroz-con-pollo", "A12", 400.0, "CENAN recetario p. 12"),
+        DishItem("dish-aji-de-gallina", "A1", 300.0, "CENAN recetario p. 20"),
+    ]
+
+    only_one = write(
+        tmp_path,
+        "dish_items.csv",
+        "dish_id,ingredient_source_id,grams_raw,source\ndish-arroz-con-pollo,A12,400,src\n",
+    )
+    with pytest.raises(ValueError, match="dish-aji-de-gallina"):
+        load_dish_items(only_one, dishes, PHASE6_KNOWN)
+
+
+@pytest.mark.parametrize(
+    ("row", "match"),
+    [
+        ("dish-otro,A12,400,src", "dish-otro"),
+        ("dish-arroz-con-pollo,Z9,400,src", "Z9"),
+        ("dish-arroz-con-pollo,SS33,400,src", "dish"),
+        ("dish-arroz-con-pollo,A12,0,src", "grams_raw"),
+        ("dish-arroz-con-pollo,A12,400,", "source"),
+    ],
+)
+def test_rejects_bad_ingredients(tmp_path, row, match):
+    dishes = [Dish("dish-arroz-con-pollo", "Arroz con pollo", 4, 1800.0, None, "src")]
+    path = write(tmp_path, "dish_items.csv", f"dish_id,ingredient_source_id,grams_raw,source\n{row}\n")
+    with pytest.raises(ValueError, match=match):
+        load_dish_items(path, dishes, PHASE6_KNOWN)

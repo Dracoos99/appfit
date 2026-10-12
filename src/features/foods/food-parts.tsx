@@ -14,7 +14,7 @@ import { formatKcal, formatNumber } from '@/i18n/format';
 import { space, useTheme } from '@/theme';
 
 import type { FoodDetail, Serving } from './food-detail';
-import { confidenceKey, isHighVariability, provenanceNote } from './food-labels';
+import { confidenceKey, isHighVariability, provenanceNote, usdaCompleted } from './food-labels';
 import { OffAttribution } from './off-attribution';
 
 type FactsProps = {
@@ -65,6 +65,20 @@ export function FoodFacts({ origin, quality, detail }: FactsProps) {
       {note?.kind === 'lab' ? (
         <AppText variant="footnote" tone="muted">
           {t('food.labAnalysis')}
+        </AppText>
+      ) : null}
+      {detail?.provenance?.recipe_source ? (
+        <AppText variant="footnote" tone="secondary">
+          {t('food.recipeSource', { source: detail.provenance.recipe_source })}
+        </AppText>
+      ) : null}
+      {detail && usdaCompleted(detail.provenance).length > 0 ? (
+        <AppText variant="footnote" tone="muted">
+          {t('food.usdaCompleted', {
+            nutrients: usdaCompleted(detail.provenance)
+              .map((key) => t(`nutrients.${key}`).toLowerCase())
+              .join(', '),
+          })}
         </AppText>
       ) : null}
       {detail?.linked ? (

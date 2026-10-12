@@ -1,4 +1,4 @@
-import { AMOUNT_SHORTCUTS, initialAmount } from './portion';
+import { AMOUNT_SHORTCUTS, initialAmount, rawFromCooked } from './portion';
 
 describe('initialAmount', () => {
   it('starts from the last amount used of the food', () => {
@@ -20,4 +20,11 @@ describe('initialAmount', () => {
 
 it('offers 50, 100, 150 and 200 as shortcuts', () => {
   expect(AMOUNT_SHORTCUTS).toEqual([50, 100, 150, 200]);
+});
+
+describe('rawFromCooked', () => {
+  it('turns cooked grams into the raw grams the catalog values are for (TAFERA table II)', () => {
+    expect(rawFromCooked(250, 0.42)).toBeCloseTo(105, 10);
+    expect(rawFromCooked(100, 1)).toBe(100);
+  });
 });

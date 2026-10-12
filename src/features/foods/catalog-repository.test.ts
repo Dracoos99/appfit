@@ -2,7 +2,12 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { asyncSqlite, copyOfBundledDb } from '@/db/testing/async-sqlite';
 
-import { findCatalogFoodByBarcode, getCatalogFood, searchCatalog } from './catalog-repository';
+import {
+  findCatalogFoodByBarcode,
+  getCatalogFood,
+  recipesBeforeEstimates,
+  searchCatalog,
+} from './catalog-repository';
 
 describe('searchCatalog', () => {
   let log: jest.SpyInstance;
@@ -113,5 +118,117 @@ describe('findCatalogFoodByBarcode', () => {
     });
     expect(await findCatalogFoodByBarcode(db, ['0000000000000'])).toBeNull();
     expect(await findCatalogFoodByBarcode(db, [])).toBeNull();
+  });
+});
+
+describe('phase 6 in catalog.db', () => {
+  /** A copy of the bundled catalog with a standard recipe and a cooking factor (schema 2). */
+  function catalogWithRecipe() {
+    const raw = copyOfBundledDb('catalog.db');
+    const nextId = (raw.prepare('SELECT MAX(id) + 1 AS id FROM foods').get() as { id: number }).id;
+    raw
+      .prepare(
+        `INSERT INTO foods (id, source, source_id, source_version, kind, name, group_code, basis,
+           energy_kcal, quality, related_source_id, provenance)
+         VALUES (?, 'curated', 'dish-lomo-saltado', 'Recetas estándar de AppFit', 'dish',
+           'Lomo saltado con arroz', NULL, '100g', 150, 'recipe', 'SS155', ?)`,
+      )
+      .run(
+        nextId,
+        JSON.stringify({
+          recipe_source: 'CENAN, recetario, p. 30',
+          servings: 4,
+          final_cooked_grams: 1600,
+        }),
+      );
+    raw
+      .prepare(
+        "INSERT INTO foods_fts (rowid, name, aliases, brand) VALUES (?, 'Lomo saltado con arroz', '', '')",
+      )
+      .run(nextId);
+    raw
+      .prepare(
+        'INSERT INTO food_recipe_items (food_id, ingredient_source_id, grams_raw) VALUES (?, ?, ?)',
+      )
+      .run(nextId, 'A12', 300);
+    raw
+      .prepare(
+        "INSERT INTO food_servings (food_id, label, grams, source, is_default) VALUES (?, '1 porción', 400, 'CENAN', 1)",
+      )
+      .run(nextId);
+    raw.exec(`CREATE TABLE food_cooking_factors (food_id INTEGER NOT NULL, method TEXT NOT NULL,
+      cooked_to_raw_factor REAL NOT NULL, source TEXT NOT NULL, PRIMARY KEY (food_id, method))`);
+    const a12 = (
+      raw.prepare("SELECT id FROM foods WHERE source_id = 'A12'").get() as { id: number }
+    ).id;
+    raw
+      .prepare("INSERT INTO food_cooking_factors VALUES (?, 'hervido', 0.4, 'TAFERA tabla II')")
+      .run(a12);
+    return asyncSqlite(raw);
+  }
+
+  it('puts a standard recipe right before its menu estimate in the search', async () => {
+    const db = catalogWithRecipe();
+    const keys = (await searchCatalog(db, '"lomo"* AND "saltado"*')).map((f) => f.foodKey);
+    expect(keys.indexOf('curated:dish-lomo-saltado')).toBe(keys.indexOf('tpca:SS155') - 1);
+  });
+
+  it('reads a standard recipe with its ingredients, its serving and its source', async () => {
+    const db = catalogWithRecipe();
+    const ingredient = await getCatalogFood(db, 'tpca:A12');
+    const recipe = await getCatalogFood(db, 'curated:dish-lomo-saltado');
+
+    expect(recipe).toMatchObject({
+      source: 'curated',
+      quality: 'recipe',
+      provenance: { recipe_source: 'CENAN, recetario, p. 30' },
+      servings: [{ label: '1 porción', grams: 400, isDefault: true }],
+      recipe: {
+        servings: 4,
+        finalCookedGrams: 1600,
+        ingredients: [
+          {
+            origin: 'catalog',
+            foodKey: 'tpca:A12',
+            name: ingredient?.name,
+            amount: 300,
+            basis: '100g',
+          },
+        ],
+      },
+    });
+  });
+
+  it('reads the cooking factors when the catalog has them, and none in an older catalog', async () => {
+    expect((await getCatalogFood(catalogWithRecipe(), 'tpca:A12'))?.cookingFactors).toEqual([
+      { method: 'hervido', factor: 0.4, source: 'TAFERA tabla II' },
+    ]);
+    const older = asyncSqlite(copyOfBundledDb('catalog.db'));
+    expect((await getCatalogFood(older, 'tpca:A12'))?.cookingFactors).toEqual([]);
+  });
+});
+
+describe('recipesBeforeEstimates', () => {
+  const row = (source_id: string, quality: string, related_source_id: string | null = null) => ({
+    source_id,
+    quality,
+    related_source_id,
+  });
+
+  it('moves a recipe right before its menu estimate, and nothing else', () => {
+    const rows = [
+      row('SE74', 'menu_estimate'),
+      row('C55', 'table'),
+      row('dish-a', 'recipe', 'SE74'),
+      row('dish-b', 'recipe', 'SS1'),
+    ];
+    expect(recipesBeforeEstimates(rows).map((r) => r.source_id)).toEqual([
+      'dish-a',
+      'SE74',
+      'C55',
+      'dish-b',
+    ]);
+    const ahead = [rows[2], rows[0], rows[1]];
+    expect(recipesBeforeEstimates(ahead)).toEqual(ahead);
   });
 });

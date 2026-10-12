@@ -303,7 +303,13 @@
     "labelServing": "Porción de la etiqueta",
     "linkedValues": "Valores de «{{name}}» ({{quality}}): el envase no trae tabla nutricional.",
     "linkedMissing": "El alimento enlazado ya no está en el catálogo, así que este producto no tiene valores.",
-    "source_recipe": "Receta propia"
+    "source_recipe": "Receta propia",
+    "recipeSource": "Receta tomada de: {{source}}. Los valores se calcularon con los ingredientes de las tablas del INS.",
+    "usdaCompleted": "Completado con USDA FoodData Central (SR Legacy, dominio público): {{nutrients}}.",
+    "weighedCooked": "Lo pesé ya cocido",
+    "weighedCookedHint": "Se convierte a crudo con el factor de cocción de TAFERA.",
+    "cookingMethod": "Forma de cocción",
+    "rawEquivalent": "Equivale a {{raw}} g en crudo (factor {{factor}}, {{source}})."
   },
   "nutrients": {
     "energyKcal": "Energía",

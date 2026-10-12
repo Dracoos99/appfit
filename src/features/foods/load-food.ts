@@ -52,6 +52,7 @@ export function customFoodDetail(food: CustomFood, linked?: FoodDetail | null): 
     energyKcalMax: null,
     provenance: null,
     servings: [],
+    cookingFactors: [],
     servingAmount: food.servingAmount,
     linked: isLinked
       ? {
@@ -102,6 +103,7 @@ async function recipeDetail(dbs: FoodDatabases, recipe: RecipeWithItems): Promis
     energyKcalMax: null,
     provenance: null,
     servings: [],
+    cookingFactors: [],
     // One serving of the cooked dish, offered as a shortcut and as the first amount.
     servingAmount: recipeServingGrams(recipe),
     linked: null,

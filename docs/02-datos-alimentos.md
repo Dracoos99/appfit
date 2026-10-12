@@ -115,7 +115,7 @@ La app puede calcular las advertencias de la Ley 30021 cuando el producto tiene 
 - Para alimentos genéricos el conjunto útil es **SR Legacy**, de cobertura amplia y congelado desde 2018. Pesa pocos megabytes en CSV.
 - Uso en este proyecto: completar azúcares, grasa saturada y fibra cuando las TPCA no los traen. Nunca reemplaza las calorías ni los macronutrientes de un alimento que sí está en las TPCA, y no aporta alimentos nuevos al catálogo.
 - El emparejamiento entre un alimento peruano y uno de USDA se hace con una tabla revisada a mano (`curated/usda_map.csv`), no de forma automática por nombre. Cada valor completado así queda anotado en `provenance`.
-- Se hace en la fase 6.
+- Se hace en la fase 6 (decisión F6-10): `pipeline/usda.py` elige los nutrientes por su nombre en `nutrient.csv` ("Sugars, total including NLEA", "Fatty acids, total saturated", "Fiber, total dietary") y `fetch_usda.py` descarga SR Legacy a `raw/usda/` solo si el mapa tiene filas.
 
 ## 6. Fuentes descartadas
 
@@ -171,6 +171,7 @@ foods
 food_servings      -- id, food_id, label ('1 unidad', '1 taza'), grams, source, is_default
 food_aliases       -- food_id, alias
 food_recipe_items  -- food_id (receta estándar), ingredient_source_id, grams_raw
+food_cooking_factors -- food_id, method, cooked_to_raw_factor, source (esquema 2, fase 6)
 food_nutrients     -- food_id, nutrient_code, value (calcio, hierro, vitaminas)
 foods_fts          -- FTS5 sobre name, aliases y brand
 meta               -- catalog_version, fecha de generación, fuentes y textos de atribución
@@ -275,7 +276,7 @@ Archivos de `curated/`. Todos llevan una columna `source` obligatoria, y el pipe
 | `servings.csv` | `source_id`, `label`, `grams`, `is_default`, `source` | 1 (plantilla) y 6 |
 | `products.csv` | Productos locales cargados a mano desde la etiqueta, con las columnas de `foods` | 4 |
 | `dishes.csv` | `dish_id`, `name`, `servings`, `final_cooked_grams`, `related_source_id`, `source` | 6 |
-| `dish_items.csv` | `dish_id`, `ingredient_source_id`, `grams_raw` | 6 |
+| `dish_items.csv` | `dish_id`, `ingredient_source_id`, `grams_raw`, `source` | 6 |
 | `cooking_factors.csv` | `source_id`, `method`, `cooked_to_raw_factor`, `source` | 6 |
 | `usda_map.csv` | `source_id`, `fdc_id`, `nutrients`, `source` | 6 |
 

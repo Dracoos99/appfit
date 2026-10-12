@@ -16,8 +16,20 @@ export type FoodDetail = FoodSnapshot & {
   energyKcalMin: number | null;
   energyKcalMax: number | null;
   /** catalog.db provenance: footnote origin of the TPCA, strata used. */
-  provenance: { tpca_note?: string; origin?: string; strata?: string[] } | null;
+  provenance: {
+    tpca_note?: string;
+    origin?: string;
+    strata?: string[];
+    /** A standard recipe (phase 6): where it was taken from, its servings and cooked weight. */
+    recipe_source?: string;
+    servings?: number;
+    final_cooked_grams?: number;
+    /** Nutrients completed from USDA (phase 6), with the FoodData Central id. */
+    completed?: Record<string, { source: string; fdc_id: number }>;
+  } | null;
   servings: Serving[];
+  /** TAFERA table II (phase 6): raw grams = cooked grams × factor, per cooking method. */
+  cookingFactors: { method: string; factor: number; source: string }[];
   /** The serving on the label of an own product, in g or ml per the basis (phase 4). */
   servingAmount: number | null;
   /**
@@ -96,6 +108,7 @@ export function offProductDetail(product: OffProduct): FoodDetail {
     energyKcalMax: null,
     provenance: null,
     servings: [],
+    cookingFactors: [],
     servingAmount: null,
     linked: null,
     recipe: null,

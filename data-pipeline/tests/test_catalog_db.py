@@ -182,3 +182,74 @@ def test_writes_off_products_with_search_and_meta(tmp_path):
     assert meta["off_snapshot"] == "2025-10-11T00:00:00Z"
     assert meta["schema_version"] == "2"
     assert "Open Database License" in meta["attribution"]
+
+
+# --- Phase 6: standard recipes and cooking factors ---
+
+from pipeline.catalog_db import SCHEMA_VERSION, recipes_before_estimates  # noqa: E402
+from pipeline.curated import CookingFactor  # noqa: E402
+
+RECIPE = Food(
+    source="curated",
+    source_id="dish-papa-a-la-huancaina",
+    source_version="Recetas estándar de AppFit",
+    kind="dish",
+    name="Papa a la huancaína",
+    group_code=None,
+    basis="100g",
+    quality="recipe",
+    energy_kcal=140.0,
+    related_source_id="SE74",
+    provenance={"recipe_source": "CENAN", "servings": 4, "final_cooked_grams": 800.0},
+)
+
+
+def test_writes_recipe_ingredients_and_cooking_factors(tmp_path):
+    path = tmp_path / "catalog.db"
+    write_catalog(
+        path,
+        FOODS + [RECIPE],
+        ALIASES,
+        SERVINGS,
+        recipe_items=[("dish-papa-a-la-huancaina", "B1", 50.0)],
+        cooking_factors=[CookingFactor("C70", "sancochado", 0.95, "TAFERA tabla II")],
+    )
+
+    assert rows(
+        path,
+        "SELECT f.source_id, r.ingredient_source_id, r.grams_raw FROM food_recipe_items r "
+        "JOIN foods f ON f.id = r.food_id",
+    ) == [("dish-papa-a-la-huancaina", "B1", 50.0)]
+    assert rows(
+        path,
+        "SELECT f.source_id, c.method, c.cooked_to_raw_factor, c.source FROM food_cooking_factors c "
+        "JOIN foods f ON f.id = c.food_id",
+    ) == [("C70", "sancochado", 0.95, "TAFERA tabla II")]
+    assert rows(path, "SELECT value FROM meta WHERE key = 'schema_version'") == [(SCHEMA_VERSION,)]
+    assert SCHEMA_VERSION == "2"
+
+
+def test_a_standard_recipe_comes_before_its_menu_estimate(tmp_path):
+    path = tmp_path / "catalog.db"
+    write_catalog(path, FOODS + [RECIPE], ALIASES, SERVINGS)
+
+    with closing(sqlite3.connect(path)) as conn:
+        found = recipes_before_estimates(search(conn, '"huancaina"*'))
+    assert [r["source_id"] for r in found] == ["dish-papa-a-la-huancaina", "SE74"]
+
+
+def test_recipes_before_estimates_moves_only_a_recipe_behind_its_estimate():
+    rows_in = [
+        {"source_id": "SE74", "quality": "menu_estimate", "related_source_id": None},
+        {"source_id": "C55", "quality": "table", "related_source_id": None},
+        {"source_id": "dish-a", "quality": "recipe", "related_source_id": "SE74"},
+        {"source_id": "dish-b", "quality": "recipe", "related_source_id": "SS1"},
+    ]
+    assert [r["source_id"] for r in recipes_before_estimates(rows_in)] == [
+        "dish-a",
+        "SE74",
+        "C55",
+        "dish-b",
+    ]
+    # Already before: nothing moves.
+    assert recipes_before_estimates(rows_in[2:3] + rows_in[:2]) == rows_in[2:3] + rows_in[:2]

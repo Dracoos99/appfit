@@ -9,7 +9,9 @@ import { Button } from '@/components/button';
 import { IconButton } from '@/components/icon-button';
 import { StarIcon } from '@/components/icons';
 import { Section, Screen } from '@/components/screen';
+import { SegmentedControl } from '@/components/segmented-control';
 import { Panel } from '@/components/surfaces';
+import { SwitchRow } from '@/components/switch-row';
 import { useUndo } from '@/components/undo-bar';
 import { useCatalogDb, useOffDb } from '@/db/bundled-databases-provider';
 import {
@@ -30,7 +32,7 @@ import { appEnv, userDb } from '@/db/user-db';
 import { useDiaryDay } from '@/features/diary/diary-day';
 import { entryFromFood } from '@/features/diary/entry-from-food';
 import { entryValues } from '@/features/diary/nutrition';
-import { initialAmount } from '@/features/diary/portion';
+import { initialAmount, rawFromCooked } from '@/features/diary/portion';
 import { dateParam, mealParam } from '@/features/diary/route-params';
 import { parseDecimal } from '@/features/profile/profile-form';
 import { formatNumber } from '@/i18n/format';
@@ -73,6 +75,8 @@ export function FoodScreen() {
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });
   const [text, setText] = useState('');
   const [favorite, setFavoriteState] = useState(() => (ref ? isFavorite(userDb, ref) : false));
+  // Phase 6: the cooking method when the food was weighed cooked; null when weighed raw.
+  const [cookedMethod, setCookedMethod] = useState<string | null>(null);
   // Hooks run before the early returns: a missing reference watches an impossible key.
   const saved = useLiveQuery(
     savedServingsQuery(userDb, ref ?? { origin: 'catalog', foodKey: '' }),
@@ -137,7 +141,10 @@ export function FoodScreen() {
   // Octagons need label values: Open Food Facts and own products with their own values.
   const showOctagons = food.origin === 'off' || (food.origin === 'custom' && food.linked === null);
   const parsed = parseDecimal(text);
-  const amount = parsed !== null && parsed > 0 ? parsed : null;
+  const typed = parsed !== null && parsed > 0 ? parsed : null;
+  // Weighed cooked: the entry keeps the raw grams the catalog values are for (TAFERA II).
+  const factor = food.cookingFactors.find((f) => f.method === cookedMethod) ?? null;
+  const amount = typed !== null && factor !== null ? rawFromCooked(typed, factor.factor) : typed;
   const mealName = t(`meals.${meal}`);
   const unitText = (value: number) =>
     food.basis === '100ml'
@@ -188,12 +195,40 @@ export function FoodScreen() {
         basis={food.basis}
         text={text}
         onChangeText={setText}
-        amount={amount}
+        amount={typed}
         servings={allServings}
       />
+      {food.cookingFactors.length > 0 ? (
+        <View style={styles.cooked}>
+          <SwitchRow
+            label={t('food.weighedCooked')}
+            hint={t('food.weighedCookedHint')}
+            value={cookedMethod !== null}
+            onChange={(on) => setCookedMethod(on ? food.cookingFactors[0].method : null)}
+          />
+          {cookedMethod !== null && food.cookingFactors.length > 1 ? (
+            <SegmentedControl
+              accessibilityLabel={t('food.cookingMethod')}
+              options={food.cookingFactors.map((f) => ({ value: f.method, label: f.method }))}
+              value={cookedMethod}
+              onChange={setCookedMethod}
+            />
+          ) : null}
+          {factor !== null && amount !== null ? (
+            <AppText variant="footnote" tone="secondary" tabular>
+              {t('food.rawEquivalent', {
+                raw: formatNumber(amount, 1),
+                factor: formatNumber(factor.factor, 3),
+                source: factor.source,
+              })}
+            </AppText>
+          ) : null}
+        </View>
+      ) : null}
       <SavedServings
         servings={saved.data}
-        amount={amount}
+        // A saved serving is a raw amount; while weighing cooked, it is not offered.
+        amount={factor === null ? amount : null}
         unit={food.basis === '100ml' ? 'ml' : 'g'}
         onSave={(label) => {
           if (ref === null || amount === null) return;
@@ -211,7 +246,7 @@ export function FoodScreen() {
         title={
           amount === null
             ? t(food.basis === '100ml' ? 'food.per100ml' : 'food.per100g')
-            : t('food.forAmount', { amount: unitText(amount) })
+            : t('food.forAmount', { amount: unitText(typed ?? amount) })
         }
         values={
           amount === null ? food.values : entryValues({ ...food.values, basis: food.basis, amount })
@@ -248,13 +283,15 @@ export function FoodScreen() {
               </View>
             ))}
           </Panel>
-          <Button
-            variant="secondary"
-            label={t('recipe.edit')}
-            onPress={() =>
-              router.push({ pathname: '/recipe', params: { id: food.foodKey, date, meal } })
-            }
-          />
+          {food.origin === 'recipe' ? (
+            <Button
+              variant="secondary"
+              label={t('recipe.edit')}
+              onPress={() =>
+                router.push({ pathname: '/recipe', params: { id: food.foodKey, date, meal } })
+              }
+            />
+          ) : null}
         </Section>
       ) : null}
       {showOctagons ? (
@@ -267,6 +304,9 @@ export function FoodScreen() {
 }
 
 const styles = StyleSheet.create({
+  cooked: {
+    gap: space[2],
+  },
   ingredient: {
     flexDirection: 'row',
     gap: space[3],

@@ -12,11 +12,12 @@ from contextlib import closing
 from dataclasses import asdict
 from pathlib import Path
 
-from pipeline.curated import Alias, Serving
+from pipeline.curated import Alias, CookingFactor, Serving
 from pipeline.parse_tpca import NUTRIENT_UNITS
 from pipeline.records import NUTRITION_COLUMNS, Food, Product
 
-SCHEMA_VERSION = "1"
+# catalog.db 2 (phase 6): food_cooking_factors.
+SCHEMA_VERSION = "2"
 # off.db 2 (phase 4): needs_preparation.
 OFF_SCHEMA_VERSION = "2"
 TOKENIZE = "unicode61 remove_diacritics 2"  # "aji" finds "ají"; "ñ" folds to "n"
@@ -67,6 +68,13 @@ CREATE TABLE food_recipe_items (
   ingredient_source_id TEXT NOT NULL,
   grams_raw REAL NOT NULL
 );
+CREATE TABLE food_cooking_factors (
+  food_id INTEGER NOT NULL REFERENCES foods (id),
+  method TEXT NOT NULL,
+  cooked_to_raw_factor REAL NOT NULL,
+  source TEXT NOT NULL,
+  PRIMARY KEY (food_id, method)
+);
 CREATE TABLE food_nutrients (
   food_id INTEGER NOT NULL REFERENCES foods (id),
   nutrient_code TEXT NOT NULL,
@@ -104,7 +112,8 @@ CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 
 # Same query as src/features/foods/catalog-repository.ts.
 SEARCH_SQL = """
-SELECT f.source, f.source_id, f.name, f.brand, f.group_code, f.quality, f.basis, f.energy_kcal
+SELECT f.source, f.source_id, f.name, f.brand, f.group_code, f.quality, f.basis, f.energy_kcal,
+       f.related_source_id
 FROM foods_fts
 JOIN foods f ON f.id = foods_fts.rowid
 WHERE foods_fts MATCH ?
@@ -141,7 +150,12 @@ def _fresh(path: Path) -> sqlite3.Connection:
 
 
 def write_catalog(
-    path: Path, foods: list[Food], aliases: list[Alias], servings: list[Serving]
+    path: Path,
+    foods: list[Food],
+    aliases: list[Alias],
+    servings: list[Serving],
+    recipe_items: list[tuple[str, str, float]] = (),
+    cooking_factors: list[CookingFactor] = (),
 ) -> str:
     version = _version(
         {
@@ -149,6 +163,8 @@ def write_catalog(
             "foods": [asdict(food) for food in foods],
             "aliases": [asdict(alias) for alias in aliases],
             "servings": [asdict(serving) for serving in servings],
+            "recipe_items": [list(item) for item in recipe_items],
+            "cooking_factors": [asdict(factor) for factor in cooking_factors],
         }
     )
     ids = {food.source_id: index for index, food in enumerate(foods, start=1)}
@@ -197,6 +213,15 @@ def write_catalog(
             "INSERT INTO food_servings (food_id, label, grams, source, is_default) "
             "VALUES (?, ?, ?, ?, ?)",
             [(ids[s.source_id], s.label, s.grams, s.source, int(s.is_default)) for s in servings],
+        )
+        conn.executemany(
+            "INSERT INTO food_recipe_items (food_id, ingredient_source_id, grams_raw) VALUES (?, ?, ?)",
+            [(ids[dish_id], ingredient, grams) for dish_id, ingredient, grams in recipe_items],
+        )
+        conn.executemany(
+            "INSERT INTO food_cooking_factors (food_id, method, cooked_to_raw_factor, source) "
+            "VALUES (?, ?, ?, ?)",
+            [(ids[f.source_id], f.method, f.cooked_to_raw_factor, f.source) for f in cooking_factors],
         )
         units = {code: unit for code, unit in NUTRIENT_UNITS.items() if code not in NUTRITION_COLUMNS}
         meta = {
@@ -251,3 +276,22 @@ def search(conn: sqlite3.Connection, fts_query: str) -> list[dict]:
     cursor = conn.execute(SEARCH_SQL, (fts_query,))
     names = [description[0] for description in cursor.description]
     return [dict(zip(names, row)) for row in cursor.fetchall()]
+
+
+def recipes_before_estimates(rows: list[dict]) -> list[dict]:
+    """A standard recipe goes right before its group S menu estimate (docs/04, phase 6).
+
+    Same rule as recipesBeforeEstimates in src/features/foods/catalog-repository.ts. A recipe
+    already ahead of its estimate, or whose estimate is not in the results, stays put.
+    """
+    result = list(rows)
+    for recipe in [r for r in rows if r["quality"] == "recipe" and r["related_source_id"]]:
+        ids = [row["source_id"] for row in result]
+        if recipe["related_source_id"] not in ids:
+            continue
+        estimate_at = ids.index(recipe["related_source_id"])
+        recipe_at = result.index(recipe)
+        if estimate_at < recipe_at:
+            result.pop(recipe_at)
+            result.insert(estimate_at, recipe)
+    return result

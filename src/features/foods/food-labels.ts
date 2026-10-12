@@ -46,3 +46,14 @@ export function provenanceNote(
   if (origin === undefined) return null;
   return food.groupCode?.startsWith('S') ? { kind: 'lab' } : { kind: 'imputed', origin };
 }
+
+/** The nutrients completed from USDA (phase 6), in the order of the nutrient table. */
+export function usdaCompleted(
+  provenance: FoodDetail['provenance'],
+): ('sugarsG' | 'satFatG' | 'fiberG')[] {
+  const completed = provenance?.completed ?? {};
+  const keys = { sugars_g: 'sugarsG', sat_fat_g: 'satFatG', fiber_g: 'fiberG' } as const;
+  return (['fiber_g', 'sugars_g', 'sat_fat_g'] as const)
+    .filter((column) => column in completed)
+    .map((column) => keys[column]);
+}

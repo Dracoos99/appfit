@@ -18,6 +18,28 @@ const menuDish = {
 };
 
 describe('FoodFacts', () => {
+  it('says where a standard recipe comes from and what USDA completed', async () => {
+    const usda = { source: 'USDA FoodData Central, SR Legacy', fdc_id: 173944 };
+    await render(
+      <FoodFacts
+        origin="catalog"
+        quality="recipe"
+        detail={{
+          source: 'curated',
+          groupCode: null,
+          provenance: { recipe_source: 'CENAN, recetario, p. 30', completed: { fiber_g: usda } },
+          energyKcalMin: null,
+          energyKcalMax: null,
+        }}
+      />,
+    );
+    expect(screen.getByText('Receta estándar')).toBeOnTheScreen();
+    expect(screen.getByText(/Receta tomada de: CENAN, recetario, p. 30/)).toBeOnTheScreen();
+    expect(
+      screen.getByText('Completado con USDA FoodData Central (SR Legacy, dominio público): fibra.'),
+    ).toBeOnTheScreen();
+  });
+
   it('says where a product without a label takes its values from', async () => {
     const product = {
       source: 'custom' as const,

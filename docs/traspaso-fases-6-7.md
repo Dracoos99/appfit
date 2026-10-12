@@ -41,5 +41,7 @@ Plan y avance de las fases 6 y 7, para continuar en otra sesión. **Se borra al 
 
 - Fase 6, parte 1: hecha (migración `0004_recipes`, cálculo, pantallas de receta e ingredientes, porciones personales).
 - Fase 7: implementada (motor, migración `0005_adaptive`, propuesta, `/adaptive` y sección en Progreso). Sin etiqueta hasta cerrar la fase 6.
-- Siguiente: maquinaria del pipeline para la parte 2 y 3 (cargas y validaciones de `curated/`, cálculo de recetas estándar, completado con USDA, orden en la búsqueda), probada con datos de prueba. Después, la extracción real cuando haya red.
-- Red: hasta ahora el entorno sigue rechazando `www.ins.gob.pe`, `repositorio.ins.gob.pe` y `fdc.nal.usda.gov` (403 del proxy). Comprobar con `curl -sS -o /dev/null -w '%{http_code}' https://fdc.nal.usda.gov` antes de la parte 2.
+- Maquinaria del pipeline para las partes 2 y 3: hecha y probada con datos de prueba (cargas de `cooking_factors.csv`, `usda_map.csv`, `dishes.csv` y `dish_items.csv`; `standard_recipes.py`; `usda.py` y `fetch_usda.py`; esquema 2 de `catalog.db` con `food_cooking_factors`; receta antes que su estimado). La app ya lee recetas estándar, factores y completados de USDA. Las plantillas de `curated/` están vacías.
+- `catalog.db` no se regeneró: el pipeline necesita las páginas de las TPCA y `raw/` no está en git. Al regenerar con red, `catalog.db` pasa al esquema 2.
+- Siguiente, con red: descargar TAFERA y SR Legacy, mostrar al dueño la muestra de 20 filas de cada tabla de TAFERA, proponer `usda_map.csv`, buscar las fuentes de los diez platos aprobados y regenerar el catálogo.
+- Pendiente de decidir con el dueño: estimar el peso final de una receta con los factores de cocción cuando hay ingredientes sin factor (F6-11).
