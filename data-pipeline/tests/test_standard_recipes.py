@@ -100,3 +100,25 @@ def test_a_nutrient_the_source_leaves_without_amount_is_unknown_in_the_recipe():
     assert recipe.sodium_mg is None
     assert recipe.energy_kcal == pytest.approx((4 * 358 + 6 * 120) / 18)
     assert recipe.provenance["missing"] == ["sodium_mg"]
+
+
+def test_each_variant_of_a_recipe_lists_the_whole_group_in_its_provenance():
+    acero = Dish("dish-arroz-con-pollo", "Arroz con pollo", 4, 1800.0, "SS33", "CENAN", variant_label="Taza de acero")
+    loza = Dish(
+        "dish-arroz-con-pollo-loza", "Arroz con pollo (taza de loza)", 4, 2000.0, None, "CENAN",
+        variant_of="dish-arroz-con-pollo", variant_label="Taza de loza",
+    )
+    items = ITEMS + [
+        DishItem("dish-arroz-con-pollo-loza", "A12", 550.0, "CENAN"),
+        DishItem("dish-arroz-con-pollo-loza", "G3", 600.0, "CENAN"),
+    ]
+    recipes, _items, _servings = build_dishes([acero, loza], items, [RICE, CHICKEN])
+
+    group = [
+        {"source_id": "dish-arroz-con-pollo", "label": "Taza de acero"},
+        {"source_id": "dish-arroz-con-pollo-loza", "label": "Taza de loza"},
+    ]
+    assert recipes[0].provenance["variants"] == group
+    assert "variant_of" not in recipes[0].provenance
+    assert recipes[1].provenance["variants"] == group
+    assert recipes[1].provenance["variant_of"] == "dish-arroz-con-pollo"

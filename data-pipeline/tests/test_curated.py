@@ -268,3 +268,43 @@ def test_rejects_a_missing_nutrient_that_is_not_a_catalog_column(tmp_path):
     )
     with pytest.raises(ValueError, match="salt"):
         load_dishes(path, PHASE6_KNOWN)
+
+
+VARIANT_HEADER = (
+    "dish_id,name,servings,final_cooked_grams,related_source_id,missing_nutrients,"
+    "variant_of,variant_label,source\n"
+)
+
+
+def test_a_recipe_can_have_variants_of_the_same_dish(tmp_path):
+    path = write(
+        tmp_path,
+        "dishes.csv",
+        VARIANT_HEADER
+        + "dish-lomo,Lomo saltado,4,1500,,,,Taza de acero,CENAN p. 26\n"
+        + "dish-lomo-loza,Lomo saltado (taza de loza),4,1700,,,dish-lomo,Taza de loza,CENAN p. 26\n",
+    )
+    assert [(d.dish_id, d.variant_of, d.variant_label) for d in load_dishes(path, PHASE6_KNOWN)] == [
+        ("dish-lomo", None, "Taza de acero"),
+        ("dish-lomo-loza", "dish-lomo", "Taza de loza"),
+    ]
+
+
+@pytest.mark.parametrize(
+    ("rows", "match"),
+    [
+        ("dish-b,B,4,1700,,,dish-zz,Taza de loza,src\n", "dish-zz"),
+        ("dish-a,A,4,1500,,,,Taza de acero,src\ndish-b,B,4,1700,,,dish-a,,src\n", "variant_label"),
+        ("dish-a,A,4,1500,,,,,src\ndish-b,B,4,1700,,,dish-a,Taza de loza,src\n", "variant_label"),
+        (
+            "dish-a,A,4,1500,,,,Taza de acero,src\ndish-b,B,4,1700,,,dish-a,Taza de loza,src\n"
+            "dish-c,C,4,1700,,,dish-b,Otra,src\n",
+            "dish-b",
+        ),
+        ("dish-a,A,4,1500,,,,Taza de acero,src\ndish-b,B,4,1700,SS33,,dish-a,Taza de loza,src\n", "SS33"),
+    ],
+)
+def test_rejects_variants_that_do_not_form_a_group(tmp_path, rows, match):
+    path = write(tmp_path, "dishes.csv", VARIANT_HEADER + rows)
+    with pytest.raises(ValueError, match=match):
+        load_dishes(path, PHASE6_KNOWN)

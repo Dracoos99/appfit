@@ -253,3 +253,29 @@ def test_recipes_before_estimates_moves_only_a_recipe_behind_its_estimate():
     ]
     # Already before: nothing moves.
     assert recipes_before_estimates(rows_in[2:3] + rows_in[:2]) == rows_in[2:3] + rows_in[:2]
+
+
+def test_a_recipe_variant_is_not_searched_but_stays_in_the_catalog(tmp_path):
+    # The detail of the recipe offers its variants (taza de acero o de loza); the search
+    # shows only the one chosen by default.
+    loza = Food(
+        source="curated",
+        source_id="dish-papa-a-la-huancaina-taza-de-loza",
+        source_version="Recetas estándar de AppFit",
+        kind="dish",
+        name="Papa a la huancaína (taza de loza)",
+        group_code=None,
+        basis="100g",
+        quality="recipe",
+        energy_kcal=138.0,
+        provenance={"variant_of": "dish-papa-a-la-huancaina", "servings": 4, "final_cooked_grams": 900.0},
+    )
+    path = tmp_path / "catalog.db"
+    write_catalog(path, FOODS + [RECIPE, loza], ALIASES, SERVINGS)
+
+    with closing(sqlite3.connect(path)) as conn:
+        found = search(conn, '"huancaina"*')
+    assert [r["source_id"] for r in found] == ["SE74", "dish-papa-a-la-huancaina"]
+    assert rows(path, "SELECT name FROM foods WHERE source_id = ?", (loza.source_id,)) == [
+        ("Papa a la huancaína (taza de loza)",)
+    ]

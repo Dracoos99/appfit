@@ -18,6 +18,12 @@ def build_dishes(
 ) -> tuple[list[Food], list[tuple[str, str, float]], list[Serving]]:
     """The recipes as catalog foods, their ingredients and their «1 porción» serving."""
     by_id = {food.source_id: food for food in foods}
+    # Each member of a group of variants lists the whole group, the base one first.
+    groups: dict[str, list[dict]] = {}
+    for dish in sorted(dishes, key=lambda d: d.variant_of is not None):
+        groups.setdefault(dish.variant_or_self, []).append(
+            {"source_id": dish.dish_id, "label": dish.variant_label}
+        )
     recipes = []
     recipe_items = []
     servings = []
@@ -66,6 +72,12 @@ def build_dishes(
                     "servings": dish.servings,
                     "final_cooked_grams": dish.final_cooked_grams,
                     **({"missing": list(dish.missing_nutrients)} if dish.missing_nutrients else {}),
+                    **(
+                        {"variants": groups[dish.variant_or_self]}
+                        if len(groups[dish.variant_or_self]) > 1
+                        else {}
+                    ),
+                    **({"variant_of": dish.variant_of} if dish.variant_of else {}),
                     **({"completed": completed} if completed else {}),
                 },
                 **values,

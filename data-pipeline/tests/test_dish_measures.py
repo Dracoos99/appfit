@@ -14,7 +14,8 @@ from pipeline.dish_measures import build, load_measures, write_dishes
 
 TABLE1 = ["page", "code", "food", "food_notes", "unit", "unit_notes", "net_g", "net_notes", "kcal",
           "gross_g", "edible_pct", "from_1985"]
-RECIPES = ["dish_id", "name", "servings", "related_source_id", "missing_nutrients", "source"]
+RECIPES = ["dish_id", "name", "servings", "related_source_id", "missing_nutrients", "variant_of",
+           "variant_label", "source"]
 MEASURES = ["dish_id", "line", "amount", "measure", "tafera_code", "source_id", "method", "note", "source"]
 FACTORS = ["source_id", "method", "cooked_to_raw_factor", "source"]
 OK = "Aprobado por el dueño"
@@ -57,7 +58,9 @@ def curated(tmp_path):
     return make
 
 
-LOMO = ["dish-lomo-saltado", "Lomo saltado", 4, "SS155", "sodium_mg", SRC]
+LOMO = ["dish-lomo-saltado", "Lomo saltado", 4, "SS155", "sodium_mg", "", "Taza de acero", SRC]
+LOMO_LOZA = ["dish-lomo-saltado-taza-de-loza", "Lomo saltado (taza de loza)", 4, "", "sodium_mg",
+             "dish-lomo-saltado", "Taza de loza", SRC]
 
 
 def test_each_line_becomes_grams_with_its_conversion_written_down(curated):
@@ -127,19 +130,26 @@ def test_a_measure_pending_approval_stops_the_build(curated):
 
 def test_writes_dishes_and_items_for_the_catalog(tmp_path, curated):
     data = curated(
-        [LOMO],
-        [["dish-lomo-saltado", "400 g (filete de carne)", 400, "grams", "", "F35", "", "", OK]],
+        [LOMO, LOMO_LOZA],
+        [
+            ["dish-lomo-saltado", "400 g (filete de carne)", 400, "grams", "", "F35", "", "", OK],
+            ["dish-lomo-saltado-taza-de-loza", "400 g (filete de carne)", 400, "grams", "", "F35", "", "", OK],
+        ],
     )
     dishes, items = build(data)
     write_dishes(tmp_path, dishes, items)
     with (tmp_path / "dishes.csv").open(encoding="utf-8", newline="") as file:
         assert list(csv.reader(file)) == [
-            ["dish_id", "name", "servings", "final_cooked_grams", "related_source_id", "missing_nutrients", "source"],
-            ["dish-lomo-saltado", "Lomo saltado", "4", "400", "SS155", "sodium_mg",
+            ["dish_id", "name", "servings", "final_cooked_grams", "related_source_id", "missing_nutrients",
+             "variant_of", "variant_label", "source"],
+            ["dish-lomo-saltado", "Lomo saltado", "4", "400", "SS155", "sodium_mg", "", "Taza de acero",
              f"{SRC}; peso cocido estimado con TAFERA 2016, tabla II (F6-11)"],
+            ["dish-lomo-saltado-taza-de-loza", "Lomo saltado (taza de loza)", "4", "400", "", "sodium_mg",
+             "dish-lomo-saltado", "Taza de loza", f"{SRC}; peso cocido estimado con TAFERA 2016, tabla II (F6-11)"],
         ]
     with (tmp_path / "dish_items.csv").open(encoding="utf-8", newline="") as file:
         assert list(csv.reader(file)) == [
             ["dish_id", "ingredient_source_id", "grams_raw", "source"],
             ["dish-lomo-saltado", "F35", "400", f"{SRC}: «400 g (filete de carne)» = 400 g"],
+            ["dish-lomo-saltado-taza-de-loza", "F35", "400", f"{SRC}: «400 g (filete de carne)» = 400 g"],
         ]

@@ -1,5 +1,9 @@
-dish_id,name,servings,related_source_id,missing_nutrients,source
-dish-lomo-saltado,Lomo saltado con arroz y papa frita,4,SS155,sodium_mg,"CENAN, Almuerzos familiares saludables Huancavelica 2024, p. 26"
-dish-seco-de-res-con-frijol-panamito,Seco de res con frijol panamito y arroz,4,SS295,sodium_mg,"CENAN, Almuerzos familiares saludables Áncash 2023, p. 58"
-dish-quinua-guisada-con-tacu-tacu,Quinua guisada con tacu tacu y arroz,4,,sodium_mg,"CENAN, Almuerzos familiares saludables Junín 2024, p. 40"
-dish-lenteja-con-pollo-mechado,Lenteja con pollo mechado y arroz,4,,sodium_mg,"CENAN, Almuerzos familiares saludables Lambayeque 2024, p. 42"
+dish_id,name,servings,related_source_id,missing_nutrients,variant_of,variant_label,source
+dish-lomo-saltado,Lomo saltado con arroz y papa frita,4,SS155,sodium_mg,,Taza de acero,"CENAN, Almuerzos familiares saludables Huancavelica 2024, p. 26"
+dish-lomo-saltado-taza-de-loza,Lomo saltado con arroz y papa frita (taza de loza),4,,sodium_mg,dish-lomo-saltado,Taza de loza,"CENAN, Almuerzos familiares saludables Huancavelica 2024, p. 26"
+dish-seco-de-res-con-frijol-panamito,Seco de res con frijol panamito y arroz,4,SS295,sodium_mg,,Taza de acero,"CENAN, Almuerzos familiares saludables Áncash 2023, p. 58"
+dish-seco-de-res-con-frijol-panamito-taza-de-loza,Seco de res con frijol panamito y arroz (taza de loza),4,,sodium_mg,dish-seco-de-res-con-frijol-panamito,Taza de loza,"CENAN, Almuerzos familiares saludables Áncash 2023, p. 58"
+dish-quinua-guisada-con-tacu-tacu,Quinua guisada con tacu tacu y arroz,4,,sodium_mg,,Taza de acero,"CENAN, Almuerzos familiares saludables Junín 2024, p. 40"
+dish-quinua-guisada-con-tacu-tacu-taza-de-loza,Quinua guisada con tacu tacu y arroz (taza de loza),4,,sodium_mg,dish-quinua-guisada-con-tacu-tacu,Taza de loza,"CENAN, Almuerzos familiares saludables Junín 2024, p. 40"
+dish-lenteja-con-pollo-mechado,Lenteja con pollo mechado y arroz,4,,sodium_mg,,Taza de acero,"CENAN, Almuerzos familiares saludables Lambayeque 2024, p. 42"
+dish-lenteja-con-pollo-mechado-taza-de-loza,Lenteja con pollo mechado y arroz (taza de loza),4,,sodium_mg,dish-lenteja-con-pollo-mechado,Taza de loza,"CENAN, Almuerzos familiares saludables Lambayeque 2024, p. 42"

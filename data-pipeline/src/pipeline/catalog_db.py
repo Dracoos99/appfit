@@ -196,6 +196,9 @@ def write_catalog(
                     if value is not None
                 ],
             )
+            # A recipe variant is reached from its base recipe's detail, not from the search.
+            if (food.provenance or {}).get("variant_of"):
+                continue
             conn.execute(
                 "INSERT INTO foods_fts (rowid, name, aliases, brand) VALUES (?, ?, ?, ?)",
                 (

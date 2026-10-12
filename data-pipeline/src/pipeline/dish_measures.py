@@ -120,6 +120,8 @@ def build(data: Data) -> tuple[list[Dish], list[DishItem]]:
                 related_source_id=recipe["related_source_id"] or None,
                 source=f"{recipe['source']}; {COOKED}",
                 missing_nutrients=missing,
+                variant_of=recipe.get("variant_of") or None,
+                variant_label=recipe.get("variant_label", ""),
             )
         )
     return dishes, items
@@ -134,10 +136,11 @@ def write_dishes(directory: Path, dishes: list[Dish], items: list[DishItem]) -> 
 
     write(
         "dishes.csv",
-        ["dish_id", "name", "servings", "final_cooked_grams", "related_source_id", "missing_nutrients", "source"],
+        ["dish_id", "name", "servings", "final_cooked_grams", "related_source_id", "missing_nutrients",
+         "variant_of", "variant_label", "source"],
         [
             [d.dish_id, d.name, d.servings, _number(d.final_cooked_grams), d.related_source_id or "",
-             ";".join(d.missing_nutrients), d.source]
+             ";".join(d.missing_nutrients), d.variant_of or "", d.variant_label, d.source]
             for d in dishes
         ],
     )

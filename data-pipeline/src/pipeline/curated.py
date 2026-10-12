@@ -110,6 +110,14 @@ class Dish:
     source: str
     # Nutrients the source leaves without amount (salt «con moderación»): unknown, not zero.
     missing_nutrients: tuple[str, ...] = ()
+    # Variants of one dish (the same recipe measured with another cup): the detail offers
+    # them all and the search shows only the one without variant_of.
+    variant_of: str | None = None
+    variant_label: str = ""
+
+    @property
+    def variant_or_self(self) -> str:
+        return self.variant_of or self.dish_id
 
 
 @dataclass(frozen=True)
@@ -206,10 +214,30 @@ def load_dishes(path: Path, known_ids: set[str]) -> list[Dish]:
         for nutrient in missing:
             if nutrient not in NUTRITION_COLUMNS:
                 raise ValueError(f"{where}: missing_nutrients {nutrient!r} is not a nutrient column")
+        variant_of = row.get("variant_of", "") or None
+        if variant_of is not None and related is not None:
+            raise ValueError(f"{where}: a variant is not searched, so it has no related_source_id {related!r}")
         dishes.append(
-            Dish(dish_id, row["name"], int(row["servings"]), grams, related, row["source"], missing)
+            Dish(
+                dish_id, row["name"], int(row["servings"]), grams, related, row["source"], missing,
+                variant_of, row.get("variant_label", ""),
+            )
         )
+    _check_variants(path.name, dishes)
     return dishes
+
+
+def _check_variants(name: str, dishes: list[Dish]) -> None:
+    by_id = {dish.dish_id: dish for dish in dishes}
+    for dish in dishes:
+        if dish.variant_of is None:
+            continue
+        base = by_id.get(dish.variant_of)
+        if base is None or base.variant_of is not None:
+            raise ValueError(f"{name}: {dish.dish_id} is a variant of {dish.variant_of!r}, not a base recipe")
+        for member in (dish, base):
+            if not member.variant_label:
+                raise ValueError(f"{name}: {member.dish_id} needs a variant_label")
 
 
 def load_dish_items(path: Path, dishes: list[Dish], known_ids: set[str]) -> list[DishItem]:
