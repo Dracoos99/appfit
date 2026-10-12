@@ -157,3 +157,20 @@ export function ScanIcon(props: IconProps) {
     </IconFrame>
   );
 }
+
+/** Settings: three sliders. */
+export function SettingsIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Path d="M4 6h9" />
+      <Path d="M17 6h3" />
+      <Circle cx={15} cy={6} r={2} />
+      <Path d="M4 12h3" />
+      <Path d="M11 12h9" />
+      <Circle cx={9} cy={12} r={2} />
+      <Path d="M4 18h11" />
+      <Path d="M19 18h1" />
+      <Circle cx={17} cy={18} r={2} />
+    </IconFrame>
+  );
+}

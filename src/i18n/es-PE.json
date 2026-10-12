@@ -164,12 +164,7 @@
     "editData": "Editar mis datos",
     "history_one": "{{count}} objetivo anterior guardado en tu historial.",
     "history_many": "{{count}} de objetivos anteriores guardados en tu historial.",
-    "history_other": "{{count}} objetivos anteriores guardados en tu historial.",
-    "appearance": "Apariencia",
-    "appearanceHint": "Automática sigue la configuración de tu teléfono.",
-    "appearanceAutomatic": "Automática",
-    "appearanceLight": "Clara",
-    "appearanceDark": "Oscura"
+    "history_other": "{{count}} objetivos anteriores guardados en tu historial."
   },
   "goalEdit": {
     "title": "Cambiar objetivo",
@@ -419,5 +414,31 @@
     "placeholder": "Busca en las tablas del INS",
     "hint": "Elige el alimento que más se parezca al producto.",
     "noResults": "Sin resultados para «{{query}}». Prueba con otra palabra."
+  },
+  "settings": {
+    "title": "Ajustes",
+    "open": "Abrir ajustes",
+    "appearance": "Apariencia",
+    "appearanceHint": "Automática sigue la configuración de tu teléfono.",
+    "appearanceAutomatic": "Automática",
+    "appearanceLight": "Clara",
+    "appearanceDark": "Oscura",
+    "aboutTitle": "AppFit",
+    "about": "Acerca de AppFit"
+  },
+  "about": {
+    "title": "Acerca de AppFit",
+    "version": "Versión {{version}}",
+    "sources": "Fuentes de los datos",
+    "tpca": "Tablas Peruanas de Composición de Alimentos",
+    "openTpca": "Abrir las Tablas Peruanas",
+    "off": "Open Food Facts",
+    "offSnapshot": "Datos de productos tomados el {{date}}.",
+    "openOff": "Abrir Open Food Facts",
+    "openOdbl": "Ver la Open Database License",
+    "octagonsTitle": "Octógonos",
+    "octagons": "AppFit calcula los octógonos con los parámetros del Manual de Advertencias Publicitarias (DS 017-2017-SA), vigentes desde el 17 de septiembre de 2021 y revisados el {{date}}. No reemplazan a los del envase.",
+    "dataTitle": "Tus datos",
+    "data": "Tu perfil, tu diario y tus alimentos propios se guardan solo en este teléfono. AppFit solo se conecta a internet para buscar en Open Food Facts un código que no tiene guardado."
   }
 }

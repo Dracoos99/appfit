@@ -5,14 +5,12 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Callout } from '@/components/callout';
+import { IconButton } from '@/components/icon-button';
+import { SettingsIcon } from '@/components/icons';
 import { Screen, Section } from '@/components/screen';
-import { SegmentedControl } from '@/components/segmented-control';
 import { Bezel } from '@/components/surfaces';
-import { appEnv, userDb } from '@/db/user-db';
-import { setSetting, type Appearance } from '@/db/user-repository';
 import { formatLocalDate, formatNumber } from '@/i18n/format';
-import { space } from '@/theme';
-import { useAppearance } from '@/theme/appearance';
+import { space, useTheme } from '@/theme';
 
 import { GoalExplanation, GoalHero, MacroStats } from './goal-display';
 import { viewFromGoal } from './goal-view';
@@ -22,9 +20,8 @@ import { useUserData } from './use-user-data';
 export function ProfileScreen() {
   const { t } = useTranslation();
   const router = useRouter();
+  const { colors } = useTheme();
   const { loaded, profile, goal, previousGoalCount } = useUserData();
-  const appearance = useAppearance((state) => state.preference);
-  const setAppearance = useAppearance((state) => state.setPreference);
 
   if (!loaded) {
     return null;
@@ -34,16 +31,18 @@ export function ProfileScreen() {
   }
   const view = viewFromGoal(goal);
 
-  function changeAppearance(value: Appearance) {
-    setSetting(userDb, appEnv, 'appearance', value);
-    setAppearance(value);
-  }
-
   return (
     <Screen
       withTabBar
       title={t('profile.title')}
       subtitle={t('profile.subtitle')}
+      headerEnd={
+        <IconButton
+          label={t('settings.open')}
+          icon={<SettingsIcon color={colors.text} size={20} />}
+          onPress={() => router.push('/settings')}
+        />
+      }
       footer={
         <>
           <Button
@@ -84,22 +83,6 @@ export function ProfileScreen() {
       </Section>
 
       <Callout tone="info">{t('disclaimer.estimates')}</Callout>
-
-      <Section title={t('profile.appearance')}>
-        <SegmentedControl
-          accessibilityLabel={t('profile.appearance')}
-          options={[
-            { value: 'automatic', label: t('profile.appearanceAutomatic') },
-            { value: 'light', label: t('profile.appearanceLight') },
-            { value: 'dark', label: t('profile.appearanceDark') },
-          ]}
-          value={appearance}
-          onChange={changeAppearance}
-        />
-        <AppText variant="footnote" tone="muted">
-          {t('profile.appearanceHint')}
-        </AppText>
-      </Section>
     </Screen>
   );
 }
