@@ -34,6 +34,8 @@ describe('backup', () => {
     expect(backup.exportedAt).toBe('2026-10-12T15:00:00.000Z');
     expect(backup.tables.diary_entries).toHaveLength(2);
     expect(backup.tables.diary_entries.some((row) => row.deleted_at !== null)).toBe(true);
+    // The confirmation counts what the person sees: the deleted entry is not counted.
+    expect(backupCounts(backup).diary_entries).toBe(1);
     // Column names as in SQLite.
     expect(backup.tables.weight_log[0]).toMatchObject({ date: '2026-10-11', weight_kg: 65.4 });
   });

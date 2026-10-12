@@ -1,4 +1,12 @@
-import { capitalize, formatDayName, formatKcal, formatLocalDate, formatNumber } from './format';
+import {
+  capitalize,
+  formatDayName,
+  formatKcal,
+  formatLocalDate,
+  formatNumber,
+  formatTime,
+  formatTimestamp,
+} from './format';
 
 // Jest uses Node's ICU; the phone uses Android's. The phone check is manual (docs/04, phase 2).
 describe('formatKcal', () => {
@@ -41,5 +49,18 @@ describe('formatDayName', () => {
 
   it('starts with a capital letter when it is a title', () => {
     expect(capitalize(formatDayName('2026-10-10'))).toBe('Sábado, 10 de octubre');
+  });
+});
+
+describe('formatTime', () => {
+  it('shows a reminder time as the clock of Peru does', () => {
+    expect(formatTime('08:00')).toMatch(/^8:00\s?a/);
+    expect(formatTime('19:30')).toMatch(/^7:30\s?p/);
+  });
+});
+
+describe('formatTimestamp', () => {
+  it('shows a UTC timestamp as a local date and time', () => {
+    expect(formatTimestamp('2026-10-12T15:00:00.000Z')).toMatch(/2026/);
   });
 });

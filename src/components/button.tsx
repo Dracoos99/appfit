@@ -9,8 +9,11 @@ type Props = {
   /** A verb that says what it does: «Guardar objetivo», not «Aceptar». */
   label: string;
   onPress: () => void;
-  /** One filled action per view (primary); the rest secondary or ghost. */
-  variant?: 'primary' | 'secondary' | 'ghost';
+  /**
+   * One filled action per view (primary); the rest secondary or ghost. Destructive actions
+   * are `danger` (outlined) and, on their confirmation, `dangerSolid` (Button guide).
+   */
+  variant?: 'primary' | 'secondary' | 'ghost' | 'danger' | 'dangerSolid';
   disabled?: boolean;
   /** Shown next to a disabled button: a flat button never stands alone without its reason. */
   disabledReason?: string;
@@ -39,7 +42,19 @@ export function Button({
         }
       : variant === 'secondary'
         ? { backgroundColor: 'transparent', borderColor: colors.dividerStrong, color: colors.text }
-        : { backgroundColor: 'transparent', borderColor: 'transparent', color: colors.accent };
+        : variant === 'danger'
+          ? {
+              backgroundColor: 'transparent',
+              borderColor: colors.statusRed,
+              color: colors.statusRed,
+            }
+          : variant === 'dangerSolid'
+            ? {
+                backgroundColor: colors.dangerFill,
+                borderColor: colors.dangerFill,
+                color: colors.onAccent,
+              }
+            : { backgroundColor: 'transparent', borderColor: 'transparent', color: colors.accent };
 
   return (
     <View style={styles.wrapper}>
@@ -54,7 +69,12 @@ export function Button({
           styles.button,
           { backgroundColor: base.backgroundColor, borderColor: base.borderColor },
           pressed && {
-            backgroundColor: variant === 'primary' ? colors.accentFillHover : colors.inkWash,
+            backgroundColor:
+              variant === 'primary'
+                ? colors.accentFillHover
+                : variant === 'dangerSolid'
+                  ? colors.dangerFill
+                  : colors.inkWash,
             transform: reducedMotion ? [] : [{ scale: 0.97 }],
           },
         ]}

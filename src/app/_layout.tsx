@@ -13,6 +13,7 @@ import { UndoBar } from '@/components/undo-bar';
 import { BundledDatabasesProvider } from '@/db/bundled-databases-provider';
 import { userDb, useUserDbMigrations } from '@/db/user-db';
 import { getSetting } from '@/db/user-repository';
+import { setReminderHandler } from '@/features/settings/reminders-native';
 import { space, text, useTheme, type Theme } from '@/theme';
 import { useAppearance } from '@/theme/appearance';
 import { FONTS } from '@/theme/fonts';
@@ -20,6 +21,9 @@ import { FONTS } from '@/theme/fonts';
 // Keep the splash until the fonts, user.db and the appearance preference are ready, so the
 // first frame already has the right theme (docs/estilos rule 58).
 SplashScreen.preventAutoHideAsync();
+
+// A reminder that arrives while the app is open still shows as a notification.
+setReminderHandler();
 
 function navigationTheme(theme: Theme) {
   const base = theme.name === 'dark' ? DarkTheme : DefaultTheme;

@@ -105,10 +105,13 @@ export function parseBackup(text: string): ParsedBackup {
     : { ok: false, error: 'invalid' };
 }
 
-/** Rows per table, for the confirmation screen. */
+/** Rows per table that were not deleted, for the confirmation screen. */
 export function backupCounts(backup: Backup): Record<string, number> {
   return Object.fromEntries(
-    Object.entries(backup.tables).map(([name, rows]) => [name, rows.length]),
+    Object.entries(backup.tables).map(([name, rows]) => [
+      name,
+      rows.filter((row) => row.deleted_at === null).length,
+    ]),
   );
 }
 

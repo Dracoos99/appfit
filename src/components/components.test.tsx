@@ -48,6 +48,21 @@ describe('Button with context', () => {
   });
 });
 
+describe('Button danger', () => {
+  it('offers the destructive variants, outlined and filled', async () => {
+    const onPress = jest.fn();
+    await render(
+      <>
+        <Button variant="danger" label="Restaurar respaldo" onPress={onPress} />
+        <Button variant="dangerSolid" label="Reemplazar mis datos" onPress={onPress} />
+      </>,
+    );
+    await fireEvent.press(screen.getByRole('button', { name: 'Reemplazar mis datos' }));
+    expect(onPress).toHaveBeenCalledTimes(1);
+    expect(screen.getByRole('button', { name: 'Restaurar respaldo' })).toBeOnTheScreen();
+  });
+});
+
 describe('TextField', () => {
   it('shows the error instead of the hint', async () => {
     await render(

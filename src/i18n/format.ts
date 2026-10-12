@@ -48,3 +48,22 @@ export function formatDayName(date: LocalDate): string {
 export function capitalize(text: string): string {
   return text.charAt(0).toLocaleUpperCase('es-PE') + text.slice(1);
 }
+
+const timeFormat = new Intl.DateTimeFormat('es-PE', {
+  hour: 'numeric',
+  minute: '2-digit',
+  timeZone: 'UTC',
+});
+
+/** "19:30" → "7:30 p. m.": the time of a reminder, a local clock time with no zone. */
+export function formatTime(time: string): string {
+  const [hour, minute] = time.split(':').map(Number);
+  return timeFormat.format(new Date(Date.UTC(2026, 0, 1, hour, minute)));
+}
+
+const timestampFormat = new Intl.DateTimeFormat('es-PE', { dateStyle: 'long', timeStyle: 'short' });
+
+/** A UTC timestamp (created_at, a backup's date) in the phone's time zone. */
+export function formatTimestamp(timestamp: string): string {
+  return timestampFormat.format(new Date(timestamp));
+}
