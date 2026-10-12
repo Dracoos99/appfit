@@ -18,6 +18,13 @@ export type FoodDetail = FoodSnapshot & {
   /** catalog.db provenance: footnote origin of the TPCA, strata used. */
   provenance: { tpca_note?: string; origin?: string; strata?: string[] } | null;
   servings: Serving[];
+  /** The serving on the label of an own product, in g or ml per the basis (phase 4). */
+  servingAmount: number | null;
+  /**
+   * An own product without a nutrition label takes its values and basis from this catalog
+   * food. `name` is null when the food is no longer in the catalog.
+   */
+  linked: { foodKey: string; name: string | null; quality: string | null } | null;
 };
 
 type NutritionRow = {
@@ -76,5 +83,7 @@ export function offProductDetail(product: OffProduct): FoodDetail {
     energyKcalMax: null,
     provenance: null,
     servings: [],
+    servingAmount: null,
+    linked: null,
   };
 }

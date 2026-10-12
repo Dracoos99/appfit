@@ -1,5 +1,6 @@
 import { z } from 'zod';
 
+import type { CustomFoodData } from '@/db/diary-repository';
 import { parseDecimal } from '@/features/profile/profile-form';
 import { cleanBarcode, isValidGtin } from '@/features/scanner/barcode';
 
@@ -40,24 +41,7 @@ export type CustomFoodForm = {
 } & Record<Nutrient, string>;
 
 /** What custom_foods keeps (docs/02 §8). */
-export type CustomFoodValues = {
-  name: string;
-  brand: string | null;
-  barcode: string | null;
-  basis: '100g' | '100ml';
-  servingAmount: number | null;
-  linkedOrigin: 'catalog' | null;
-  linkedFoodKey: string | null;
-  energyKcal: number | null;
-  proteinG: number | null;
-  fatG: number | null;
-  carbsTotalG: number | null;
-  carbsAvailG: number | null;
-  fiberG: number | null;
-  sugarsG: number | null;
-  satFatG: number | null;
-  sodiumMg: number | null;
-};
+export type CustomFoodValues = Required<CustomFoodData>;
 
 // Grams of a nutrient cannot exceed the 100 g of food they are part of.
 const GRAMS = ['proteinG', 'fatG', 'carbsTotalG', 'fiberG', 'sugarsG', 'satFatG'] as const;

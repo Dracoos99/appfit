@@ -111,6 +111,8 @@ export async function getCatalogFood(
       grams: s.grams,
       isDefault: s.is_default === 1,
     })),
+    servingAmount: null,
+    linked: null,
   };
 }
 

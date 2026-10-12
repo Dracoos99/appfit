@@ -267,7 +267,8 @@
     "emptyTitle": "Busca lo que comiste",
     "emptyText": "Escribe el nombre de un alimento, un plato o un producto. Tus favoritos y recientes aparecerán aquí.",
     "menuEstimate": "Estimado de menú",
-    "error": "No se pudo completar la búsqueda: {{message}}"
+    "error": "No se pudo completar la búsqueda: {{message}}",
+    "scan": "Escanear código"
   },
   "food": {
     "per100g": "Por 100 g",
@@ -350,5 +351,27 @@
     "entries_one": "{{count, number}} registro",
     "entries_many": "{{count, number}} de registros",
     "entries_other": "{{count, number}} registros"
+  },
+  "scan": {
+    "title": "Escanear código",
+    "hint": "Apunta al código de barras del envase. Se lee solo.",
+    "camera": "Cámara para leer el código de barras",
+    "permissionText": "AppFit usa la cámara solo para leer el código de barras. No toma fotos ni graba.",
+    "allowCamera": "Permitir la cámara",
+    "blockedText": "La cámara está bloqueada para AppFit. Actívala en los ajustes del teléfono o escribe el código.",
+    "openSettings": "Abrir ajustes",
+    "typeCode": "Escribir el código",
+    "codeLabel": "Código de barras",
+    "codeHint": "Los números debajo de las barras, de 8, 12 o 13 dígitos.",
+    "codeError": "Revisa el código: debe tener 8, 12 o 13 dígitos y el último no coincide.",
+    "search": "Buscar este código",
+    "looking": "Buscando el código {{code}}…",
+    "notFound": "No encontramos el código {{code}} en AppFit ni en Open Food Facts. Puedes crear el producto con los datos de su etiqueta.",
+    "offline": "Sin conexión. El código {{code}} no está en los datos guardados en el teléfono. Puedes crear el producto con su etiqueta o buscarlo cuando tengas conexión.",
+    "rateLimited": "Open Food Facts pide esperar un minuto entre tantas consultas. Puedes crear el producto con su etiqueta o intentarlo en un momento.",
+    "server": "Open Food Facts no respondió bien. Puedes crear el producto con su etiqueta o intentarlo más tarde.",
+    "createFromLabel": "Crear producto desde la etiqueta",
+    "scanAnother": "Escanear otro código",
+    "useCamera": "Usar la cámara"
   }
 }

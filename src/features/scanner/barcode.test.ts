@@ -1,4 +1,4 @@
-import { barcodeCandidates, cleanBarcode, expandUpcE, isValidGtin } from './barcode';
+import { barcodeCandidates, cleanBarcode, expandUpcE, isValidGtin, kindOfScan } from './barcode';
 
 describe('isValidGtin', () => {
   it('accepts EAN-13, EAN-8 and UPC-A with a correct check digit', () => {
@@ -56,5 +56,13 @@ describe('barcodeCandidates', () => {
 
   it('drops the leading zero of a GTIN-14', () => {
     expect(barcodeCandidates('07750182002363')).toEqual(['7750182002363']);
+  });
+});
+
+describe('kindOfScan', () => {
+  it('keeps the kinds the scanner reads and treats anything else as typed', () => {
+    expect(kindOfScan('ean13')).toBe('ean13');
+    expect(kindOfScan('upc_e')).toBe('upc_e');
+    expect(kindOfScan('qr')).toBe('manual');
   });
 });

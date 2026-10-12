@@ -1,4 +1,12 @@
-import { combineResults, foldText, matchesQuery, type SearchItem } from './search';
+import type { OffProduct } from '@/features/scanner/off-normalize';
+
+import {
+  cachedProductItems,
+  combineResults,
+  foldText,
+  matchesQuery,
+  type SearchItem,
+} from './search';
 
 function item(
   origin: SearchItem['origin'],
@@ -71,5 +79,55 @@ describe('combineResults', () => {
 
   it('leaves out empty sections', () => {
     expect(combineResults({ custom, history: [], catalog: [], off: [] }, 'zzz')).toEqual([]);
+  });
+});
+
+describe('cachedProductItems', () => {
+  const cached = (
+    barcode: string,
+    name: string | null,
+    brand: string | null = null,
+  ): OffProduct => ({
+    barcode,
+    name,
+    brand,
+    basis: '100ml',
+    needsPreparation: false,
+    values: {
+      energyKcal: 42,
+      proteinG: null,
+      fatG: null,
+      carbsTotalG: null,
+      carbsAvailG: null,
+      fiberG: null,
+      sugarsG: null,
+      satFatG: null,
+      sodiumMg: null,
+    },
+  });
+
+  it('adds the products found through the API that match the text, after off.db', () => {
+    const fromOffDb = [item('off', '7750000000001', 'Gaseosa amarilla')];
+    const products = [
+      cached('7750000000002', 'Gaseosa negra', 'Marca'),
+      cached('7750000000001', 'Gaseosa amarilla'), // already in off.db
+      cached('7750000000003', 'Galleta'),
+      cached('7750000000004', null), // without a name: only by code
+    ];
+
+    expect(cachedProductItems(products, 'gaseosa', fromOffDb)).toEqual([
+      ...fromOffDb,
+      {
+        origin: 'off',
+        foodKey: '7750000000002',
+        name: 'Gaseosa negra',
+        brand: 'Marca',
+        groupCode: null,
+        quality: 'label',
+        basis: '100ml',
+        energyKcal: 42,
+      },
+    ]);
+    expect(cachedProductItems(products, 'marca', [])).toHaveLength(1);
   });
 });

@@ -11,17 +11,23 @@ import { EmptyState } from '@/components/empty-state';
 import { StarIcon } from '@/components/icons';
 import { TextField } from '@/components/text-field';
 import { useCatalogDb, useOffDb } from '@/db/bundled-databases-provider';
-import { favoritesQuery, foodHistory, listCustomFoods, type FoodRef } from '@/db/diary-repository';
+import { favoritesQuery, foodHistory, type FoodRef } from '@/db/diary-repository';
+import { listCachedProducts } from '@/db/off-cache-repository';
 import { userDb } from '@/db/user-db';
 import { useDiaryDay } from '@/features/diary/diary-day';
 import { dateParam, mealParam } from '@/features/diary/route-params';
-import { combineResults, type SearchItem, type SearchSection } from '@/features/diary/search';
+import {
+  cachedProductItems,
+  combineResults,
+  type SearchItem,
+  type SearchSection,
+} from '@/features/diary/search';
 import { layout, space, useTheme } from '@/theme';
 
 import { searchCatalog } from './catalog-repository';
 import { FoodRow } from './food-row';
 import { toFtsQuery } from './fts-query';
-import { customFoodDetail, loadFood, searchItemFromDetail } from './load-food';
+import { loadCustomFoods, loadFood, searchItemFromDetail } from './load-food';
 import { OffAttribution } from './off-attribution';
 import { searchProducts } from './off-repository';
 
@@ -87,17 +93,20 @@ export function SearchScreen() {
       setResults({ status: 'idle' });
       return;
     }
-    Promise.all([searchCatalog(catalog, ftsQuery), searchProducts(off, ftsQuery)]).then(
-      ([catalogItems, offItems]) => {
+    Promise.all([
+      searchCatalog(catalog, ftsQuery),
+      searchProducts(off, ftsQuery),
+      loadCustomFoods(dbs),
+    ]).then(
+      ([catalogItems, offItems, customFoods]) => {
         if (requestId !== latestRequest.current) return;
         const sections = combineResults(
           {
-            custom: listCustomFoods(userDb).map((food) =>
-              searchItemFromDetail(customFoodDetail(food)),
-            ),
+            custom: customFoods.map(searchItemFromDetail),
             history: foodHistory(userDb, { limit: 200 }).recent,
             catalog: catalogItems,
-            off: offItems,
+            // off.db, then the products found earlier through the API (off_cache).
+            off: cachedProductItems(listCachedProducts(userDb), value, offItems),
           },
           value,
         );
@@ -189,6 +198,11 @@ export function SearchScreen() {
         ListHeaderComponent={
           results.status === 'idle' ? (
             <View style={styles.shortcuts}>
+              <Button
+                variant="secondary"
+                label={t('search.scan')}
+                onPress={() => router.push({ pathname: '/scan', params: { date, meal } })}
+              />
               <Button
                 variant="secondary"
                 label={t('search.quickEntry')}

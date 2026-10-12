@@ -4,6 +4,13 @@
 
 export type BarcodeKind = 'ean13' | 'ean8' | 'upc_a' | 'upc_e' | 'manual';
 
+/** The kinds the scanner is set to read (expo-camera's names); the rest count as typed. */
+export const SCANNED_KINDS = ['ean13', 'ean8', 'upc_a', 'upc_e'] as const;
+
+export function kindOfScan(type: string): BarcodeKind {
+  return (SCANNED_KINDS as readonly string[]).includes(type) ? (type as BarcodeKind) : 'manual';
+}
+
 export function cleanBarcode(text: string): string {
   return text.replace(/\D/g, '');
 }

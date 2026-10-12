@@ -1,4 +1,5 @@
 import type { FoodRef } from '@/db/diary-repository';
+import type { OffProduct } from '@/features/scanner/off-normalize';
 
 /** A row of the search, whatever database it comes from. */
 export type SearchItem = FoodRef & {
@@ -63,4 +64,32 @@ export function combineResults(
     { section: 'off', items: sources.off.filter((i) => !shown.has(refKey(i))) },
   ];
   return sections.filter((section) => section.items.length > 0);
+}
+
+/**
+ * The Open Food Facts block: off.db (FTS5 relevance), then the products found through the
+ * API and kept in off_cache that match the text. A product without a name is only found by
+ * its code, as in off.db.
+ */
+export function cachedProductItems(
+  cached: OffProduct[],
+  query: string,
+  offItems: SearchItem[],
+): SearchItem[] {
+  const known = new Set(offItems.map((item) => item.foodKey));
+  const extra = cached
+    .filter(
+      (p) => p.name !== null && !known.has(p.barcode) && matchesQuery([p.name, p.brand], query),
+    )
+    .map((p): SearchItem => ({
+      origin: 'off',
+      foodKey: p.barcode,
+      name: p.name as string,
+      brand: p.brand,
+      groupCode: null,
+      quality: 'label',
+      basis: p.basis,
+      energyKcal: p.values.energyKcal,
+    }));
+  return [...offItems, ...extra];
 }

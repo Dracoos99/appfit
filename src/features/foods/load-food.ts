@@ -1,15 +1,23 @@
 import type { SQLiteDatabase } from 'expo-sqlite';
 
-import { getCustomFood, type CustomFood, type FoodRef } from '@/db/diary-repository';
+import {
+  getCustomFood,
+  listCustomFoods,
+  type CustomFood,
+  type FoodRef,
+} from '@/db/diary-repository';
+import { getCachedProduct } from '@/db/off-cache-repository';
 import type { UserDb } from '@/db/user-repository';
 import { NUTRIENT_KEYS, type NutritionValues } from '@/features/diary/nutrition';
 import type { SearchItem } from '@/features/diary/search';
 
 import { getCatalogFood } from './catalog-repository';
-import type { FoodDetail } from './food-detail';
+import { offProductDetail, type FoodDetail } from './food-detail';
 import { getProduct } from './off-repository';
 
 export type FoodDatabases = { catalog: SQLiteDatabase; off: SQLiteDatabase; user: UserDb };
+
+const NO_VALUES = Object.fromEntries(NUTRIENT_KEYS.map((key) => [key, null])) as NutritionValues;
 
 function customValues(food: CustomFood): NutritionValues {
   const values = {} as NutritionValues;
@@ -19,7 +27,13 @@ function customValues(food: CustomFood): NutritionValues {
   return values;
 }
 
-export function customFoodDetail(food: CustomFood): FoodDetail {
+/**
+ * The detail of an own food. A product without a nutrition label takes the values and the
+ * basis of its linked catalog food (`linked`, null when it is no longer in the catalog).
+ */
+export function customFoodDetail(food: CustomFood, linked?: FoodDetail | null): FoodDetail {
+  const isLinked = food.linkedOrigin !== null && food.linkedFoodKey !== null;
+  const values = isLinked ? (linked?.values ?? NO_VALUES) : customValues(food);
   return {
     origin: 'custom',
     foodKey: food.id,
@@ -29,14 +43,35 @@ export function customFoodDetail(food: CustomFood): FoodDetail {
     brand: food.brand,
     groupCode: null,
     quality: null,
-    basis: food.basis,
-    values: customValues(food),
+    basis: isLinked && linked ? linked.basis : food.basis,
+    values,
     needsPreparation: false,
     energyKcalMin: null,
     energyKcalMax: null,
     provenance: null,
     servings: [],
+    servingAmount: food.servingAmount,
+    linked: isLinked
+      ? {
+          foodKey: food.linkedFoodKey as string,
+          name: linked?.name ?? null,
+          quality: linked?.quality ?? null,
+        }
+      : null,
   };
+}
+
+async function ownFoodDetail(dbs: FoodDatabases, food: CustomFood): Promise<FoodDetail> {
+  const linked =
+    food.linkedOrigin === 'catalog' && food.linkedFoodKey !== null
+      ? await getCatalogFood(dbs.catalog, food.linkedFoodKey)
+      : null;
+  return customFoodDetail(food, linked);
+}
+
+/** Every own food, by name, with the values of the linked ones. */
+export async function loadCustomFoods(dbs: FoodDatabases): Promise<FoodDetail[]> {
+  return Promise.all(listCustomFoods(dbs.user).map((food) => ownFoodDetail(dbs, food)));
 }
 
 /** The search row of a loaded food (favorites are kept as references only). */
@@ -58,11 +93,16 @@ export async function loadFood(dbs: FoodDatabases, ref: FoodRef): Promise<FoodDe
   switch (ref.origin) {
     case 'catalog':
       return getCatalogFood(dbs.catalog, ref.foodKey);
-    case 'off':
-      return getProduct(dbs.off, ref.foodKey);
+    case 'off': {
+      // off.db first; a product found later through the API lives in off_cache.
+      const product = await getProduct(dbs.off, ref.foodKey);
+      if (product !== null) return product;
+      const cached = getCachedProduct(dbs.user, ref.foodKey);
+      return cached ? offProductDetail(cached) : null;
+    }
     case 'custom': {
       const food = getCustomFood(dbs.user, ref.foodKey);
-      return food ? customFoodDetail(food) : null;
+      return food ? ownFoodDetail(dbs, food) : null;
     }
   }
 }
