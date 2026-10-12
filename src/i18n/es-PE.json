@@ -1,13 +1,5 @@
 {
   "foodSearch": {
-    "title": "Buscar alimento",
-    "placeholder": "Busca un alimento o un plato",
-    "hint": "Escribe el nombre de un alimento o un plato, con o sin tildes. Por ejemplo: aji, platano o lomo saltado.",
-    "noResults": "Sin resultados",
-    "resultCount_one": "{{count, number}} resultado",
-    "resultCount_many": "{{count, number}} de resultados",
-    "resultCount_other": "{{count, number}} resultados",
-    "error": "No se pudo completar la búsqueda: {{message}}",
     "energyPer100g": "{{value}} kcal por 100 g",
     "energyPer100ml": "{{value}} kcal por 100 ml",
     "energyMissing": "kcal: sin dato"
@@ -42,6 +34,7 @@
     "noData": "Sin dato",
     "kcal": "{{value}} kcal",
     "grams": "{{value}} g",
+    "mg": "{{value}} mg",
     "kg": "{{value}} kg",
     "percent": "{{value}} %",
     "decimalHint": "Puedes usar coma o punto."
@@ -284,6 +277,7 @@
     "amountHint": "Puedes usar coma o punto.",
     "amountError": "Escribe una cantidad mayor que 0.",
     "servings": "Porciones",
+    "shortcuts": "Cantidades frecuentes",
     "favorite": "Agregar a favoritos",
     "favoriteOn": "En favoritos",
     "source_tpca": "Tablas Peruanas de Composición de Alimentos (INS), 11.ª edición",
@@ -297,9 +291,11 @@
     "menuRange": "Entre {{min}} y {{max}} kcal por 100 g según el local donde se midió.",
     "highVariability": "Varía mucho entre locales: tómalo como una referencia.",
     "imputed": "El INS tomó estos valores de: {{origin}}.",
+    "labAnalysis": "Valores de un análisis de laboratorio del INS, no de un estimado de menú.",
     "offAttribution": "Contiene datos de Open Food Facts, disponibles bajo la Open Database License.",
     "offLink": "Ver la licencia",
     "notFound": "Este alimento ya no está en el catálogo.",
+    "entryNotFound": "Este registro ya no está en el diario.",
     "saveChanges": "Guardar cambios",
     "remove": "Quitar del diario",
     "meal": "Comida",
@@ -345,8 +341,8 @@
     "title": "Copiar a {{meal}}",
     "subtitle": "Elige el día de donde copiar.",
     "none": "No hay otros días con registros en esta comida.",
-    "entries_one": "{{count}} registro",
-    "entries_many": "{{count}} de registros",
-    "entries_other": "{{count}} registros"
+    "entries_one": "{{count, number}} registro",
+    "entries_many": "{{count, number}} de registros",
+    "entries_other": "{{count, number}} registros"
   }
 }

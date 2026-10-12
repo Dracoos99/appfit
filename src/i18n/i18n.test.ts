@@ -21,23 +21,23 @@ afterEach(() => {
   mutableIntl.PluralRules = NativePluralRules;
 });
 
-describe('result count plurals', () => {
+describe('entry count plurals', () => {
   it('uses the polyfill as on the phone, where Hermes has no Intl.PluralRules', () => {
     mutableIntl.PluralRules = PolyfillPluralRules;
     const i18n = loadI18n();
 
-    expect(i18n.t('foodSearch.resultCount', { count: 1 })).toBe('1 resultado');
-    expect(i18n.t('foodSearch.resultCount', { count: 5 })).toBe('5 resultados');
+    expect(i18n.t('copy.entries', { count: 1 })).toBe('1 registro');
+    expect(i18n.t('copy.entries', { count: 5 })).toBe('5 registros');
     // intl-pluralrules 2.0.1 adds thousands separators before applying the CLDR rule,
     // so exact millions fall to "other" instead of "many".
-    expect(i18n.t('foodSearch.resultCount', { count: 1_000_000 })).toBe('1,000,000 resultados');
+    expect(i18n.t('copy.entries', { count: 1_000_000 })).toBe('1,000,000 registros');
   });
 
   it('uses "many" for exact millions with the full CLDR rules of Node', () => {
     const i18n = loadI18n();
 
-    expect(i18n.t('foodSearch.resultCount', { count: 1 })).toBe('1 resultado');
-    expect(i18n.t('foodSearch.resultCount', { count: 5 })).toBe('5 resultados');
-    expect(i18n.t('foodSearch.resultCount', { count: 1_000_000 })).toBe('1,000,000 de resultados');
+    expect(i18n.t('copy.entries', { count: 1 })).toBe('1 registro');
+    expect(i18n.t('copy.entries', { count: 5 })).toBe('5 registros');
+    expect(i18n.t('copy.entries', { count: 1_000_000 })).toBe('1,000,000 de registros');
   });
 });

@@ -8,7 +8,8 @@ export type FoodSnapshot = FoodRef & {
   name: string;
   brand: string | null;
   groupCode: string | null;
-  quality: string;
+  /** Quality in the catalog; null for an own food. */
+  quality: string | null;
   basis: '100g' | '100ml';
   values: NutritionValues;
 };

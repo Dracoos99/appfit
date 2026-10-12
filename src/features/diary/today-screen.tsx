@@ -104,6 +104,7 @@ export function TodayScreen() {
           meal={meal}
           entries={entries.data.filter((entry) => entry.meal === meal)}
           onAdd={() => router.push({ pathname: '/search', params: { date, meal } })}
+          onOpenEntry={(id) => router.push({ pathname: '/entry/[id]', params: { id } })}
         />
       ))}
 

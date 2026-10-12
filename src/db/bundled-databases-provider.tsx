@@ -48,7 +48,7 @@ export function BundledDatabasesProvider({ children }: { children: ReactNode }) 
         openBundledDatabase(OFF),
       ]);
       if (__DEV__) {
-        // off.db is not shown until phase 4 adds the ODbL attribution; this proves it opened.
+        // Proves both databases opened, with their versions.
         const row = await off.getFirstAsync<{ n: number }>('SELECT count(*) AS n FROM products');
         console.log(
           `[db] catalog.db ${CATALOG.version}, off.db ${OFF.version}: ${row?.n} productos`,
