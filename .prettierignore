@@ -3,3 +3,5 @@ docs/
 data-pipeline/
 assets/
 package-lock.json
+src/db/migrations/
+src/theme/tokens.generated.ts

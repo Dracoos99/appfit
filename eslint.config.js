@@ -7,6 +7,6 @@ module.exports = defineConfig([
   expoConfig,
   eslintPluginPrettierRecommended,
   {
-    ignores: ['dist/*', '.expo/*', 'coverage/*', 'data-pipeline/*'],
+    ignores: ['dist/*', '.expo/*', 'coverage/*', 'data-pipeline/*', 'src/db/migrations/*', 'src/theme/tokens.generated.ts'],
   },
 ]);

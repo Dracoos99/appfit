@@ -1,0 +1,148 @@
+import { and, desc, eq, isNull, sql } from 'drizzle-orm';
+import type { BaseSQLiteDatabase } from 'drizzle-orm/sqlite-core';
+
+import { DEFAULT_WATER_GOAL_ML } from '@/calc/constants';
+import type { LocalDate } from '@/calc/types';
+
+import * as schema from './schema';
+import { goals, profile, settings, weightLog } from './schema';
+import { utcTimestamp } from './time';
+
+/** user.db through Drizzle. Synchronous, like the expo-sqlite driver (and better-sqlite3 in tests). */
+export type UserDb = BaseSQLiteDatabase<'sync', unknown, typeof schema>;
+
+/** Where ids and timestamps come from, so tests can control them. */
+export type RecordEnv = { now: () => Date; newId: () => string };
+
+type SyncColumns = 'id' | 'createdAt' | 'updatedAt' | 'deletedAt';
+export type Profile = typeof profile.$inferSelect;
+export type ProfileData = Omit<typeof profile.$inferInsert, SyncColumns>;
+export type WeightEntry = typeof weightLog.$inferSelect;
+export type Goal = typeof goals.$inferSelect;
+export type GoalData = Omit<typeof goals.$inferInsert, SyncColumns>;
+
+export type Appearance = 'automatic' | 'light' | 'dark';
+const SETTING_DEFAULTS = {
+  appearance: 'automatic' as Appearance,
+  water_goal_ml: DEFAULT_WATER_GOAL_ML,
+};
+export type SettingKey = keyof typeof SETTING_DEFAULTS;
+
+function newRecord(env: RecordEnv) {
+  const now = utcTimestamp(env.now());
+  return { id: env.newId(), createdAt: now, updatedAt: now, deletedAt: null };
+}
+
+// Newest first; rowid breaks a tie between rows saved in the same millisecond.
+const newestFirst = (table: typeof goals | typeof profile) => [
+  desc(table.createdAt),
+  desc(sql`rowid`),
+];
+
+export function getProfile(db: UserDb): Profile | undefined {
+  return db
+    .select()
+    .from(profile)
+    .where(isNull(profile.deletedAt))
+    .orderBy(...newestFirst(profile))
+    .get();
+}
+
+export function getLatestWeight(db: UserDb): WeightEntry | undefined {
+  return db
+    .select()
+    .from(weightLog)
+    .where(isNull(weightLog.deletedAt))
+    .orderBy(desc(weightLog.date), desc(weightLog.createdAt), desc(sql`rowid`))
+    .get();
+}
+
+export function getCurrentGoal(db: UserDb): Goal | undefined {
+  return db
+    .select()
+    .from(goals)
+    .where(isNull(goals.deletedAt))
+    .orderBy(...newestFirst(goals))
+    .get();
+}
+
+export function listGoals(db: UserDb): Goal[] {
+  return db
+    .select()
+    .from(goals)
+    .where(isNull(goals.deletedAt))
+    .orderBy(...newestFirst(goals))
+    .all();
+}
+
+/** The end of the onboarding, in one transaction: profile, first weight and first goal. */
+export function saveOnboarding(
+  db: UserDb,
+  env: RecordEnv,
+  data: { profile: ProfileData; weight: { date: LocalDate; weightKg: number }; goal: GoalData },
+): void {
+  db.transaction((tx) => {
+    tx.insert(profile)
+      .values({ ...newRecord(env), ...data.profile })
+      .run();
+    tx.insert(weightLog)
+      .values({ ...newRecord(env), ...data.weight })
+      .run();
+    tx.insert(goals)
+      .values({ ...newRecord(env), ...data.goal })
+      .run();
+  });
+}
+
+export function updateProfile(db: UserDb, env: RecordEnv, data: ProfileData): void {
+  const current = getProfile(db);
+  if (current === undefined) {
+    throw new Error('There is no profile to update');
+  }
+  db.update(profile)
+    .set({ ...data, updatedAt: utcTimestamp(env.now()) })
+    .where(eq(profile.id, current.id))
+    .run();
+}
+
+export function addWeight(
+  db: UserDb,
+  env: RecordEnv,
+  entry: { date: LocalDate; weightKg: number },
+): void {
+  db.insert(weightLog)
+    .values({ ...newRecord(env), ...entry })
+    .run();
+}
+
+/** A new goal is a new row: the history keeps every previous goal. */
+export function addGoal(db: UserDb, env: RecordEnv, goal: GoalData): void {
+  db.insert(goals)
+    .values({ ...newRecord(env), ...goal })
+    .run();
+}
+
+export function getSetting<K extends SettingKey>(db: UserDb, key: K): (typeof SETTING_DEFAULTS)[K] {
+  const row = db
+    .select({ value: settings.value })
+    .from(settings)
+    .where(and(eq(settings.key, key), isNull(settings.deletedAt)))
+    .get();
+  return row === undefined ? SETTING_DEFAULTS[key] : JSON.parse(row.value);
+}
+
+export function setSetting<K extends SettingKey>(
+  db: UserDb,
+  env: RecordEnv,
+  key: K,
+  value: (typeof SETTING_DEFAULTS)[K],
+): void {
+  const now = utcTimestamp(env.now());
+  db.insert(settings)
+    .values({ ...newRecord(env), key, value: JSON.stringify(value) })
+    .onConflictDoUpdate({
+      target: settings.key,
+      set: { value: JSON.stringify(value), updatedAt: now, deletedAt: null },
+    })
+    .run();
+}
