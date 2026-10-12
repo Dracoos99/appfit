@@ -43,7 +43,7 @@ Alternativas y cuándo convendrían:
 | Estilos | `StyleSheet` de React Native con tokens tipados | Decisión A2. Sin librerías de estilos. Ver `05-estilos.md` |
 | Gráficos | `victory-native` 42.x (Skia 2) | Quedarse en la 42 mientras se use el SDK 57: la siguiente versión pasa a Skia 3. Alternativa más simple: `react-native-gifted-charts` |
 | Diseño | Estilo de la guía "Instrumento Sereno", con tema claro y oscuro | Ver `05-estilos.md` |
-| Íconos | Propios, como componentes TypeScript dibujados con `react-native-svg` | Viene en el SDK 57 (15.15.4) y no necesita otra herramienta. Se propone formalmente en la fase 2 |
+| Íconos | Propios, como componentes TypeScript dibujados con `react-native-svg` | Viene en el SDK 57 (15.15.4) y no necesita otra herramienta. Instalado en la fase 2 (F2-3) |
 | Escáner | `expo-camera` (`CameraView`) | Lee EAN-13, EAN-8, UPC-A y UPC-E con ML Kit, sin conexión |
 | Recordatorios | `expo-notifications` | Notificaciones locales programadas. Sin alarma exacta pueden llegar hasta una hora tarde: se decide en la fase 5 |
 | Respaldo | `expo-file-system`, `expo-sharing` y `expo-document-picker` | Respaldo en JSON, restauración y exportación a CSV. La API nueva de `expo-file-system` (`File`, `Directory`) incluye `File.pickFileAsync`, que podría reemplazar a `expo-document-picker` |
@@ -165,6 +165,21 @@ Tomadas el 11 de octubre de 2026, al planificar y ejecutar la fase 1. El detalle
 | F1-5 | Versión de las bases incluidas | Hash del contenido, `manifest.json` y un proveedor propio | Los mismos datos dan el mismo archivo y la misma versión, así la app solo vuelve a copiar cuando algo cambió. `SQLiteProvider` solo da una base por contexto |
 | F1-6 | Resultados de búsqueda | Nombre, grupo y kcal por 100 g, o "sin dato" | Permite comprobar en el teléfono algunos valores contra el PDF. `off.db` no se muestra hasta la fase 4, que agrega la atribución de la ODbL |
 | F1-7 | Contacto en las descargas | `AppFit-pipeline/0.1 (jose.montoya.delpozo@gmail.com)` | El formato que pide Open Food Facts; quien administre la web del INS puede escribir si algo le molesta |
+
+## Decisiones de la fase 2
+
+Tomadas el 11 de octubre de 2026, al ejecutar la fase 2 sin detenerse, por pedido del dueño. Se pueden revisar al hacer las pruebas en el teléfono.
+
+| # | Decisión | Resultado | Motivo o consecuencia |
+|---|---|---|---|
+| F2-1 | Pruebas de `user.db` | `better-sqlite3` como dependencia de desarrollo, con las mismas migraciones en una base en memoria | No estaba en el stack. Drizzle 0.45 no tiene driver para el SQLite integrado de Node, y `better-sqlite3` es síncrono como el driver de expo-sqlite, así que las pruebas ejercen el mismo código de repositorio, transacciones incluidas. No entra en el APK |
+| F2-2 | Fuente Source Sans 3 | Paquete `@expo-google-fonts/source-sans-3`, importando solo los pesos 400, 500, 600 y 700 por su ruta | Se carga al arrancar con `expo-font`, que ya está en la development build. Importar la raíz del paquete incluiría los 16 archivos |
+| F2-3 | Librería de íconos | `react-native-svg`, con íconos propios dibujados con la gramática de la guía (24 × 24, trazo de 2, extremos redondeados) | Era la opción prevista. Es un módulo nativo: hace falta una nueva development build |
+| F2-4 | UUID de `user.db` | `randomUUID` de `expo-crypto` | Hermes no trae `crypto.randomUUID`. Es un módulo nativo; entra en la misma compilación que `react-native-svg` |
+| F2-5 | Conversión de `tokens.json` | `npm run theme` genera `src/theme/tokens.generated.ts`; una prueba falla si quedó desactualizado | Detalle en `05-estilos.md`. Las sombras usan `boxShadow` con los mismos valores de la guía; falta comprobarlas en el teléfono |
+| F2-6 | Apariencia | Clave `appearance` en `settings` y `Appearance.setColorScheme` de React Native | Al forzar el tema también lo siguen el teclado y los controles nativos. El estado vive en un store de Zustand |
+| F2-7 | Historial de objetivos | Cambiar el objetivo, los macros o los datos personales guarda una fila nueva en `goals`, con la copia de los datos usados | Nunca se modifica una fila anterior. La fila más reciente es el objetivo actual |
+| F2-8 | Navegación | Un `Stack`: `/` lleva al onboarding o a `/profile`; la búsqueda del catálogo pasa a `/search` | La navegación definitiva llega con la pantalla Hoy (fase 3) |
 
 ## Fuentes
 

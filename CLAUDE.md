@@ -38,6 +38,8 @@ npm test                 # pruebas unitarias (Jest)
 npm run lint             # ESLint con Prettier
 npx tsc --noEmit         # tipos
 npm run format           # aplica Prettier
+npm run theme            # regenera src/theme/tokens.generated.ts desde docs/estilos/tokens.json
+npx drizzle-kit generate --name <cambio>   # migración de user.db tras editar src/db/schema.ts
 npm start                # Metro para la development build (APP_VARIANT=development)
 uv run --directory data-pipeline pytest
 uv run --directory data-pipeline python -m pipeline.build_catalog       # catalog.db, off.db y manifest.json → assets/db/

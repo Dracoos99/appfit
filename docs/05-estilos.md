@@ -33,9 +33,9 @@ No se copiaron los archivos de fuentes `.woff2`, que React Native no usa en Andr
 |---|---|---|
 | Objetivo táctil | 44 px | 48 dp, como indica la propia guía para Android |
 | Unidades | `rem` | Números sin unidad (dp), con 1 rem = 16 |
-| Tipografía | Source Sans 3 en `.woff2` variable | Source Sans 3 en archivos TTF estáticos de los pesos 400, 600 y 700. Si se usan un paquete o los archivos sueltos se decide al construir la primera pantalla |
+| Tipografía | Source Sans 3 en `.woff2` variable | Source Sans 3 en archivos TTF estáticos de los pesos 400, 500, 600 y 700, del paquete `@expo-google-fonts/source-sans-3` (decidido en la fase 2, F2-2). En Android cada peso es su propia familia (`SourceSans3_600SemiBold`), así que los estilos usan `fontFamily` y no `fontWeight` |
 | Cifras tabulares | `font-variant-numeric` | `fontVariant: ['tabular-nums']` |
-| Sombras | `box-shadow` doble | React Native admite `boxShadow` con la Nueva Arquitectura, lo que permitiría usar los mismos valores. Si no funciona, `elevation` 2 en reposo y 8 en lo flotante, según `02-plataformas.md`. Se comprueba al implementar |
+| Sombras | `box-shadow` doble | Fase 2: los componentes usan `boxShadow` con las mismas cadenas de la guía, que React Native admite con la Nueva Arquitectura. Falta comprobarlo en el teléfono; si no se ve, `elevation` 2 en reposo y 8 en lo flotante, según `02-plataformas.md` |
 | Vidrio (`TabBar`, `GlassFigure`) | Desenfoque de 14 a 20 px | Hay que comprobar el desenfoque en Android. La guía ya define la versión sólida, que es la opción segura |
 | Reducir movimiento | `prefers-reduced-motion` | El ajuste de accesibilidad de Android, leído desde React Native |
 | Tema oscuro | `@media` y `data-theme` | Un hook `useTheme()` en `src/theme/` elige los tokens según la preferencia guardada en `settings` y, en "Automática", según `useColorScheme()` |
@@ -52,11 +52,14 @@ La configuración de Tailwind de `02-plataformas.md` y `componentes/bundle.css` 
 
 1. **Formato de los números: el de Perú (`es-PE`).** Punto decimal y coma para los miles: "79.5 kg", "1,234.5 kcal". Reemplaza la regla de la guía que escribe "1,3" y "1 166 ms". Se mantiene el resto de esa regla: cifras tabulares y la unidad separada por un espacio.
 2. **Tema claro y oscuro desde la primera pantalla.** La persona elige entre "Automática" (sigue al teléfono, por defecto), "Clara" y "Oscura". Los componentes solo leen tokens, así que cada pantalla se prueba en los dos temas.
-3. **Íconos propios.** No se usan los 32 íconos de la guía, que pertenecen al otro proyecto, ni Lucide. Los íconos de la app se crean para ella con la gramática de la guía: cuadrícula de 24 × 24, trazo de 2 px, extremos y uniones redondeados, sin relleno y con el color del texto. Se crean a medida que una pantalla los necesita, empezando en la fase 2. La librería para dibujarlos se propone en ese momento.
+3. **Íconos propios.** No se usan los 32 íconos de la guía, que pertenecen al otro proyecto, ni Lucide. Los íconos de la app se crean para ella con la gramática de la guía: cuadrícula de 24 × 24, trazo de 2 px, extremos y uniones redondeados, sin relleno y con el color del texto. Se crean a medida que una pantalla los necesita. En la fase 2 se dibujaron con `react-native-svg` en `src/components/icons.tsx`: atención, crítico, correcto, información y flecha.
 
 ## Cómo se usa durante el desarrollo
 
 - Se aplica desde la primera pantalla definitiva (fase 2). La pantalla de prueba de la fase 0 no lo necesita.
 - Toda tarea de interfaz lee este documento, `estilos/README.md` y la guía de los componentes que use.
-- Los valores salen de `estilos/tokens.json` y se convierten en un objeto TypeScript tipado en `src/theme/`, con los dos temas. Cómo se hace la conversión (`rem` a números, los alias como `{color-sheet}`, las sombras) se diseña en la fase 2. Ningún componente escribe un valor a mano.
+- Los valores salen de `estilos/tokens.json` y se convierten en un objeto TypeScript tipado en `src/theme/`, con los dos temas. Ningún componente escribe un valor a mano.
+- Cómo se convierten (fase 2): `npm run theme` ejecuta `scripts/build-theme-tokens.js` y escribe `src/theme/tokens.generated.ts`, que no se edita a mano. Los colores pierden el prefijo y pasan a camelCase (`color-text-secondary` → `colors.textSecondary`); los alias como `{color-sheet}` se resuelven dentro del mismo tema; `px` y `rem` (1 rem = 16) pasan a números; el interlineado y el interletrado se vuelven absolutos, porque React Native no acepta multiplicadores ni `em` (`hero-sm`: 40, interlineado 41.6, interletrado −1.2); las sombras quedan como cadenas para `boxShadow`. También fija las adaptaciones a Android: objetivos de 48 dp y margen de 16 dp. Una prueba falla si el archivo generado no coincide con el JSON.
+- `useTheme()` devuelve los tokens del tema actual. La preferencia de apariencia se aplica con `Appearance.setColorScheme`, así que el tema sigue a la preferencia guardada o al teléfono.
+- Los componentes compartidos están en `src/components/`: `AppText`, `Button`, `TextField`, `SegmentedControl`, `ChoiceList`, `Panel`, `Bezel`, `Well`, `Callout`, `Stat`, `Screen` y los íconos.
 - Antes de dar por terminada una pantalla, se revisa contra las reglas de `estilos/01-reglas.md` que aplican en Android.

@@ -189,7 +189,7 @@ Todas las tablas llevan `id` UUID, `created_at`, `updated_at` y `deleted_at`. Es
 | Tabla | Contenido |
 |---|---|
 | `profile` | Sexo para la fórmula, fecha de nacimiento, estatura, porcentaje de grasa opcional, nivel de actividad |
-| `goals` | Historial de objetivos: tipo, ritmo, calorías, macros, modo de macros, fecha de inicio. Cada fila guarda además una copia de los datos con que se calculó (peso, edad, estatura, porcentaje de grasa, nivel de actividad y fórmula), para poder explicar el resultado y comparar después contra el peso actual |
+| `goals` | Historial de objetivos: tipo, ritmo, calorías, macros, modo de macros, fecha de inicio. Cada fila guarda además una copia de los datos con que se calculó (peso, edad, estatura, porcentaje de grasa, nivel de actividad y fórmula), para poder explicar el resultado y comparar después contra el peso actual. Desde la fase 2 guarda también la TMB, el GET, el ajuste pedido, los códigos de ajuste y de nota del motor (JSON) y el ritmo real estimado. Cada cambio es una fila nueva; la más reciente es el objetivo actual |
 | `weight_log` | Fecha y peso. Se crea en la fase 2, con el peso del onboarding como primer registro |
 | `diary_entries` | Fecha, comida del día, origen del alimento, clave del alimento, nombre, gramos y copia de los valores nutricionales por 100 g |
 | `day_status` | Fecha y marca de "día completo" |
@@ -199,7 +199,7 @@ Todas las tablas llevan `id` UUID, `created_at`, `updated_at` y `deleted_at`. Es
 | `recipes` y `recipe_items` | Recetas propias: ingredientes, gramos en crudo, peso final cocido y número de porciones |
 | `water_log` | Fecha y mililitros |
 | `off_cache` | Respuestas de la API de Open Food Facts por código de barras |
-| `settings` | Comidas del día, recordatorios, meta de agua |
+| `settings` | Una fila por clave, con el valor en JSON. Fase 2: `appearance` (`automatic`, `light` o `dark`) y `water_goal_ml` (2 000 por defecto). Después: comidas del día y recordatorios |
 
 Un registro del diario referencia su alimento con dos campos: el origen (`catalog`, `off`, `custom`, `recipe` o `quick` para el ingreso rápido sin alimento) y la clave estable dentro de ese origen. Como además guarda el nombre y la copia de valores, sigue siendo válido aunque el alimento desaparezca del catálogo.
 

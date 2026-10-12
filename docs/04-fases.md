@@ -100,6 +100,10 @@ Criterios de aceptación:
 
 Esta fase no depende de la fase 1 y puede hacerse antes o en paralelo.
 
+Notas de la implementación (11 de octubre de 2026): decisiones F2-1 a F2-8 en `01-decisiones.md`. Se agregaron dos módulos nativos, `react-native-svg` y `expo-crypto`, así que hace falta una nueva development build antes de probar en el teléfono.
+
+**Estado**: implementada, sin la etiqueta `fase-2`. Las pruebas en el teléfono (casos A, D, F e I, formato de los números y tema claro y oscuro) se hacen junto con las pendientes de la fase 1, con una sola compilación, antes de empezar la fase 3.
+
 ## Fase 3 · Diario
 
 **Objetivo**: que registrar las comidas de un día sea rápido.

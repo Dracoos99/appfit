@@ -96,6 +96,20 @@ Es la única verificación independiente del pipeline, por eso se llena a mano y
 
 Mientras el archivo tenga menos de 30 filas, `build_catalog` falla sin copiar nada, salvo con `--skip-golden`. La prueba de pytest que compara la muestra con el `catalog.db` versionado se salta, con aviso, mientras el archivo esté vacío.
 
+## Datos del usuario (`user.db`)
+
+`user.db` es la base de lectura y escritura del teléfono: perfil, objetivos, pesos y ajustes. Se maneja con Drizzle (`src/db/schema.ts`) y sus migraciones viven en `src/db/migrations/`, generadas por drizzle-kit y aplicadas al arrancar la app.
+
+Para cambiar el esquema:
+
+1. Edita `src/db/schema.ts`. Toda tabla lleva `id` UUID, `created_at`, `updated_at` y `deleted_at`, y los borrados son lógicos.
+2. Ejecuta `npx drizzle-kit generate --name <cambio>`. Revisa el `.sql` generado: una migración vacía hace caer la app.
+3. Las pruebas del repositorio (`src/db/user-repository.test.ts`) aplican las mismas migraciones a una base en memoria con `better-sqlite3`.
+
+## Tema y tokens
+
+Los colores, tamaños y sombras salen de `docs/estilos/tokens.json`. Si cambia, ejecuta `npm run theme` para regenerar `src/theme/tokens.generated.ts`; `npm test` falla mientras estén desincronizados. Ese archivo no se edita a mano.
+
 ## Compilaciones con EAS
 
 El plan gratuito da **15 compilaciones de Android al mes**, en una cola que en horas pico puede pasar de 90 minutos. Claude Code no lanza compilaciones sin avisar.
@@ -108,6 +122,7 @@ El plan gratuito da **15 compilaciones de Android al mes**, en una cola que en h
 Cuándo hay que compilar de nuevo la development build:
 
 - Al agregar o quitar un paquete con código nativo (por ejemplo `expo-camera`).
+- **Pendiente desde la fase 2**: se agregaron `react-native-svg` y `expo-crypto`. La development build instalada no los trae, así que hay que compilarla de nuevo antes de probar las fases 1 y 2 en el teléfono. Sin esa compilación, la app falla al abrir.
 - Al cambiar configuración nativa: identificador, nombre, esquema, ícono, splash, plugins o permisos en `app.json` o `app.config.ts`.
 
 No hace falta compilar al cambiar TypeScript, textos, estilos ni los archivos de `assets/db/` (`catalog.db`, `off.db`, `manifest.json`): Metro los sirve, y la app vuelve a copiar una base cuando cambia su versión.
