@@ -39,7 +39,7 @@ No se copiaron los archivos de fuentes `.woff2`, que React Native no usa en Andr
 | Vidrio (`TabBar`, `GlassFigure`) | Desenfoque de 14 a 20 px | Fase 3: la `TabBar` usa la versión sólida de la guía (`color-chrome`, borde `color-chrome-line`, `shadow-3`), decidida con el dueño (F3-4). El desenfoque queda sin probar en Android |
 | Reducir movimiento | `prefers-reduced-motion` | El ajuste de accesibilidad de Android, leído desde React Native |
 | Tema oscuro | `@media` y `data-theme` | Un hook `useTheme()` en `src/theme/` elige los tokens según la preferencia guardada en `settings` y, en "Automática", según `useColorScheme()` |
-| Gráficos | SVG propio, sin librería | `01-decisiones.md` prevé `victory-native`. Las reglas 46 a 51 se aplican sea cual sea la librería |
+| Gráficos | SVG propio, sin librería | Igual: SVG propio con `react-native-svg` (F5-1), en `src/components/charts/`. `LineChart` (peso) y `BarChart` (kcal por día). Las escalas y las etiquetas salen de `chart-scale.ts`, con pruebas de las reglas 46 a 51. Sin información al tocar en la fase 5 |
 | Mouse, columna lateral, píldora de tableta, `localStorage` | Sí | No aplican: la app es solo para teléfono |
 
 ## Cómo se escriben los estilos (decisión A2)
