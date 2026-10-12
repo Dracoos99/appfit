@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { fontFamily, layout, space, useTheme } from '@/theme';
 
 import { AppText } from './app-text';
+import { TAB_BAR_SPACE } from './tab-bar';
 
 type Props = {
   /** Title of a screen that is the screen itself (hero) or serves another (display). */
@@ -18,6 +19,10 @@ type Props = {
   footer?: ReactNode;
   /** A screen that serves another: native header with the back arrow and no title. */
   withBackHeader?: boolean;
+  /** A tab screen: its last content stays clear of the floating tab bar. */
+  withTabBar?: boolean;
+  /** Small controls at the end of the title row, such as the day arrows. */
+  headerEnd?: ReactNode;
 };
 
 /** A scrolling screen on the ground color, with the 16 dp phone gutter. */
@@ -28,6 +33,8 @@ export function Screen({
   children,
   footer,
   withBackHeader,
+  withTabBar,
+  headerEnd,
 }: Props) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
@@ -52,19 +59,25 @@ export function Screen({
           styles.content,
           {
             paddingTop: (withBackHeader ? 0 : insets.top) + space[6],
-            paddingBottom: insets.bottom + space[8],
+            paddingBottom: insets.bottom + space[8] + (withTabBar ? TAB_BAR_SPACE : 0),
           },
         ]}
       >
-        <View style={styles.header}>
-          <AppText variant={titleSize === 'hero' ? 'heroSm' : 'display'} accessibilityRole="header">
-            {title}
-          </AppText>
-          {subtitle ? (
-            <AppText variant="headline" tone="secondary" style={styles.subtitle}>
-              {subtitle}
+        <View style={styles.titleRow}>
+          <View style={styles.header}>
+            <AppText
+              variant={titleSize === 'hero' ? 'heroSm' : 'display'}
+              accessibilityRole="header"
+            >
+              {title}
             </AppText>
-          ) : null}
+            {subtitle ? (
+              <AppText variant="headline" tone="secondary" style={styles.subtitle}>
+                {subtitle}
+              </AppText>
+            ) : null}
+          </View>
+          {headerEnd ? <View style={styles.headerEnd}>{headerEnd}</View> : null}
         </View>
         {children}
         {footer ? <View style={styles.footer}>{footer}</View> : null}
@@ -95,7 +108,17 @@ const styles = StyleSheet.create({
     paddingHorizontal: layout.gutter,
     gap: space[6],
   },
+  titleRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: space[3],
+  },
   header: {
+    flex: 1,
+    gap: space[2],
+  },
+  headerEnd: {
+    flexDirection: 'row',
     gap: space[2],
   },
   subtitle: {

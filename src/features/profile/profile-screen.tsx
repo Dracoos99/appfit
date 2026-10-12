@@ -41,6 +41,7 @@ export function ProfileScreen() {
 
   return (
     <Screen
+      withTabBar
       title={t('profile.title')}
       subtitle={t('profile.subtitle')}
       footer={
@@ -54,11 +55,6 @@ export function ProfileScreen() {
             variant="secondary"
             label={t('profile.editData')}
             onPress={() => router.push('/edit-profile')}
-          />
-          <Button
-            variant="ghost"
-            label={t('profile.searchFoods')}
-            onPress={() => router.push('/search')}
           />
         </>
       }

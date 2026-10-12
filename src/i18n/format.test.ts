@@ -1,4 +1,4 @@
-import { formatDayName, formatKcal, formatLocalDate, formatNumber } from './format';
+import { capitalize, formatDayName, formatKcal, formatLocalDate, formatNumber } from './format';
 
 // Jest uses Node's ICU; the phone uses Android's. The phone check is manual (docs/04, phase 2).
 describe('formatKcal', () => {
@@ -37,5 +37,9 @@ describe('formatLocalDate', () => {
 describe('formatDayName', () => {
   it('writes the weekday and the date in Spanish', () => {
     expect(formatDayName('2026-10-10')).toBe('sábado, 10 de octubre');
+  });
+
+  it('starts with a capital letter when it is a title', () => {
+    expect(capitalize(formatDayName('2026-10-10'))).toBe('Sábado, 10 de octubre');
   });
 });

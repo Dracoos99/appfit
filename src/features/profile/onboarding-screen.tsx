@@ -166,7 +166,7 @@ export function OnboardingScreen() {
         weight: { date: today, weightKg: personal.weightKg },
         goal: built.data,
       });
-      router.replace('/profile');
+      router.replace('/today');
     } catch (error) {
       setSaveError(String(error));
     }

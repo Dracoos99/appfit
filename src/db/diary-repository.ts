@@ -83,24 +83,27 @@ function copyEntries(
   env: RecordEnv,
   source: DiaryEntry[],
   target: (entry: DiaryEntry) => { date: LocalDate; meal: Meal },
-): number {
+): string[] {
+  const ids: string[] = [];
   db.transaction((tx) => {
     for (const entry of source) {
       const { id: _id, createdAt: _c, updatedAt: _u, deletedAt: _d, ...data } = entry;
+      const record = newRecord(env);
       tx.insert(diaryEntries)
-        .values({ ...newRecord(env), ...data, ...target(entry) })
+        .values({ ...record, ...data, ...target(entry) })
         .run();
+      ids.push(record.id);
     }
   });
-  return source.length;
+  return ids;
 }
 
-/** Copies the entries of one meal; returns how many. */
+/** Copies the entries of one meal; returns the new ids (for «Deshacer»). */
 export function copyMeal(
   db: UserDb,
   env: RecordEnv,
   from: { fromDate: LocalDate; fromMeal: Meal; toDate: LocalDate; toMeal: Meal },
-): number {
+): string[] {
   const source = dayEntries(db, from.fromDate).filter((entry) => entry.meal === from.fromMeal);
   return copyEntries(db, env, source, () => ({ date: from.toDate, meal: from.toMeal }));
 }
@@ -111,7 +114,7 @@ export function copyDay(
   env: RecordEnv,
   fromDate: LocalDate,
   toDate: LocalDate,
-): number {
+): string[] {
   return copyEntries(db, env, dayEntries(db, fromDate), (entry) => ({
     date: toDate,
     meal: entry.meal,

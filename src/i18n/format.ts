@@ -43,3 +43,8 @@ export function formatDayName(date: LocalDate): string {
   const [year, month, day] = date.split('-').map(Number);
   return dayNameFormat.format(new Date(Date.UTC(year, month - 1, day)));
 }
+
+/** "sábado, 10 de octubre" → "Sábado, 10 de octubre", for a text that opens a title. */
+export function capitalize(text: string): string {
+  return text.charAt(0).toLocaleUpperCase('es-PE') + text.slice(1);
+}

@@ -110,7 +110,7 @@ describe('diary entries', () => {
     });
 
     const today = dayEntries(db, '2026-10-11');
-    expect(copied).toBe(2);
+    expect(copied).toHaveLength(2);
     expect(today.map((e) => e.name)).toEqual(['Arroz', 'Ensalada']);
     expect(today.every((e) => e.date === '2026-10-11' && e.meal === 'lunch')).toBe(true);
     expect(dayEntries(db, '2026-10-10')).toHaveLength(3);
@@ -123,7 +123,7 @@ describe('diary entries', () => {
     addEntry(db, env, entry({ date: '2026-10-10', meal: 'breakfast', name: 'Pan' }));
     addEntry(db, env, entry({ date: '2026-10-10', meal: 'dinner', name: 'Sopa' }));
 
-    expect(copyDay(db, env, '2026-10-10', '2026-10-11')).toBe(2);
+    expect(copyDay(db, env, '2026-10-10', '2026-10-11')).toHaveLength(2);
     expect(dayEntries(db, '2026-10-11').map((e) => [e.meal, e.name])).toEqual([
       ['breakfast', 'Pan'],
       ['dinner', 'Sopa'],

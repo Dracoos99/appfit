@@ -9,6 +9,7 @@ import { useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { UndoBar } from '@/components/undo-bar';
 import { BundledDatabasesProvider } from '@/db/bundled-databases-provider';
 import { userDb, useUserDbMigrations } from '@/db/user-db';
 import { getSetting } from '@/db/user-repository';
@@ -79,6 +80,7 @@ export default function RootLayout() {
       <StatusBar style={theme.name === 'dark' ? 'light' : 'dark'} />
       <BundledDatabasesProvider>
         <Stack screenOptions={{ headerShown: false }} />
+        <UndoBar undoLabel={t('diary.undo')} />
       </BundledDatabasesProvider>
     </ThemeProvider>
   );
