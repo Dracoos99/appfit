@@ -122,89 +122,62 @@ describe('findCatalogFoodByBarcode', () => {
 });
 
 describe('phase 6 in catalog.db', () => {
-  /** A copy of the bundled catalog with a standard recipe and a cooking factor (schema 2). */
-  function catalogWithRecipe() {
-    const raw = copyOfBundledDb('catalog.db');
-    const nextId = (raw.prepare('SELECT MAX(id) + 1 AS id FROM foods').get() as { id: number }).id;
-    raw
-      .prepare(
-        `INSERT INTO foods (id, source, source_id, source_version, kind, name, group_code, basis,
-           energy_kcal, quality, related_source_id, provenance)
-         VALUES (?, 'curated', 'dish-lomo-saltado', 'Recetas estándar de AppFit', 'dish',
-           'Lomo saltado con arroz', NULL, '100g', 150, 'recipe', 'SS155', ?)`,
-      )
-      .run(
-        nextId,
-        JSON.stringify({
-          recipe_source: 'CENAN, recetario, p. 30',
-          servings: 4,
-          final_cooked_grams: 1600,
-        }),
-      );
-    raw
-      .prepare(
-        "INSERT INTO foods_fts (rowid, name, aliases, brand) VALUES (?, 'Lomo saltado con arroz', '', '')",
-      )
-      .run(nextId);
-    raw
-      .prepare(
-        'INSERT INTO food_recipe_items (food_id, ingredient_source_id, grams_raw) VALUES (?, ?, ?)',
-      )
-      .run(nextId, 'A12', 300);
-    raw
-      .prepare(
-        "INSERT INTO food_servings (food_id, label, grams, source, is_default) VALUES (?, '1 porción', 400, 'CENAN', 1)",
-      )
-      .run(nextId);
-    raw.exec(`CREATE TABLE food_cooking_factors (food_id INTEGER NOT NULL, method TEXT NOT NULL,
-      cooked_to_raw_factor REAL NOT NULL, source TEXT NOT NULL, PRIMARY KEY (food_id, method))`);
-    const a12 = (
-      raw.prepare("SELECT id FROM foods WHERE source_id = 'A12'").get() as { id: number }
-    ).id;
-    raw
-      .prepare("INSERT INTO food_cooking_factors VALUES (?, 'hervido', 0.4, 'TAFERA tabla II')")
-      .run(a12);
-    return asyncSqlite(raw);
-  }
+  // The bundled catalog (schema 2) carries TAFERA, the CENAN recipes and their variants.
+  const bundled = () => asyncSqlite(copyOfBundledDb('catalog.db'));
 
-  it('puts a standard recipe right before its menu estimate in the search', async () => {
-    const db = catalogWithRecipe();
-    const keys = (await searchCatalog(db, '"lomo"* AND "saltado"*')).map((f) => f.foodKey);
+  it('puts a standard recipe right before its menu estimate, and leaves its variants out', async () => {
+    const keys = (await searchCatalog(bundled(), '"lomo"* AND "saltado"*')).map((f) => f.foodKey);
     expect(keys.indexOf('curated:dish-lomo-saltado')).toBe(keys.indexOf('tpca:SS155') - 1);
+    expect(keys).not.toContain('curated:dish-lomo-saltado-taza-de-loza');
   });
 
-  it('reads a standard recipe with its ingredients, its serving and its source', async () => {
-    const db = catalogWithRecipe();
-    const ingredient = await getCatalogFood(db, 'tpca:A12');
+  it('reads a standard recipe with its ingredients, its serving, its variants and its source', async () => {
+    const db = bundled();
+    const rice = await getCatalogFood(db, 'tpca:A3');
     const recipe = await getCatalogFood(db, 'curated:dish-lomo-saltado');
 
     expect(recipe).toMatchObject({
       source: 'curated',
       quality: 'recipe',
-      provenance: { recipe_source: 'CENAN, recetario, p. 30' },
-      servings: [{ label: '1 porción', grams: 400, isDefault: true }],
-      recipe: {
-        servings: 4,
-        finalCookedGrams: 1600,
-        ingredients: [
-          {
-            origin: 'catalog',
-            foodKey: 'tpca:A12',
-            name: ingredient?.name,
-            amount: 300,
-            basis: '100g',
-          },
+      provenance: {
+        recipe_source: expect.stringContaining('Huancavelica 2024, p. 26'),
+        missing: ['sodium_mg'],
+        variants: [
+          { source_id: 'dish-lomo-saltado', label: 'Taza de acero' },
+          { source_id: 'dish-lomo-saltado-taza-de-loza', label: 'Taza de loza' },
         ],
       },
+      servings: [{ label: '1 porción', isDefault: true }],
+      recipe: { servings: 4 },
     });
+    // «1 ¼ tazas de arroz» with the steel cup of TAFERA: 1.25 × 203.8 g.
+    expect(recipe?.recipe?.ingredients[0]).toMatchObject({
+      origin: 'catalog',
+      foodKey: 'tpca:A3',
+      name: rice?.name,
+      basis: '100g',
+    });
+    expect(recipe?.recipe?.ingredients[0].amount).toBeCloseTo(254.75);
+    // Salt «con moderación» has no amount: the sodium is unknown, not zero.
+    expect(recipe?.values.sodiumMg).toBeNull();
+    expect(recipe?.values.energyKcal).not.toBeNull();
   });
 
-  it('reads the cooking factors when the catalog has them, and none in an older catalog', async () => {
-    expect((await getCatalogFood(catalogWithRecipe(), 'tpca:A12'))?.cookingFactors).toEqual([
-      { method: 'hervido', factor: 0.4, source: 'TAFERA tabla II' },
-    ]);
-    const older = asyncSqlite(copyOfBundledDb('catalog.db'));
-    expect((await getCatalogFood(older, 'tpca:A12'))?.cookingFactors).toEqual([]);
+  it('reads the TAFERA servings and cooking factors, and no factors in an older catalog', async () => {
+    const rice = await getCatalogFood(bundled(), 'tpca:A3');
+    expect(rice?.servings).toContainEqual({
+      label: 'Taza de acero al ras',
+      grams: 203.8,
+      isDefault: false,
+    });
+    expect(rice?.cookingFactors).toContainEqual({
+      method: 'Graneado',
+      factor: 0.43,
+      source: 'TAFERA 2016, tabla II, p. 76',
+    });
+    const raw = copyOfBundledDb('catalog.db');
+    raw.exec('DROP TABLE food_cooking_factors');
+    expect((await getCatalogFood(asyncSqlite(raw), 'tpca:A3'))?.cookingFactors).toEqual([]);
   });
 });
 

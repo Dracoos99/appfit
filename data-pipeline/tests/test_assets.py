@@ -36,12 +36,17 @@ def meta(conn: sqlite3.Connection) -> dict[str, str]:
 
 def test_catalog_has_every_food_and_dish():
     with closing(connect("catalog.db")) as conn:
-        counts = dict(conn.execute("SELECT kind, count(*) FROM foods GROUP BY kind"))
+        counts = dict(conn.execute("SELECT kind, count(*) FROM foods WHERE source = 'tpca' GROUP BY kind"))
         qualities = dict(
-            conn.execute("SELECT quality, count(*) FROM foods WHERE kind = 'dish' GROUP BY quality")
+            conn.execute(
+                "SELECT quality, count(*) FROM foods WHERE kind = 'dish' AND source = 'tpca' GROUP BY quality"
+            )
         )
+        # Standard recipes (phase 6): four CENAN dishes, each with a steel and a porcelain cup.
+        recipes = conn.execute("SELECT count(*) FROM foods WHERE quality = 'recipe'").fetchone()[0]
     assert counts == {"generic": EXPECTED_FOOD_ROWS, "dish": EXPECTED_DISHES}
     assert qualities == {"menu_estimate": 515, "table": 52}
+    assert recipes == 8
 
 
 def test_catalog_search_finds_accented_names():
