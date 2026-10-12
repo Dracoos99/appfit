@@ -1,6 +1,6 @@
 import { asyncSqlite, copyOfBundledDb } from '@/db/testing/async-sqlite';
 
-import { getProduct, searchProducts } from './off-repository';
+import { findProductByBarcode, getProduct, searchProducts } from './off-repository';
 
 describe('off.db repository (bundled file)', () => {
   const raw = copyOfBundledDb('off.db');
@@ -41,5 +41,18 @@ describe('off.db repository (bundled file)', () => {
 
   it('returns null for an unknown barcode', async () => {
     expect(await getProduct(db, '0000000000000')).toBeNull();
+  });
+});
+
+describe('findProductByBarcode', () => {
+  const db = asyncSqlite(copyOfBundledDb('off.db'));
+
+  it('finds a product under any form of its code, in the order given', async () => {
+    // off.db keeps a UPC-A with its leading zero, as Open Food Facts does.
+    expect((await findProductByBarcode(db, ['041789002984', '0041789002984']))?.foodKey).toBe(
+      '0041789002984',
+    );
+    expect(await findProductByBarcode(db, ['0000000000000'])).toBeNull();
+    expect(await findProductByBarcode(db, [])).toBeNull();
   });
 });

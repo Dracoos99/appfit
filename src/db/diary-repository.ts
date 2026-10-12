@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, isNull, ne, sql } from 'drizzle-orm';
+import { and, asc, desc, eq, inArray, isNull, ne, sql } from 'drizzle-orm';
 
 import type { LocalDate } from '@/calc/types';
 
@@ -290,4 +290,15 @@ export function listCustomFoods(db: UserDb): CustomFood[] {
     .where(isNull(customFoods.deletedAt))
     .orderBy(asc(customFoods.name))
     .all();
+}
+
+/** The own product with any of these forms of a barcode (barcodeCandidates), in that order. */
+export function findCustomFoodByBarcode(db: UserDb, codes: string[]): CustomFood | undefined {
+  if (codes.length === 0) return undefined;
+  const rows = db
+    .select()
+    .from(customFoods)
+    .where(and(inArray(customFoods.barcode, codes), isNull(customFoods.deletedAt)))
+    .all();
+  return codes.map((code) => rows.find((row) => row.barcode === code)).find(Boolean);
 }

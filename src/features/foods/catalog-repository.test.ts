@@ -2,7 +2,7 @@ import type { SQLiteDatabase } from 'expo-sqlite';
 
 import { asyncSqlite, copyOfBundledDb } from '@/db/testing/async-sqlite';
 
-import { getCatalogFood, searchCatalog } from './catalog-repository';
+import { findCatalogFoodByBarcode, getCatalogFood, searchCatalog } from './catalog-repository';
 
 describe('searchCatalog', () => {
   let log: jest.SpyInstance;
@@ -93,5 +93,25 @@ describe('getCatalogFood (bundled catalog.db)', () => {
 
   it('returns null for a key that is not in the catalog', async () => {
     expect(await getCatalogFood(db, 'tpca:Z999')).toBeNull();
+  });
+});
+
+describe('findCatalogFoodByBarcode', () => {
+  it('finds a catalog product by any form of its code', async () => {
+    const raw = copyOfBundledDb('catalog.db');
+    // The catalog has no products with barcode yet (phase 6 may add some): give one a code.
+    raw
+      .prepare(
+        "UPDATE foods SET barcode = '7750182002363' WHERE source = 'tpca' AND source_id = 'A12'",
+      )
+      .run();
+    const db = asyncSqlite(raw);
+
+    expect(await findCatalogFoodByBarcode(db, ['7750182002363'])).toMatchObject({
+      origin: 'catalog',
+      foodKey: 'tpca:A12',
+    });
+    expect(await findCatalogFoodByBarcode(db, ['0000000000000'])).toBeNull();
+    expect(await findCatalogFoodByBarcode(db, [])).toBeNull();
   });
 });

@@ -132,14 +132,27 @@ export const diaryEntries = sqliteTable(
 );
 
 /** Foods and products the person adds; empty fields are NULL ("sin dato"). */
-export const customFoods = sqliteTable('custom_foods', {
-  ...syncColumns,
-  name: text('name').notNull(),
-  brand: text('brand'),
-  barcode: text('barcode'),
-  basis: text('basis', { enum: FOOD_BASIS }).notNull(),
-  ...nutritionColumns(),
-});
+export const customFoods = sqliteTable(
+  'custom_foods',
+  {
+    ...syncColumns,
+    name: text('name').notNull(),
+    brand: text('brand'),
+    /** The digits as typed or read; looked up with barcodeCandidates (phase 4). */
+    barcode: text('barcode'),
+    basis: text('basis', { enum: FOOD_BASIS }).notNull(),
+    ...nutritionColumns(),
+    /** The label's serving, in grams or milliliters per the basis (phase 4). */
+    servingAmount: real('serving_amount'),
+    /**
+     * A package without a nutrition label takes its values from a catalog food; its own
+     * nutritional columns stay NULL (phase 4).
+     */
+    linkedOrigin: text('linked_origin', { enum: ['catalog'] }),
+    linkedFoodKey: text('linked_food_key'),
+  },
+  (table) => [index('custom_foods_barcode').on(table.barcode)],
+);
 
 export const favorites = sqliteTable(
   'favorites',
@@ -160,4 +173,28 @@ export const dayStatus = sqliteTable(
     complete: integer('complete', { mode: 'boolean' }).notNull(),
   },
   (table) => [uniqueIndex('day_status_date').on(table.date)],
+);
+
+// --- Products (phase 4) ---
+
+/**
+ * Answers of the Open Food Facts API by barcode: the private copy its licence allows
+ * (docs/02 §4). A 'not_found' is asked again after 7 days; a 'found' is kept.
+ */
+export const offCache = sqliteTable(
+  'off_cache',
+  {
+    ...syncColumns,
+    barcode: text('barcode').notNull(),
+    status: text('status', { enum: ['found', 'not_found'] }).notNull(),
+    name: text('name'),
+    brand: text('brand'),
+    /** NULL when not found. */
+    basis: text('basis', { enum: FOOD_BASIS }),
+    needsPreparation: integer('needs_preparation', { mode: 'boolean' }).notNull().default(false),
+    ...nutritionColumns(),
+    /** When the API answered, UTC. */
+    fetchedAt: text('fetched_at').notNull(),
+  },
+  (table) => [uniqueIndex('off_cache_barcode').on(table.barcode)],
 );

@@ -4,6 +4,7 @@ import {
   copyMeal,
   createCustomFood,
   dayEntries,
+  findCustomFoodByBarcode,
   foodHistory,
   getCustomFood,
   getEntry,
@@ -242,5 +243,54 @@ describe('custom foods', () => {
       energyKcal: 270,
     });
     expect(listCustomFoods(db).map((f) => f.id)).toEqual([id]);
+  });
+});
+
+describe('own products by barcode', () => {
+  const food = {
+    name: 'Galletas',
+    brand: null,
+    barcode: '036000291452',
+    basis: '100g' as const,
+    servingAmount: 30,
+    linkedOrigin: null,
+    linkedFoodKey: null,
+    energyKcal: 450,
+    proteinG: null,
+    fatG: null,
+    carbsTotalG: null,
+    carbsAvailG: null,
+    fiberG: null,
+    sugarsG: null,
+    satFatG: null,
+    sodiumMg: null,
+  };
+
+  it('finds an own product under any form of its code', () => {
+    const db = createTestUserDb();
+    const env = testEnv();
+    const id = createCustomFood(db, env, food);
+
+    expect(findCustomFoodByBarcode(db, ['0036000291452', '036000291452'])?.id).toBe(id);
+    expect(findCustomFoodByBarcode(db, ['7750182002363'])).toBeUndefined();
+    expect(findCustomFoodByBarcode(db, [])).toBeUndefined();
+    expect(getCustomFood(db, id)?.servingAmount).toBe(30);
+  });
+
+  it('keeps the link of a product without a nutrition label', () => {
+    const db = createTestUserDb();
+    const id = createCustomFood(db, testEnv(), {
+      ...food,
+      barcode: null,
+      energyKcal: null,
+      linkedOrigin: 'catalog',
+      linkedFoodKey: 'tpca:A12',
+    });
+
+    expect(getCustomFood(db, id)).toMatchObject({
+      linkedOrigin: 'catalog',
+      linkedFoodKey: 'tpca:A12',
+      energyKcal: null,
+    });
   });
 });

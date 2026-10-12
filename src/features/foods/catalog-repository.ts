@@ -113,3 +113,18 @@ export async function getCatalogFood(
     })),
   };
 }
+
+/** A catalog product with any of these forms of a barcode (barcodeCandidates), in that order. */
+export async function findCatalogFoodByBarcode(
+  db: SQLiteDatabase,
+  codes: string[],
+): Promise<FoodDetail | null> {
+  for (const code of codes) {
+    const row = await db.getFirstAsync<{ source: string; source_id: string }>(
+      'SELECT source, source_id FROM foods WHERE barcode = ? ORDER BY id LIMIT 1',
+      [code],
+    );
+    if (row !== null) return getCatalogFood(db, catalogKey(row.source, row.source_id));
+  }
+  return null;
+}

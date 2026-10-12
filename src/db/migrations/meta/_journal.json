@@ -15,6 +15,13 @@
       "when": 1791770367078,
       "tag": "0001_diary",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1791779740391,
+      "tag": "0002_products",
+      "breakpoints": true
     }
   ]
 }

@@ -67,3 +67,15 @@ export async function getProduct(db: SQLiteDatabase, barcode: string): Promise<F
     values: valuesFromRow(row),
   });
 }
+
+/** The off.db product with any of these forms of a barcode (barcodeCandidates), in that order. */
+export async function findProductByBarcode(
+  db: SQLiteDatabase,
+  codes: string[],
+): Promise<FoodDetail | null> {
+  for (const code of codes) {
+    const product = await getProduct(db, code);
+    if (product !== null) return product;
+  }
+  return null;
+}
