@@ -1,6 +1,6 @@
 import { NUTRIENT_KEYS, type NutritionValues } from '@/features/diary/nutrition';
 
-import { recipeServingGrams, recipeValues } from './recipe-calc';
+import { estimateCookedGrams, recipeServingGrams, recipeValues } from './recipe-calc';
 
 const values = (overrides: Partial<NutritionValues>): NutritionValues => ({
   ...(Object.fromEntries(NUTRIENT_KEYS.map((k) => [k, 0])) as NutritionValues),
@@ -74,5 +74,40 @@ describe('recipeServingGrams', () => {
   it('splits the cooked weight into servings', () => {
     expect(recipeServingGrams({ finalCookedGrams: 1800, servings: 4 })).toBe(450);
     expect(recipeServingGrams({ finalCookedGrams: 1000, servings: 3 })).toBeCloseTo(333.333, 3);
+  });
+});
+
+// Factors here are made-up test inputs, not TAFERA values: raw grams = cooked grams × factor.
+describe('estimateCookedGrams', () => {
+  it('divides each raw amount by its cooked-to-raw factor, and adds the rest unchanged', () => {
+    const result = estimateCookedGrams([
+      { amount: 400, basis: '100g', factor: 0.4 }, // 400 g raw → 1000 g cooked
+      { amount: 600, basis: '100g', factor: 1.5 }, // 600 g raw → 400 g cooked
+      { amount: 30, basis: '100g', factor: null }, // oil: no factor
+      { amount: 5, basis: '100g', factor: null }, // salt: no factor
+    ]);
+    expect(result).toEqual({ grams: 1435, unchanged: [2, 3] });
+  });
+
+  it('keeps decimals; rounding is for display', () => {
+    expect(estimateCookedGrams([{ amount: 100, basis: '100g', factor: 3 }])).toEqual({
+      grams: 100 / 3,
+      unchanged: [],
+    });
+  });
+
+  it('does not estimate with an ingredient in ml, because that needs a density (F3-1)', () => {
+    expect(
+      estimateCookedGrams([
+        { amount: 400, basis: '100g', factor: 0.4 },
+        { amount: 200, basis: '100ml', factor: null },
+      ]),
+    ).toBeNull();
+  });
+
+  it('does not estimate without ingredients, or with an amount or factor that is not positive', () => {
+    expect(estimateCookedGrams([])).toBeNull();
+    expect(estimateCookedGrams([{ amount: 0, basis: '100g', factor: null }])).toBeNull();
+    expect(estimateCookedGrams([{ amount: 100, basis: '100g', factor: 0 }])).toBeNull();
   });
 });

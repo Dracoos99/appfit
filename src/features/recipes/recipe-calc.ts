@@ -40,3 +40,38 @@ export function recipeValues(
 export function recipeServingGrams(recipe: { finalCookedGrams: number; servings: number }) {
   return recipe.finalCookedGrams / recipe.servings;
 }
+
+export type CookedEstimateItem = {
+  /** Raw grams, or milliliters for a food per 100 ml. */
+  amount: number;
+  basis: '100g' | '100ml';
+  /** TAFERA table II for the chosen cooking method (raw = cooked × factor); null without one. */
+  factor: number | null;
+};
+
+/**
+ * Proposes the final cooked weight of a recipe (F6-11, decided with the owner): each
+ * ingredient with a factor counts as raw ÷ factor, and one without (oil, salt, water) counts
+ * its raw weight unchanged. `unchanged` lists those indexes so the screen can say so; the
+ * person can still correct the weight. No estimate with an ingredient in ml, since passing
+ * from ml to g would need a density (F3-1).
+ */
+export function estimateCookedGrams(
+  items: readonly CookedEstimateItem[],
+): { grams: number; unchanged: number[] } | null {
+  if (items.length === 0) return null;
+  let grams = 0;
+  const unchanged: number[] = [];
+  for (const [index, { amount, basis, factor }] of items.entries()) {
+    if (basis !== '100g' || !(amount > 0)) return null;
+    if (factor === null) {
+      unchanged.push(index);
+      grams += amount;
+    } else if (factor > 0) {
+      grams += amount / factor;
+    } else {
+      return null;
+    }
+  }
+  return { grams, unchanged };
+}
