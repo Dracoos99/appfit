@@ -1,7 +1,7 @@
 import { useRouter } from 'expo-router';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { StyleSheet, View } from 'react-native';
+import { Linking, StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
@@ -16,7 +16,7 @@ import { space, useTheme } from '@/theme';
 import { useAppearance } from '@/theme/appearance';
 
 import { saveSafetyCopy } from './data-files';
-import { applySavedReminders } from './reminders-native';
+import { applyRestoredReminders } from './reminders-native';
 import { usePendingRestore } from './restore-store';
 
 /**
@@ -29,6 +29,7 @@ export function RestoreScreen() {
   const { colors } = useTheme();
   const backup = usePendingRestore((state) => state.backup);
   const [status, setStatus] = useState<'idle' | 'done' | { error: string }>('idle');
+  const [remindersDenied, setRemindersDenied] = useState(false);
 
   if (backup === null && status === 'idle') {
     return (
@@ -52,7 +53,8 @@ export function RestoreScreen() {
     usePendingRestore.getState().set(null);
     // What the backup brought now rules: its appearance and its reminders.
     useAppearance.getState().setPreference(getSetting(userDb, 'appearance'));
-    await applySavedReminders(userDb).catch(() => undefined);
+    const reminders = await applyRestoredReminders(userDb).catch(() => 'none' as const);
+    setRemindersDenied(reminders === 'denied');
     setStatus('done');
   }
 
@@ -67,6 +69,16 @@ export function RestoreScreen() {
         <Callout tone="ok" title={t('restore.doneTitle')}>
           {t('restore.done')}
         </Callout>
+        {remindersDenied ? (
+          <>
+            <Callout tone="warn">{t('reminders.denied')}</Callout>
+            <Button
+              variant="secondary"
+              label={t('reminders.openSettings')}
+              onPress={() => Linking.openSettings()}
+            />
+          </>
+        ) : null}
       </Screen>
     );
   }

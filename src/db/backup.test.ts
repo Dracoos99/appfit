@@ -1,6 +1,7 @@
 import {
   backupCounts,
   BACKUP_FORMAT,
+  deleteAllRows,
   exportBackup,
   parseBackup,
   restoreBackup,
@@ -94,5 +95,13 @@ describe('backup', () => {
     expect(bad((b) => (b.tables.profile[0].sex = null))).toMatchObject({ error: 'invalid' });
     expect(bad((b) => (b.tables.goals[0].extra = 1))).toMatchObject({ error: 'invalid' });
     expect(bad((b) => delete b.tables.favorites)).toMatchObject({ error: 'invalid' });
+  });
+});
+
+describe('deleteAllRows', () => {
+  it('deletes with a WHERE clause, so SQLite reports every row to the live queries', () => {
+    const db = createTestUserDb();
+    const query = deleteAllRows(db, USER_TABLES.water_log).toSQL();
+    expect(query.sql.toLowerCase()).toContain('where');
   });
 });

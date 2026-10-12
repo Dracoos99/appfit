@@ -196,7 +196,7 @@ Criterios de aceptación:
 - Un respaldo restaurado en una instalación limpia recupera todas las tablas.
 - Los recordatorios llegan en Android 13 o superior después de conceder el permiso.
 
-Notas de la implementación (12 de octubre de 2026): decisiones F5-1 a F5-12 en `01-decisiones.md`. Recordatorios inexactos (F5-2). La migración `0003_tracking` agregó `water_log`; `settings.reminders` no necesitó migración. Paquetes nativos nuevos: `expo-notifications`, `@react-native-community/datetimepicker`, `expo-document-picker` y `expo-sharing`; con `expo-camera` de la fase 4, hace falta una development build nueva.
+Notas de la implementación (12 de octubre de 2026): decisiones F5-1 a F5-13 en `01-decisiones.md`. Recordatorios inexactos (F5-2). La migración `0003_tracking` agregó `water_log`; `settings.reminders` no necesitó migración. Paquetes nativos nuevos: `expo-notifications`, `@react-native-community/datetimepicker`, `expo-document-picker` y `expo-sharing`; con `expo-camera` de la fase 4, hace falta una development build nueva.
 
 Cómo se cubren los criterios:
 

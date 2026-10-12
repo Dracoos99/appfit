@@ -69,8 +69,11 @@ export function ProgressScreen() {
     goalWeightKg: goals.data[0].inputWeightKg,
   });
 
+  // The only weighing left cannot go: the profile and the goal need a weight.
+  const canRemove = weights.data.length > 1;
+
   function remove(id: string, weightKg: number) {
-    removeWeight(userDb, appEnv, id);
+    if (!removeWeight(userDb, appEnv, id)) return;
     showUndo(t('progress.weightRemoved', { weight: formatNumber(weightKg, 1) }), () =>
       restoreWeight(userDb, appEnv, id),
     );
@@ -207,20 +210,27 @@ export function ProgressScreen() {
                 <AppText variant="body" tabular>
                   {t('common.kg', { value: formatNumber(weighing.weightKg, 1) })}
                 </AppText>
-                <View style={styles.rowAction}>
-                  <Button
-                    variant="ghost"
-                    label={t('progress.removeWeight')}
-                    accessibilityLabel={t('progress.removeWeightLabel', {
-                      weight: formatNumber(weighing.weightKg, 1),
-                      date: formatLocalDate(weighing.date),
-                    })}
-                    onPress={() => remove(weighing.id, weighing.weightKg)}
-                  />
-                </View>
+                {canRemove ? (
+                  <View style={styles.rowAction}>
+                    <Button
+                      variant="ghost"
+                      label={t('progress.removeWeight')}
+                      accessibilityLabel={t('progress.removeWeightLabel', {
+                        weight: formatNumber(weighing.weightKg, 1),
+                        date: formatLocalDate(weighing.date),
+                      })}
+                      onPress={() => remove(weighing.id, weighing.weightKg)}
+                    />
+                  </View>
+                ) : null}
               </View>
             ))}
           </Panel>
+          {canRemove ? null : (
+            <AppText variant="footnote" tone="muted">
+              {t('progress.onlyWeighing')}
+            </AppText>
+          )}
         </Section>
       ) : null}
 

@@ -1,5 +1,6 @@
 import {
   applyReminders,
+  applyWithPermission,
   DEFAULT_REMINDERS,
   dailyReminders,
   ensurePermission,
@@ -97,5 +98,34 @@ describe('ensurePermission', () => {
 
     const refused = fakeApi(false, false);
     expect(await ensurePermission(refused.api)).toBe(false);
+  });
+});
+
+describe('applyWithPermission', () => {
+  const lunch = [{ key: 'lunch' as const, hour: 13, minute: 0, title: 't', body: 'b' }];
+
+  it('asks for the permission before scheduling what a restored backup brings', async () => {
+    const { api, calls } = fakeApi(false, true);
+    expect(await applyWithPermission(lunch, api)).toBe('scheduled');
+    expect(calls).toEqual([
+      'channel',
+      'has',
+      'request',
+      'cancel',
+      'channel',
+      'schedule:lunch@13:0',
+    ]);
+  });
+
+  it('says when the permission was refused, and leaves nothing scheduled', async () => {
+    const { api, calls } = fakeApi(false, false);
+    expect(await applyWithPermission(lunch, api)).toBe('denied');
+    expect(calls).toEqual(['channel', 'has', 'request', 'cancel']);
+  });
+
+  it('only cancels when every reminder is off', async () => {
+    const { api, calls } = fakeApi(false);
+    expect(await applyWithPermission([], api)).toBe('none');
+    expect(calls).toEqual(['cancel']);
   });
 });

@@ -1,4 +1,12 @@
-import { barcodeCandidates, cleanBarcode, expandUpcE, isValidGtin, kindOfScan } from './barcode';
+import {
+  barcodeCandidates,
+  canonicalBarcode,
+  cleanBarcode,
+  expandUpcE,
+  isValidBarcode,
+  isValidGtin,
+  kindOfScan,
+} from './barcode';
 
 describe('isValidGtin', () => {
   it('accepts EAN-13, EAN-8 and UPC-A with a correct check digit', () => {
@@ -64,5 +72,29 @@ describe('kindOfScan', () => {
     expect(kindOfScan('ean13')).toBe('ean13');
     expect(kindOfScan('upc_e')).toBe('upc_e');
     expect(kindOfScan('qr')).toBe('manual');
+  });
+});
+
+describe('isValidBarcode', () => {
+  it('accepts a UPC-E, whose check digit is the one of its UPC-A form', () => {
+    expect(isValidGtin('04252614')).toBe(false); // not a valid EAN-8
+    expect(isValidBarcode('04252614')).toBe(true);
+    expect(isValidBarcode('96385074')).toBe(true); // EAN-8
+    expect(isValidBarcode('7750182002363')).toBe(true);
+    expect(isValidBarcode('7750182002364')).toBe(false);
+    expect(isValidBarcode('04252615')).toBe(false);
+  });
+});
+
+describe('canonicalBarcode', () => {
+  it('keeps a GTIN-14 with a leading zero as its 13 digits, as it is scanned', () => {
+    expect(canonicalBarcode('00036000291452')).toBe('0036000291452');
+    expect(barcodeCandidates('0036000291452')).toContain(canonicalBarcode('00036000291452'));
+  });
+
+  it('leaves the other codes as they are', () => {
+    expect(canonicalBarcode('036000291452')).toBe('036000291452');
+    expect(canonicalBarcode('10036000291459')).toBe('10036000291459');
+    expect(canonicalBarcode('04252614')).toBe('04252614');
   });
 });

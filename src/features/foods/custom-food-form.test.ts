@@ -164,6 +164,13 @@ describe('customFoodSchema', () => {
     );
   });
 
+  it('accepts a UPC-E and keeps a GTIN-14 with a leading zero as its 13 digits', () => {
+    expect(schema.parse(form({ name: 'Chicle', barcode: '04252614' })).barcode).toBe('04252614');
+    expect(schema.parse(form({ name: 'Galleta', barcode: '00036000291452' })).barcode).toBe(
+      '0036000291452',
+    );
+  });
+
   it('rejects a barcode with a wrong check digit or length', () => {
     expect(errorsOf(form({ name: 'Galleta', barcode: '7750182002364' }))).toEqual({
       barcode: 'customFood.barcodeError',

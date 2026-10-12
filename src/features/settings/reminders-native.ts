@@ -5,6 +5,7 @@ import i18n from '@/i18n';
 
 import {
   applyReminders,
+  applyWithPermission,
   dailyReminders,
   normalizeReminders,
   REMINDER_CHANNEL,
@@ -36,14 +37,22 @@ export const notificationsApi: NotificationsApi = {
   requestPermission: async () => (await Notifications.requestPermissionsAsync()).granted,
 };
 
-/** Schedules again what settings say, after a change or a restore. */
-export async function applySavedReminders(db: UserDb): Promise<void> {
+function savedList(db: UserDb) {
   const reminders = normalizeReminders(getSetting(db, 'reminders'));
-  const list = dailyReminders(reminders, (key) => ({
+  return dailyReminders(reminders, (key) => ({
     title: i18n.t(`reminders.title_${key}`),
     body: i18n.t(`reminders.body_${key}`),
   }));
-  await applyReminders(list, notificationsApi);
+}
+
+/** Schedules again what settings say, after a switch or a time changed in Settings. */
+export async function applySavedReminders(db: UserDb): Promise<void> {
+  await applyReminders(savedList(db), notificationsApi);
+}
+
+/** After a restore: asks for the permission when the backup brings reminders on. */
+export function applyRestoredReminders(db: UserDb) {
+  return applyWithPermission(savedList(db), notificationsApi);
 }
 
 /** Reminders show while the app is open too, as a normal notification. */

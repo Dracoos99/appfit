@@ -2,7 +2,7 @@ import { z } from 'zod';
 
 import type { CustomFoodData } from '@/db/diary-repository';
 import { parseDecimal } from '@/features/profile/profile-form';
-import { cleanBarcode, isValidGtin } from '@/features/scanner/barcode';
+import { canonicalBarcode, cleanBarcode, isValidBarcode } from '@/features/scanner/barcode';
 
 /** The nutrients an own food asks for, as on a Peruvian label. */
 export const CUSTOM_FOOD_NUTRIENTS = [
@@ -111,9 +111,9 @@ export function customFoodSchema(isBarcodeTaken: (code: string) => boolean = () 
 
       if (form.name.trim() === '') issue('name', 'nameError');
 
-      const code = cleanBarcode(form.barcode);
+      const code = canonicalBarcode(cleanBarcode(form.barcode));
       if (code !== '') {
-        if (!isValidGtin(code)) issue('barcode', 'barcodeError');
+        if (!isValidBarcode(code)) issue('barcode', 'barcodeError');
         else if (isBarcodeTaken(code)) issue('barcode', 'barcodeTakenError');
       }
 
@@ -147,7 +147,7 @@ export function customFoodSchema(isBarcodeTaken: (code: string) => boolean = () 
     })
     .transform((form): CustomFoodValues => {
       const value = (key: Nutrient) => (form.noLabel ? null : per100(form, key));
-      const code = cleanBarcode(form.barcode);
+      const code = canonicalBarcode(cleanBarcode(form.barcode));
       return {
         name: form.name.trim(),
         brand: form.brand.trim() === '' ? null : form.brand.trim(),

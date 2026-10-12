@@ -30,6 +30,22 @@ export function isValidGtin(code: string): boolean {
   return checkDigit(code.slice(0, -1)) === Number(code[code.length - 1]);
 }
 
+/**
+ * A code the app accepts: a GTIN with its check digit, or a UPC-E, whose check digit is
+ * the one of its UPC-A form (so the EAN-8 rule rejects most of them).
+ */
+export function isValidBarcode(code: string): boolean {
+  return isValidGtin(code) || expandUpcE(code) !== null;
+}
+
+/**
+ * How an own product keeps its code: a GTIN-14 that starts with 0 is the same product as
+ * its 13 digits, which is what the scanner reads and Open Food Facts stores.
+ */
+export function canonicalBarcode(code: string): string {
+  return code.length === 14 && code.startsWith('0') ? code.slice(1) : code;
+}
+
 /** The UPC-A form of a UPC-E code (number system 0 or 1), or null if it is not one. */
 export function expandUpcE(code: string): string | null {
   if (!/^[01]\d{7}$/.test(code)) return null;

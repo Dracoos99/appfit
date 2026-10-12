@@ -182,6 +182,17 @@ describe('weights', () => {
     expect(listWeights(db).map((w) => w.weightKg)).toEqual([64.6, 65.4]);
   });
 
+  it('never removes the only weighing left: the profile and the goal need a weight', () => {
+    const db = createTestUserDb();
+    const env = testEnv();
+    const first = addWeight(db, env, { date: '2026-10-10', weightKg: 65.4 });
+    const second = addWeight(db, env, { date: '2026-10-12', weightKg: 64.6 });
+
+    expect(removeWeight(db, env, second)).toBe(true);
+    expect(removeWeight(db, env, first)).toBe(false);
+    expect(getLatestWeight(db)?.id).toBe(first);
+  });
+
   it('lists the weighings newest first, the last of a day first', () => {
     const db = createTestUserDb();
     const env = testEnv();

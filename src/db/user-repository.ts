@@ -144,10 +144,16 @@ export function listWeights(db: UserDb): WeightEntry[] {
   return weightsQuery(db).all();
 }
 
-/** Soft delete: the weighing can come back with restoreWeight ("Deshacer"). */
-export function removeWeight(db: UserDb, env: RecordEnv, id: string): void {
+/**
+ * Soft delete: the weighing can come back with restoreWeight ("Deshacer"). The only weighing
+ * left is never removed, because the profile, the goal and the macros need a current weight.
+ * Returns whether it was removed.
+ */
+export function removeWeight(db: UserDb, env: RecordEnv, id: string): boolean {
+  if (listWeights(db).length <= 1) return false;
   const now = utcTimestamp(env.now());
   db.update(weightLog).set({ deletedAt: now, updatedAt: now }).where(eq(weightLog.id, id)).run();
+  return true;
 }
 
 export function restoreWeight(db: UserDb, env: RecordEnv, id: string): void {

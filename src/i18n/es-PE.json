@@ -501,7 +501,8 @@
     "last30": "Últimos 30 días",
     "adherenceValue": "{{pct}} %",
     "adherenceNote": "{{within}} de {{complete}} días completos",
-    "noCompleteDays": "Sin días completos"
+    "noCompleteDays": "Sin días completos",
+    "onlyWeighing": "Tu único pesaje no se puede quitar: lo usan tu perfil y tu objetivo. Registra otro y luego quita este."
   },
   "weight": {
     "title": "Registrar peso",

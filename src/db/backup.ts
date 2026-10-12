@@ -1,4 +1,4 @@
-import { getTableColumns, getTableName, is } from 'drizzle-orm';
+import { getTableColumns, getTableName, is, sql } from 'drizzle-orm';
 import { SQLiteTable } from 'drizzle-orm/sqlite-core';
 import { z } from 'zod';
 
@@ -115,6 +115,15 @@ export function backupCounts(backup: Backup): Record<string, number> {
   );
 }
 
+/**
+ * Deletes every row of a table. Without a WHERE clause SQLite truncates the table, which
+ * skips the update hook that expo-sqlite uses to tell useLiveQuery about changes: a screen
+ * reading a table that the backup brings empty would keep showing the old rows.
+ */
+export function deleteAllRows(db: Pick<UserDb, 'delete'>, table: SQLiteTable) {
+  return db.delete(table).where(sql`1 = 1`);
+}
+
 // SQLite allows 32,766 bound values per statement; the widest table has fewer than 40 columns.
 const CHUNK = 500;
 
@@ -126,7 +135,7 @@ export function restoreBackup(db: UserDb, backup: Backup): void {
       const rows = (backup.tables[name] ?? []).map((row) =>
         Object.fromEntries(names.map(([key, column]) => [key, row[column]])),
       );
-      tx.delete(table).run();
+      deleteAllRows(tx, table).run();
       for (let i = 0; i < rows.length; i += CHUNK) {
         tx.insert(table)
           .values(rows.slice(i, i + CHUNK) as never)

@@ -88,3 +88,23 @@ export async function ensurePermission(api: NotificationsApi): Promise<boolean> 
   if (await api.hasPermission()) return true;
   return api.requestPermission();
 }
+
+/**
+ * Applies a list that did not come from a switch (a restored backup): the permission is
+ * asked first, and a refusal is reported so the screen can say so.
+ */
+export async function applyWithPermission(
+  list: DailyReminder[],
+  api: NotificationsApi,
+): Promise<'scheduled' | 'denied' | 'none'> {
+  if (list.length === 0) {
+    await api.cancelAll();
+    return 'none';
+  }
+  if (!(await ensurePermission(api))) {
+    await api.cancelAll();
+    return 'denied';
+  }
+  await applyReminders(list, api);
+  return 'scheduled';
+}

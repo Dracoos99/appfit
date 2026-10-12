@@ -1,6 +1,6 @@
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
 import { useIsFocused, useLocalSearchParams, useRouter } from 'expo-router';
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ActivityIndicator, Linking, StyleSheet, View } from 'react-native';
 
@@ -15,7 +15,13 @@ import { useDiaryDay } from '@/features/diary/diary-day';
 import { dateParam, mealParam } from '@/features/diary/route-params';
 import { radius, space, useTheme } from '@/theme';
 
-import { cleanBarcode, isValidGtin, kindOfScan, SCANNED_KINDS, type BarcodeKind } from './barcode';
+import {
+  cleanBarcode,
+  isValidBarcode,
+  kindOfScan,
+  SCANNED_KINDS,
+  type BarcodeKind,
+} from './barcode';
 import { lookupBarcode, type LookupResult } from './lookup';
 import { createLookupSources } from './lookup-sources';
 import { offClient } from './off-client';
@@ -61,6 +67,15 @@ export function ScanScreen() {
   const [typedError, setTypedError] = useState<string | undefined>();
   // The scanner reports the same code many times per second: only the first read counts.
   const handled = useRef(false);
+  // A lookup can take up to 8 s: if the person leaves meanwhile, its answer is dropped
+  // instead of replacing whatever screen they went to.
+  const mounted = useRef(true);
+  useEffect(() => {
+    mounted.current = true;
+    return () => {
+      mounted.current = false;
+    };
+  }, []);
 
   async function look(code: string, kind: BarcodeKind) {
     setPhase({ status: 'looking', code });
@@ -71,6 +86,7 @@ export function ScanScreen() {
       // A failing read must not leave the screen waiting: offer to create the product.
       result = { status: 'server', barcode: code };
     }
+    if (!mounted.current) return;
     if (result.status === 'found') {
       router.replace({
         pathname: '/food',
@@ -91,7 +107,7 @@ export function ScanScreen() {
 
   function searchTyped() {
     const code = cleanBarcode(typed);
-    if (!isValidGtin(code)) {
+    if (!isValidBarcode(code)) {
       setTypedError(t('scan.codeError'));
       return;
     }
