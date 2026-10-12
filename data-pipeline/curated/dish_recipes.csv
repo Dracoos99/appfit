@@ -1,0 +1,5 @@
+dish_id,name,servings,related_source_id,missing_nutrients,source
+dish-lomo-saltado,Lomo saltado con arroz y papa frita,4,SS155,sodium_mg,"CENAN, Almuerzos familiares saludables Huancavelica 2024, p. 26"
+dish-seco-de-res-con-frijol-panamito,Seco de res con frijol panamito y arroz,4,SS295,sodium_mg,"CENAN, Almuerzos familiares saludables Áncash 2023, p. 58"
+dish-quinua-guisada-con-tacu-tacu,Quinua guisada con tacu tacu y arroz,4,,sodium_mg,"CENAN, Almuerzos familiares saludables Junín 2024, p. 40"
+dish-lenteja-con-pollo-mechado,Lenteja con pollo mechado y arroz,4,,sodium_mg,"CENAN, Almuerzos familiares saludables Lambayeque 2024, p. 42"

@@ -49,6 +49,7 @@ Este grupo es la razón por la que la app puede ser mejor que las extranjeras, y
 - **Regla de consolidación del nivel 1**: una fila por plato, con el código como `source_id` estable. Para cada nutriente se guarda la mediana de los estratos que tengan dato (con un número par de estratos, el promedio de los dos valores centrales). Para la energía se guardan además el mínimo y el máximo. Si el máximo supera el doble del mínimo, el plato es de alta variabilidad; eso se calcula al leer el mínimo y el máximo, sin columna propia, y se lista en el reporte (37 platos). `provenance` guarda los estratos usados.
 - **Excepción, decidida en la fase 1**: los 52 platos de laboratorio no se consolidan. Llevan `kind='dish'` y `quality='table'`, sin rango, porque su valor es un análisis y no un estimado de menú.
 - **Recetas del nivel 2**: se arman con ingredientes en crudo y sus gramos. Los recetarios regionales de CENAN ("Almuerzos familiares saludables") sirven de referencia de ingredientes y cantidades. Cuando existe el estimado de menú del mismo plato, la receta lo referencia para que la búsqueda muestre primero la receta.
+- **Recetas estándar (fase 6)**: los recetarios del CENAN dan medidas caseras y no el peso cocido. Decidido con el dueño: cada línea con cantidad pasa a gramos con la tabla I de TAFERA (tazas de loza al ras, cucharadas y cucharaditas llenas), con los gramos que imprime la receta o con el peso bruto por el % comestible de TAFERA; el peso cocido se estima con la tabla II (regla F6-11); la receta entra solo si todas sus líneas con cantidad se convierten; y la sal «con moderación» deja el sodio sin dato. `curated/dish_recipes.csv` y `dish_measures.csv` guardan cada línea tal como está impresa, y `python -m pipeline.dish_measures` escribe `dishes.csv` y `dish_items.csv` con la conversión anotada en la fuente de cada ingrediente.
 - **Porciones**: la app pide gramos y ofrece porciones guardadas. La forma más precisa y barata de calibrar es pesar el plato habitual una vez y guardarlo como porción personal.
 
 ## 3. Porciones y medidas caseras (TAFERA)
@@ -295,6 +296,8 @@ Archivos de `curated/`. Todos llevan una columna `source` obligatoria, y el pipe
 | `dish_items.csv` | `dish_id`, `ingredient_source_id`, `grams_raw`, `source` | 6 |
 | `cooking_factors.csv` | `source_id`, `method`, `cooked_to_raw_factor`, `source` | 6 |
 | `usda_map.csv` | `source_id`, `fdc_id`, `nutrients`, `source` | 6 |
+| `dish_recipes.csv` | `dish_id`, `name`, `servings`, `related_source_id`, `missing_nutrients`, `source` | 6 |
+| `dish_measures.csv` | `dish_id`, `line`, `amount`, `measure` (`tafera`, `grams` o `gross_grams`), `tafera_code`, `source_id`, `method`, `note`, `source` | 6 |
 | `tafera_table1.csv`, `tafera_table2.csv` | Filas extraídas de TAFERA con su página (las escribe `extract_tafera`) | 6 |
 | `tafera_map.csv` | `table`, `group`, `tafera_food`, `source_id`, `qualifier`, `note`, `source` | 6 |
 | `tafera_variants.csv` | `table`, `tafera_food`, `mark`, `variant`, `source_id`, `note`, `source` | 6 |
