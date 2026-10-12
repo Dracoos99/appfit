@@ -67,7 +67,7 @@ Alcance, según `02-datos-alimentos.md`:
 
 Notas de la implementación: la fuente es la web de las TPCA, con el PDF como referencia (F1-1 a F1-7 en `01-decisiones.md`). No hace falta una compilación de EAS, porque no hay módulos nativos nuevos. Mientras `tests/golden_tpca.csv` esté vacío, el pipeline solo copia a `assets/db/` con `--skip-golden`; la fase no se cierra sin la muestra.
 
-**Estado (11 de octubre de 2026)**: implementada pero abierta, sin la etiqueta `fase-1`. Por decisión del dueño, se sigue con la fase 2 y las dos pruebas pendientes se hacen antes de empezar la fase 3: la muestra de control de 30 alimentos y la búsqueda en el teléfono (con su tiempo por debajo de 100 ms).
+**Estado**: cerrada el 11 de octubre de 2026, etiqueta `fase-1`. La muestra de control tiene los 1 125 alimentos, sacados del PDF, y coincide en todos con lo leído de la web (decisión F1-8). La búsqueda en el teléfono la confirmó el dueño, con y sin conexión.
 
 Criterios de aceptación:
 
@@ -102,7 +102,7 @@ Esta fase no depende de la fase 1 y puede hacerse antes o en paralelo.
 
 Notas de la implementación (11 de octubre de 2026): decisiones F2-1 a F2-8 en `01-decisiones.md`. Se agregaron dos módulos nativos, `react-native-svg` y `expo-crypto`, así que hace falta una nueva development build antes de probar en el teléfono.
 
-**Estado**: implementada, sin la etiqueta `fase-2`. Las pruebas en el teléfono (casos A, D, F e I, formato de los números y tema claro y oscuro) se hacen junto con las pendientes de la fase 1, con una sola compilación, antes de empezar la fase 3.
+**Estado**: cerrada el 11 de octubre de 2026, etiqueta `fase-2`. Con una nueva development build, el dueño confirmó en el teléfono los casos A, D, F e I, el formato de los números y los temas claro, oscuro y automático.
 
 ## Fase 3 · Diario
 

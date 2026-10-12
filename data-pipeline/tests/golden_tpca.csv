@@ -1,1 +1,1126 @@
 source_id,name,energy_kcal,protein_g,fat_g,carbs_total_g,carbs_avail_g,fiber_g,sodium_mg
+A1,"Kiwicha, achita o achis o amaranto",351,12.8,6.6,69.1,59.8,9.3,
+A2,Arroz pilado o pulido cocido,115,2.4,0.1,25.2,,,18
+A3,Arroz blanco corriente,358,7.8,0.7,77.6,,,19
+A4,Arroz con cáscara,332,5.9,2.0,75.7,71.6,4.1,19
+A5,Avena envasada,380,13.7,4.7,71.3,,,2
+A6,"Avena, hojuela cocida",54,1.3,0.5,10.9,,,
+A7,"Avena, hojuela cruda",333,13.3,4.0,72.2,61.6,10.6,2
+A8,"Cañihua, variedad amarilla",381,15.7,7.5,62.5,,,
+A9,Cañihua gris,356,14.0,4.5,64.0,,,
+A10,"Cañihua, hojuela de",318,14.5,8.9,61.0,45.5,15.5,
+A11,Cañihua parda,355,13.8,3.5,66.2,,,
+A12,Cebada con cáscara,284,8.4,2.0,77.5,60.2,17.3,
+A13,"Cebada, llunka de (morón americano)",249,1.9,0.7,77.1,59.8,17.3,
+A14,"Cebada, mashka o machica",302,8.6,0.7,77.4,67.3,10.1,
+A15,"Cebada para mote, pelada",328,8.2,1.1,73.3,,,
+A16,"Cebada tostada, harina integral",274,8.7,3.2,80.2,54.8,25.4,
+A17,Cebada perlada o resbalada cocida,59,1.0,0.1,17.7,13.9,3.8,
+A18,Cebada perlada o resbalada cruda,277,5.3,0.6,79.8,64.2,15.6,
+A19,Cebada tostada y molida (chaquepa),349,7.7,0.8,79.7,,,
+A20,Chancay (bizcocho),355,8.8,6.9,64.4,,,
+A21,Fideo crudo fortificado con hierro,337,9.4,0.2,77.7,74.5,3.2,
+A22,Fideo tallarín crudo fortificado con hierro,305,9.5,0.1,69.6,66.4,3.2,
+A23,Fideo tallarín sancochado fortiticado con hierro,90,3.1,0.0,21.3,19.5,1.8,
+A24,Galleta de soda (salada),433,10.1,14.7,68.0,65.0,3.0,
+A25,Galleta de vainilla (dulce),434,6.0,12.7,74.9,73.8,1.1,
+A26,Maíz alazán,346,8.2,3.7,72.7,,,
+A27,"Maíz alazán, jora fresca de",289,5.4,2.8,62.3,,,
+A28,"Maíz alazán, jora seca de",347,7.0,3.6,73.8,,,
+A29,Maíz amarillo,355,6.7,4.8,73.6,,,
+A30,Maíz blanco crudo,343,5.9,4.0,76.1,72.9,3.2,
+A31,Maíz blanco tostado,389,7.2,4.6,82.1,,,
+A32,Maíz cancha tostada de,342,6.7,2.7,79.8,74.6,5.2,
+A33,"Maíz, chochoca de, sin moler",349,5.2,2.5,78.0,,,
+A34,"Maíz, grano fresco (choclo)",104,3.3,0.8,27.8,25.1,2.7,
+A35,"Maíz, germinado seco",314,6.2,3.2,67.0,,,
+A36,"Maíz, harina de",326,8.7,6.5,71.2,61.6,9.6,
+A37,"Maíz, maicena",365,0.3,0.1,91.3,90.4,0.9,
+A38,"Maíz, morado sin coronta",355,7.3,3.4,76.2,,,
+A39,"Maíz, mote de, sancochado",103,2.6,1.3,21.1,,,
+A40,"Maíz, pachuco de",349,7.3,3.9,73.5,,,
+A41,"Maíz, para mote pelado",349,5.9,2.1,78.3,,,
+A42,"Maíz, para mote sin pelar",345,5.7,1.5,78.7,,,
+A43,"Maíz, polenta cruda de",324,8.3,1.2,74.0,72.4,1.6,
+A44,"Maíz, tocosh crudo",205,2.8,3.0,41.1,,,
+A45,Pan de cebada (serrano),295,7.2,0.2,66.2,,,
+A46,Pan de labranza,328,9.6,0.3,71.8,,,
+A47,Pan de molde,317,6.8,2.5,69.2,66.8,2.4,
+A48,Pan bollo o bollitos de queso de Huancavelica,310,9.5,7.3,51.7,,,
+A49,Pan francés fortificado con hierro,277,8.4,0.2,62.9,60.5,2.4,
+A50,"Quinua, afrecho de",351,10.7,4.5,65.9,,,
+A51,"Quinua blanca, (Junín)",334,12.5,6.5,66.0,56.0,10.0,30
+A52,Quinua blanca (Puno),355,13.3,6.1,67.1,61.2,5.9,30
+A53,Quinua cocida,89,2.8,1.3,16.3,,,24
+A54,Quinua,351,13.6,5.8,66.6,60.7,5.9,30
+A55,"Quinua dulce, blanca (Junín)",361,11.1,7.7,67.4,61.5,5.9,30
+A56,"Quinua dulce, blanca (Puno)",349,11.6,5.3,68.9,63.0,5.9,30
+A57,"Quinua dulce, rosada (Junín)",360,12.3,7.2,67.1,61.2,5.9,30
+A58,"Quinua, harina de",337,12.4,6.0,67.2,57.9,9.3,2
+A59,"Quinua, hojuela de",376,13.9,7.4,63.1,,,
+A60,Quinua rosada (Puno),356,12.5,6.4,67.6,61.7,5.9,30
+A61,"Quinua, sémola de",362,19.5,10.7,53.8,47.9,5.9,
+A62,Sorgo,309,8.0,4.0,72.8,66.5,6.3,
+A63,"Trigo, harina fortificada con hierro de",362,10.5,2.0,76.3,73.6,2.7,
+A64,"Trigo, llunka de",312,9.1,1.0,71.8,,,
+A65,"Trigo, harina tostada de (machica)",330,7.9,1.2,79.9,77.2,2.7,
+A66,"Trigo, mote de, sancochado",154,2.5,0.6,37.0,,,26
+A67,Trigo para mote pelado cocido,63,1.9,0.1,14.7,,,26
+A68,Trigo para mote pelado crudo,325,9.8,0.9,74.6,,,
+A69,"Trigo, pelado",330,8.4,1.4,76.1,,,30
+A70,Trigo resbalado cocido,83,2.8,0.3,18.6,,,26
+A71,Trigo resbalado crudo,327,11.4,1.8,71.8,,,30
+A72,"Trigo, sémola de",319,7.8,1.1,78.4,74.5,3.9,
+A73,Trigo,289,10.3,1.9,74.7,62.5,12.2,30
+A74,Barra de cereales (avena y arrocillo) con maní y pasas,391,5.8,9.4,74.9,70.9,4.0,223
+A75,Barra de cereales con sabor a chocolate y chocochips,386,4.9,8.5,78.6,72.4,6.2,224
+A76,"Barra de cereales (avena, arroz) con aguaymanto",371,5.3,7.3,77.6,71.0,6.6,209
+A77,"Barra de cereales (maíz, trigo, arroz) sabor a miel con leche, vitaminas y minerales",397,4.4,8.5,79.0,75.5,3.4,110
+A78,Bollito de maíz de Huánuco,426,9.6,17.5,57.5,,,
+A79,Bollito de yema de Huánuco,384,9.9,12.6,57.5,,,
+A80,"Cañihua, harina de",327,15.2,8.3,63.0,48.2,14.9,11
+A81,"Cañihua, variedad roja",381,15.4,7.5,62.7,,,
+A82,"Cañihua, variedad blanca",382,15.4,7.7,62.5,,,
+A83,Galleta de soda (San Jorge),440,9.3,13.3,70.8,,,
+A84,Galleta de vainilla (Field),462,7.3,15.6,73.1,,,
+A85,Galleta dulce con avena y base sabor a chocolate (con fibra),461,6.7,19.8,69.0,64.1,4.9,253
+A86,Galleta dulce con avena y base sabor a frutos rojos,465,6.7,20.8,68.0,62.8,5.1,330
+A87,Galleta dulce con avena y granola (con fibra),444,8.0,16.9,70.2,65.2,5.0,301
+A88,"Galleta dulce con avena, manzana y canela (con fibra)",426,7.2,14.3,73.6,67.4,6.2,302
+A89,Galleta dulce con avena y uvas pasas (con fibra),433,7.2,14.9,73.0,67.6,5.4,323
+A90,Galleta dulce con relleno (Casino),499,4.7,22.0,70.5,,,
+A91,"Galleta dulce con relleno ""chocolate"" (Coronita)",492,5.7,21.1,69.8,,,
+A92,Galletas nutritivas de maca,443,7.0,16.1,72.2,67.6,4.6,388
+A93,Hiwicto marfil oscuro,368,9.0,2.0,76.8,,,
+A94,Hiwicto negro,365,9.0,2.7,74.6,,,
+A95,Kara ceniza o kala,367,11.6,2.3,73.6,,,
+A96,Kara color pajizo,366,7.2,2.5,76.9,,,
+A97,"Kiwicha, harina de",352,12.2,7.9,66.4,58.0,8.4,2
+A98,Kiwicha pop de Huánuco (listo para consumo),370,13.1,8.9,66.5,59.5,7.1,
+A99,"Kiwicha, precocida, hojuela de",400,13.4,8.1,68.0,,,
+A100,"Kiwicha, precocida, hojuela de (orgánica)",352,11.9,7.6,67.7,58.9,8.7,
+A101,"Llipta sara, variedad de maíz",370,7.4,4.2,75.9,,,
+A102,"Maíz blanco, harina",343,5.5,5.0,76.6,71.0,5.6,2
+A103,"Maíz blanco precocido, harina de (chochoca)",328,6.8,5.2,74.8,65.9,8.9,
+A104,"Maíz morado, harina de (api)",318,8.5,4.2,74.3,64.5,9.8,16
+A105,Pan árabe,290,10.3,3.5,56.7,54.3,2.4,
+A106,Pan cachanga,445,7.7,26.1,47.4,,,
+A107,Pan campesino de Lima,276,10.0,5.7,46.0,,,
+A108,Pan ciabatta,265,9.2,2.0,55.0,52.6,2.5,
+A109,Pan chapla,321,9.3,3.5,63.2,,,
+A110,Pan chuta,387,9.5,11.1,62.3,,,
+A111,Pan cortadillo de Cajamarca,361,6.9,7.1,67.2,,,
+A112,Pan cuay de trigo de Carhuaz,358,10.0,11.6,53.4,,,
+A113,Pan cuay de trigo de Huaraz,297,7.6,10.1,48.9,43.8,5.1,
+A114,Pan de calabaza de Huancavelica,274,11.5,3.9,48.4,,,
+A115,Pan de chicharrón de Chiclayo,338,9.9,9.0,54.3,,,
+A116,Pan de girasol de Lima,267,10.7,7.7,38.7,,,
+A117,Pan de hamburguesa de Iquitos,316,10.8,4.7,57.7,,,
+A118,Pan de huevo,336,9.3,6.9,59.4,,,
+A119,Pan de maíz,319,7.7,8.7,56.7,52.6,4.1,
+A120,Pan de maíz de Carhuaz,323,9.2,8.0,53.5,,,
+A121,Pan de maíz de Huaraz,359,8.0,15.2,53.0,47.5,5.5,
+A122,Pan de quinua de Lima,241,9.5,1.7,47.0,,,
+A123,Pan de trigo artesanal de Carhuaz,286,8.8,4.6,52.4,,,
+A124,Pan de yema,321,9.4,8.1,55.4,52.5,2.9,
+A125,Pan de yema de Cajamarca,365,9.2,12.9,52.9,,,
+A126,Pan dulce de Lima,290,11.9,5.0,49.5,,,
+A127,Pan huaro,338,9.9,5.5,62.2,,,
+A128,Pan Huascarán de Lima,265,9.4,4.8,46.3,,,
+A129,Pan integral,339,9.1,9.0,55.5,,,
+A130,Pan marraqueta de Chiclayo,321,6.4,2.2,68.9,,,
+A131,Pan mestizo de Huánuco,399,9.6,15.7,54.8,,,
+A132,Pan mishtishongo de Huánuco,410,9.1,20.0,48.5,,,
+A133,Pan mollete de Chiclayo,284,10.2,3.8,52.3,,,
+A134,"Pan mollete, ""chico""de Huaraz",364,9.6,16.3,47.0,44.7,2.3,
+A135,Pan torta de Cajamarca,355,9.4,8.0,61.5,,,
+A136,"Pan 3 granos (quinua, cañihua y kiwicha) de Lima",219,8.6,2.5,40.5,,,
+A137,Pan vico,343,9.3,9.1,56.1,,,
+A138,Pan vico de Iquitos,333,11.6,4.1,62.4,,,
+A139,"Pasta con huevo sin fortificar, cruda*",375,14.2,4.4,71.3,68.0,3.3,21
+A140,"Pasta con huevo fortificada, cruda*",375,14.2,4.4,71.3,68.0,3.3,21
+A141,"Pasta fortificada, cruda*",360,13.0,1.5,74.7,71.5,3.2,5
+A142,"Pasta sin fortificar, cruda*",360,13.0,1.5,74.7,71.5,3.2,5
+A143,"Quinua, variedad real",331,14.2,5.1,65.9,56.7,9.1,30
+A144,"Quinua, variedad Ayara (Puno)",276,14.0,6.3,62.6,41.1,21.5,30
+A145,"Quinua, variedad blanca de Juli (Puno)",347,11.6,4.8,70.6,63.7,6.9,30
+A146,"Quinua, variedad CICA-18 (Puno)",345,14.4,5.7,66.4,58.7,7.6,30
+A147,"Quinua, variedad CICA-127 (Puno)",360,15.8,5.2,67.1,62.0,5.1,30
+A148,"Quinua, variedad Cuchiwilla (Puno)",317,15.2,5.2,64.3,52.1,12.2,30
+A149,"Quinua, variedad Choclito (Puno)",342,13.4,5.2,67.1,59.9,7.2,30
+A150,"Quinua, variedad Chullpi- roja (Puno)",330,13.7,5.5,66.9,55.9,10.9,30
+A151,"Quinua, variedad Misa Jiura (Puno)",349,12.3,5.4,68.6,62.2,6.4,30
+A152,"Quinua, variedad Pasankalla-roja (Puno)",355,12.7,6.2,68.5,61.6,6.9,30
+A153,"Quinua, variedad Q' OITU-negra (Puno)",308,11.6,4.9,68.2,53.9,14.3,30
+A154,"Quinua, variedad Wariponcho (Puno)",347,12.6,5.5,67.9,61.2,6.7,30
+A155,"Quinua, variedad Witulla (Puno)",350,13.7,5.9,67.8,60.2,7.7,30
+A156,Rosquita de almidón de Iquitos,469,1.8,18.3,74.2,,,
+A157,"Siete harinas (trigo, habas, arvejas, kiwicha, cañihua, cebada, quinua)",347,8.8,3.2,84.8,70.8,14.1,
+A158,"Trigo, hojuela de (chaque)",322,10.0,2.5,70.2,,,
+A159,Trigo sin tostar (chaquepa),338,7.0,2.2,77.9,,,
+A160,Trigo tostado (chaquepa),369,7.6,2.5,84.9,,,
+A161,"Alfajor con relleno de leche y maní cubierto con chocolate, envasado",502,8.1,26.5,61.8,57.6,4.2,103
+A162,"Avena cañihua, hojuela de",347,12.2,10.2,63.5,53.2,10.4,1
+A163,"Avena con chía, hojuela precocida de",381,11.2,16.5,62.5,49.5,13.0,2
+A164,"Avena con kiwicha, canela y clavo en polvo, hojuela precocida de",342,12.4,7.7,66.0,56.9,9.1,1
+A165,"Avena con maca, hojuela precocida de",365,10.6,11.0,67.6,57.4,10.1,3
+A166,"Avena con cereales andinos (cañihua, kiwicha y quinua), hojuela precocida de",349,11.2,10.4,64.3,54.3,10.0,1
+A167,"Avena con quinua, hojuela precocida de",369,11.1,10.8,67.6,58.3,9.3,6
+A168,"Avena con quinua, canela y clavo en polvo, hojuela precocida de",337,11.9,7.3,67.0,57.0,9.9,34
+A169,Croissant de mantequilla o cachito de mantequilla,373,8.3,18.5,47.5,43.4,4.1,262
+A170,Galletas con salvado de trigo con sabor a miel,429,7.6,15.9,72.6,63.9,8.8,327
+A171,"Galleta cubierta con higo,confites, grageas y miel (Turrón de Doña Pepa). envasado",473,5.7,23.4,65.4,59.9,5.5,337
+A172,Galleta de agua,411,10.0,5.9,79.4,,,577
+A173,"Granola de avena con cebada, pasas, maní y almendras",450,10.8,20.0,62.8,56.7,6.1,84
+A174,Galleta de soda con cobertura sabor a chocolate,497,5.0,21.8,70.3,,,291
+A175,"Galleta dulce, rellena con crema sabor coco",499,4.4,21.4,72.1,,,202
+A176,"Galleta sabor chocolate, rellena con crema sabor vainilla",480,5.3,18.2,73.7,,,248
+A177,Kiwicha pop de Lima (listo para consumo),410,14.0,6.7,73.5,,,21
+A178,"Kiwicha tostada, harina de",364,13.2,8.6,68.4,59.7,8.7,1
+A179,"Maíz, extruído con cocoa, sabor chocolate (listo para consumo)",384,7.0,1.8,85.1,,,150
+A180,"Maíz, hojuela azucarada (listo para consumo)",376,6.4,0.2,87.2,,,394
+A181,"Maíz, hojuela para desayuno (listo para consumo)",381,7.5,1.6,84.3,,,474
+A182,"Maíz pop corn, para cancha, crudo",308,9.6,3.5,72.5,58.7,13.8,0
+A183,"Masa para wantán, cruda",288,8.6,1.0,59.9,,,390
+A184,"Palitos de harina de trigo con ajonjolí, envasado",443,14.2,16.1,65.5,60.3,5.2,833
+A185,"Palomitas de maíz, sabor natural con sal y aceite vegetal, para microondas (Pop corn)",401,8.4,18.6,63.6,50.1,13.5,108
+A186,Pan de molde integral,274,12.4,5.9,49.2,42.8,6.4,452
+A187,"Pan pita, envasado",238,16.1,0.7,48.1,41.8,6.3,341
+A188,"Pastel sabor chocolate, relleno con crema sabor vainilla y decorado con glase, envasado",340,4.7,7.6,63.2,,,362
+A189,Panetón relleno con chispas de chocolate,381,8.9,17.1,51.4,47.9,3.5,155
+A190,Panetón relleno de pasas y frutas confitadas,365,7.6,13.4,55.9,53.4,2.5,122
+A191,"Queque marmoleado con sabor chocolate y vainilla, envasado",323,6.5,10.6,54.6,50.3,4.3,257
+A192,"Queque sabor naranja, envasado",336,6.4,10.3,56.7,54.5,2.3,331
+A193,"Queque sabor vainilla, mezcla en polvo para preparar, envasado",380,6.1,9.9,76.5,66.5,10.1,495
+A194,"Queque sabor vainilla, sin relleno, envasado",352,6.9,11.4,55.3,,,602
+A195,"Tostada de pan blanco, envasada",401,12.7,4.9,76.7,,,469
+A196,"Trigo, inflado sin miel (listo para consumo)",367,14.7,1.1,74.7,,,9
+A197,"Trigo, ""tortilla"" de harina de, precocida, envasada",290,7.4,7.8,51.1,47.4,3.7,503
+A198,Wafer relleno con crema sabor vainilla,503,3.5,22.2,72.5,,,177
+B1,"Acelga, hojas de, sin tallo",8,2.1,0.1,3.2,0.8,2.4,203
+B2,"Acelga, tallos de",9,0.7,0.3,2.8,1.2,1.6,203
+B3,Ají amarillo fresco,39,0.9,0.7,8.8,,,
+B4,"Ají amarillo fresco, molido sin sal",52,1.9,1.7,9.2,,,
+B5,Ají amarillo seco,199,7.3,6.3,64.8,36.1,28.7,
+B6,Ají panca,189,7.0,7.8,58.5,29.8,28.7,
+B7,"Ají colorado, no picante, molido con sal",43,1.9,1.3,9.2,7.7,1.5,
+B8,"Ají colorado, picante molido con sal",37,2.1,1.0,8.0,6.5,1.5,
+B9,Ají de mesa,40,1.8,1.2,7.2,,,
+B10,Ají de vaina,58,2.6,1.1,11.9,,,
+B11,Ají dulce,17,0.9,0.5,7.1,3.1,4.0,
+B12,Ají verde,57,2.5,0.8,12.4,,,
+B13,Ajo sin cáscara,121,5.6,0.8,30.4,28.3,2.1,69
+B14,Albahaca sin tallo,29,2.9,1.2,7.3,3.4,3.9,
+B15,Alcachofa,24,2.2,0.2,18.9,4.9,14.0,
+B16,Alfalfa brotes tiernos,20,4.0,0.7,3.8,1.3,2.5,
+B17,"Apio, tallo sin hojas",8,1.0,0.2,3.8,1.1,2.8,76
+B18,Berenjena,12,1.0,0.1,5.9,2.3,3.6,6
+B19,Berenjena Costeña o tomate de árbol,41,1.3,0.3,9.8,,,
+B20,Berro,31,3.4,0.8,5.0,4.5,0.5,
+B21,Brocoli,32,3.9,1.3,4.0,3.3,0.7,23
+B22,Caigua,15,0.5,0.2,3.3,,,
+B23,Caigua serrana,19,1.5,0.1,4.1,,,
+B24,Calabaza china,13,0.7,0.1,5.8,2.9,2.9,
+B25,Calabaza italiana,15,0.5,0.3,4.9,3.2,1.7,
+B26,Cebolla blanca,24,0.9,0.1,7.4,6.0,1.4,6
+B27,Cebolla chilena,19,0.8,0.1,5.9,4.5,1.4,
+B28,Cebollita china,36,2.3,0.4,7.5,,,
+B29,Cebolla de cabeza,40,1.4,0.2,11.3,9.9,1.4,
+B30,Cebolla de cola,26,0.9,0.1,7.8,6.4,1.4,6
+B31,Col blanca,19,1.0,1.1,4.2,2.3,1.9,6
+B32,"Col crespa o repollo, sin cogollo",15,1.5,0.3,4.9,2.6,2.3,58
+B33,Col china sin tallo,22,1.8,0.3,5.3,4.3,1.0,58
+B34,"Col de ""Bruselas""",45,4.6,0.4,12.3,8.5,3.8,58
+B35,"Col, hojas de",32,2.7,0.6,7.6,5.6,2.0,58
+B36,Col negra,14,1.7,0.4,5.5,1.9,3.6,58
+B37,Col silvestre,54,2.5,0.6,12.1,,,58
+B38,Coliflor sin tallo y sin hojas,17,2.2,0.6,4.4,1.9,2.5,
+B39,Culantro sin tallo,34,3.3,1.3,7.0,4.2,2.8,
+B40,"Chiclayo, calabaza",16,0.6,0.1,5.6,3.9,1.7,
+B41,Chonta,49,3.4,0.7,9.7,,,
+B42,Escarola,7,1.2,0.2,3.8,0.7,3.1,
+B43,Esparragos,15,2.2,0.3,3.8,2.1,1.7,
+B44,Espinaca blanca,24,1.9,0.6,6.3,4.1,2.2,
+B45,Espinaca negra sin tronco,24,2.8,0.9,4.9,2.7,2.2,
+B46,Frejolito chino germinado,9,1.4,0.1,1.8,1.5,0.3,15
+B47,Hierbabuena,41,3.1,1.0,7.0,,0.0,
+B48,Huacatay sin tallo,50,5.0,0.8,8.8,,,
+B49,"Janchoy, hojas de",27,1.6,0.2,6.0,,,
+B50,Jetka. hojas de,66,7.3,1.7,9.5,,,
+B51,"Kailán, hojas de",48,3.2,0.9,9.1,,,
+B52,"Kailán, tallos de",24,1.2,0.3,5.2,,,
+B53,Lechuga americana,7,0.6,0.1,2.4,1.2,1.2,
+B54,Lechuga larga,12,1.5,0.2,3.9,1.8,2.1,
+B55,Lechuga redonda,8,1.3,0.2,2.1,0.8,1.3,
+B56,Manchay,53,0.4,0.1,14.4,,,
+B57,"Mastuerzo, hojas de",44,1.8,1.3,9.2,8.1,1.1,
+B58,"Mostaza, hojas de",21,3.5,0.6,5.2,2.1,3.1,
+B59,"Muña, seca",268,3.2,2.8,66.3,,,
+B60,Nabo,10,0.6,0.2,3.6,1.8,1.8,
+B61,"Nabo, hojas de",24,2.9,0.4,7.0,3.8,3.2,
+B62,Orégano fresco,48,1.6,0.5,11.3,,,
+B63,"Pacchoy, hojas de",25,1.3,0.3,6.3,5.3,1.0,
+B64,"Pacchoy, tallos de",18,0.4,0.2,5.4,4.4,1.0,
+B65,Paico,41,5.0,1.1,9.2,5.4,3.8,
+B66,Pajuro,120,2.1,0.3,31.5,,,
+B67,Pepinillo sin cáscara,9,0.5,0.1,2.6,1.9,0.7,
+B68,Perejil sin tallo,41,4.8,0.7,9.9,6.6,3.3,
+B69,Pimiento rojo,27,1.2,1.3,4.6,3.7,0.9,6
+B70,Pirca,42,4.0,0.6,7.6,,,
+B71,Poro sin hojas,34,2.7,0.8,7.6,5.8,1.8,
+B72,"Quinua, hojas de",50,4.7,0.6,9.5,,,
+B73,Rabanitos,7,0.8,0.1,2.9,1.3,1.6,
+B74,Rabicol,22,2.0,0.2,4.2,,,
+B75,Radicheta o achicoria,17,1.9,0.5,6.2,2.2,4.0,
+B76,Rocoto fresco,36,1.2,0.5,8.2,,,
+B77,Ruda,82,4.1,1.7,16.1,,,
+B78,Siuca culantro,28,1.9,0.5,8.1,5.3,2.8,
+B79,Tomate,15,0.8,0.2,4.3,3.1,1.2,
+B80,Tomate italiano,12,0.8,0.2,3.6,2.4,1.2,2
+B81,"Tomate, con carne salsa de",106,2.7,5.7,11.0,,,
+B82,"Tomate, salsa de",18,1.5,0.7,3.9,2.4,1.5,
+B83,"Tomate, salsa concentrada de",75,2.7,1.0,16.8,,,
+B84,Vainitas,25,2.4,0.3,8.1,4.7,3.4,
+B85,Zanahoria,19,1.0,0.3,7.6,3.6,4.1,31
+B86,"Zanahoria, harina de",293,7.3,1.5,67.7,,,
+B87,Zapallo italiano,14,0.9,0.2,2.9,,,
+B88,Zapallo loche,58,2.6,0.2,16.2,13.9,2.3,17
+B89,Zapallo macre,47,2.2,0.1,12.7,11.4,1.3,0
+B90,"Ají charapita, con pepas y sin tronco",30,2.4,2.1,12.1,1.7,10.4,2
+B91,"Ají cerezo, sin pepas y sin tronco",30,1.8,0.8,9.4,5.2,4.2,4
+B92,"Ají colorado seco, sin pepas",179,12.5,6.3,53.5,26.8,26.7,21
+B93,Ají uña de pava,57,3.0,0.7,12.5,,,
+B94,Ajos variedad Barranquino,115,6.2,0.3,32.6,27.2,5.4,69
+B95,Ajos variedad Napuri,115,7.7,0.3,31.8,26.4,5.4,69
+B96,"Ajos variedad Napuri fresco, molido en aceite sin sal",203,5.1,9.1,33.2,31.9,1.3,
+B97,"Ajos variedad Napuri fresco, molido en aceite con sal",185,4.8,5.2,37.2,36.3,0.8,
+B98,"Ajos variedad Napuri fresco, molido en agua sin sal",77,4.9,0.2,20.9,17.8,3.1,
+B99,"Ajos variedad Napuri fresco, molido en agua con sal",84,5.0,0.3,21.6,19.6,2.0,
+B100,Alcaparras****,31,2.3,0.6,5.8,,,
+B101,Cebolla variedad americana,22,1.4,0.4,6.9,4.4,2.5,6
+B102,Cebolla variedad perilla,28,1.4,0.4,8.5,6.0,2.5,6
+B103,Chijchipa,45,3.3,0.4,9.3,,,
+B104,"Chullcos, ajos silvestres",92,1.8,0.5,23.5,,,
+B105,Col china con hoja y tallo,15,1.4,1.1,2.0,0.7,1.2,32
+B106,Coliflor con tallo y sin hojas,20,2.1,0.6,4.7,2.9,1.8,19
+B107,"Culantro, con hojas y tallo",15,3.5,0.2,5.9,1.2,4.7,22
+B108,"Espinaca, hojas sin tallo",30,4.8,1.4,4.7,1.9,2.8,32
+B109,"Estragón, secos",269,22.8,7.2,50.2,42.8,7.4,62
+B110,"Hinojo, tallo, fresco, crudo",19,1.9,0.2,3.6,,,
+B111,Kión sin cáscara,49,0.1,0.4,13.7,11.8,2.0,7
+B112,Lechuga de seda,10,1.3,0.1,2.3,1.7,0.6,
+B113,"Llampun Cjana ""Cjana-cjana""",254,29.5,6.0,36.8,,,
+B114,Pacchoy con hojas y tallo,5,1.0,0.3,1.8,0.1,1.7,113
+B115,"Paico, hojas de",28,5.7,0.3,6.6,3.2,3.4,38
+B116,Pimiento verde,19,1.1,0.1,5.1,4.3,0.7,1
+B117,"Rocoto fresco, molido con cáscara, en agua sin sal",17,0.2,0.1,5.5,4.2,1.4,7
+B118,Romero fresco*,81,3.3,5.9,20.7,6.6,14.1,26
+B119,Tomate de palito,44,1.6,0.2,10.8,,,
+B120,"Tomate redondo, con cáscara",18,0.7,0.3,4.7,4.0,0.7,25
+B121,Tomillo seco*,181,9.1,7.4,63.9,26.9,37.0,55
+B122,Zapallito,57,1.9,0.1,14.3,,,
+B123,Zapallo avinca,15,0.5,0.0,4.8,3.9,0.9,0
+B124,Zapallo criollo,28,0.6,0.2,7.6,7.1,0.5,6
+B125,Zapallo ombligo,21,0.9,0.2,4.8,,,
+B126,"Atago, hojas sin tallo",15,2.5,0.2,3.7,1.9,1.8,8
+B127,"Col morada, hojas sin tallo",24,1.9,0.1,6.3,5.0,1.3,10
+B128,"Lechuga morada, hojas sin tallo",11,1.2,0.1,2.3,1.9,0.4,8
+B129,"Orégano, seco*",306,11.0,10.3,64.4,21.6,42.8,15
+B130,Pepinillo japonés con cáscara y pepas,7,0.9,0.0,1.8,1.3,0.6,15
+B131,Pimiento amarillo,24,1.0,0.2,6.3,5.5,0.8,1
+B132,"Tomate italiano, sin pepas, sin cáscara",18,0.8,0.1,4.9,4.2,0.7,3
+B133,"Vainita, sancochada, sin sal",17,2.2,0.1,6.2,3.1,3.1,1
+C1,Abridores,57,0.8,0.1,16.4,14.9,1.5,
+C2,Aceituna de botija,298,0.8,32.1,7.3,,,
+C3,Aceitunas negras preparadas,292,2.2,22.4,30.3,27.1,3.2,
+C4,Airampo,51,1.8,0.5,11.2,,,
+C5,"Aguaje, pulpa de",74,1.9,3.6,23.5,10.4,13.1,5
+C6,Anona,45,1.1,0.4,12.9,10.5,2.4,
+C7,Durazno-Melocotón,43,0.8,0.2,12.4,10.8,1.6,
+C8,Caimito,49,1.8,0.5,13.6,10.8,2.8,
+C9,Camu-camu,24,0.5,0.1,5.9,,,
+C10,Capulí,63,0.7,0.4,15.9,,,
+C11,Chambiro,118,1.5,7.3,14.5,,,
+C12,Chirimoya,72,1.9,0.3,21.6,17.7,4.0,16
+C13,Ciruela,82,1.0,0.2,21.5,,,
+C14,Coco,286,3.4,28.1,10.8,,,46
+C15,"Coco, agua de",10,0.7,0.1,3.1,2.0,1.1,
+C16,Cocona,42,0.9,0.7,9.2,,,
+C17,Dátiles,195,1.4,0.5,59.8,51.8,8.0,
+C18,Fresa,34,0.7,0.8,8.9,6.9,2.0,
+C19,Granada,66,0.5,0.1,18.3,17.7,0.6,
+C20,Granadilla,51,2.5,2.7,11.4,5.7,5.8,11
+C21,"Granadilla, jugo enlatado de",62,1.1,0.0,16.1,,,
+C22,Guanábana,44,0.9,0.2,14.3,11.0,3.3,
+C23,Guayaba,37,0.5,0.1,14.9,9.5,5.4,
+C24,Guayaba amarilla con cáscara,13,1.2,0.3,9.7,1.8,8.0,2
+C25,Guayaba rosada,37,0.5,0.2,14.7,9.3,5.4,
+C26,Guayaba verde,36,0.5,0.1,14.7,9.3,5.4,
+C27,Higo negro,65,0.9,0.1,19.9,17.0,2.9,
+C28,Higo seco,146,3.6,0.2,46.6,36.8,9.8,
+C29,Huito,55,1.2,0.1,14.0,,,
+C30,"Humarí / Umari, sin pepa y sin cáscara",163,1.6,8.1,27.4,25.0,2.4,10
+C31,Kaki,64,0.5,0.1,20.8,17.2,3.6,
+C32,Kumuvi,101,0.7,0.6,25.9,,,
+C33,Lima,13,0.6,0.4,5.9,3.1,2.8,
+C34,"Limón, jugo de",28,0.5,0.2,9.7,9.3,0.4,
+C35,Lúcuma,97,2.1,0.2,34.9,24.7,10.2,
+C36,"Lúcuma, harina de",329,4.0,2.4,82.0,,,
+C37,"Macambo, pulpa y semilla",177,6.7,9.2,21.5,,,
+C38,"Macambo, pulpa de",44,2.1,0.8,8.3,,,
+C39,Mamey maduro,27,0.5,0.1,9.7,6.7,3.0,
+C40,Mandarina,29,0.6,0.3,8.6,6.8,1.8,
+C41,Mango,54,0.4,0.2,15.9,14.1,1.8,
+C42,Manzana nacional,50,0.3,0.1,14.6,13.3,1.3,
+C43,"Maracuyá, jugo puro de",61,0.9,0.1,16.1,15.9,0.2,
+C44,Marañón,35,0.8,0.5,10.5,7.8,2.7,
+C45,Melón,21,0.5,0.1,5.8,5.0,0.8,
+C46,Melón enano,20,0.6,0.2,4.4,,,
+C47,Membrillo,36,0.3,0.1,11.5,9.6,1.9,
+C48,Naranja,31,0.6,0.2,10.1,7.7,2.4,
+C49,"Naranja agria, jugo de",32,0.5,0.2,8.2,8.0,0.2,
+C50,Naranja de Guayaquil,31,0.5,0.2,10.2,7.8,2.4,
+C51,Naranja de Huando,36,1.2,0.2,10.9,8.5,2.4,
+C52,Níspero,41,0.3,0.0,12.7,11.0,1.7,
+C53,Nuzive,138,2.7,7.8,17.7,,,
+C54,Pacae o Guaba,56,0.6,0.1,14.8,,,
+C55,Palta,130,1.7,12.5,5.6,,,
+C56,Pan de árbol con semilla,117,4.5,1.8,29.0,24.1,4.9,
+C57,Pan de árbol sin semilla,30,1.6,0.5,10.5,5.6,4.9,
+C58,Pan-Meo,78,1.3,0.2,19.9,,,
+C59,Papaya,25,0.4,0.1,8.2,6.4,1.8,2
+C60,Pasa sin pepa,228,2.4,0.4,63.8,60.1,3.7,
+C61,Pepino dulce,26,0.3,0.0,7.0,,,
+C62,Pera chilena,38,0.3,0.1,13.2,10.1,3.1,
+C63,Pera de agua,42,0.4,0.6,13.0,9.9,3.1,
+C64,Pera nacional,55,0.4,0.2,14.5,,,
+C65,Pera perilla,58,0.6,0.5,14.4,,,
+C66,Pero,50,0.4,0.7,13.3,12.0,1.3,
+C67,Pijuayo,184,2.8,3.2,41.0,,,
+C68,"Pijuayo sancochado, sin cáscara y sin pepas",120,2.1,4.0,41.0,22.1,19.0,10
+C69,Piña,33,0.4,0.2,9.8,8.4,1.4,
+C70,Plátano de isla,75,1.2,0.1,21.6,19.5,2.2,15
+C71,Plátano de seda,74,1.5,0.3,21.0,18.4,2.6,
+C72,Plátano guineo,111,1.4,0.2,31.7,29.1,2.6,
+C73,Plátano manzano,90,1.2,0.1,26.4,23.7,2.7,0
+C74,"Plátano, harina de",302,4.0,0.4,79.3,,,
+C75,Plátano maduro,103,1.2,0.2,29.6,27.0,2.6,
+C76,Plátano morado,97,1.0,0.2,28.1,25.5,2.6,
+C77,Plátano seco (orejón),232,3.7,1.2,68.2,58.3,9.9,
+C78,Plátano verde,144,1.0,0.2,40.9,38.6,2.3,
+C79,Plátano verde asado,243,1.5,0.2,68.0,65.7,2.3,
+C80,Plátano verde sancochado,129,0.7,0.3,36.8,34.5,2.3,
+C81,Pomarosa,33,0.5,0.4,7.9,,,
+C82,Purunkari,151,2.7,1.4,36.3,,,
+C83,Sandia,23,0.7,0.1,5.9,5.5,0.4,
+C84,"Shiwawaco, semilla",249,6.6,7.5,45.5,,,
+C85,Tamarindo,221,2.8,0.6,62.5,57.4,5.1,
+C86,Mango ciruelo o taperibá,56,0.6,0.3,14.2,,,
+C87,Toronja,33,0.6,0.4,8.8,7.7,1.1,
+C88,Tumbo costeño,22,0.4,0.0,5.8,,,
+C89,Tumbo serrano sin cáscara o poro poro,37,2.1,0.4,12.1,7.4,4.8,4
+C90,Tuna,46,0.8,0.0,15.4,12.1,3.3,
+C91,Tuna roja,36,1.3,0.2,12.1,8.3,3.8,33
+C92,"Ungurauy, unguraui o ungurahui",307,2.8,21.1,33.6,,,
+C93,Uva blanca,40,0.3,0.2,11.3,10.4,0.9,
+C94,Uva borgoña,79,0.9,0.3,21.3,20.4,0.9,
+C95,Uva italia,63,0.4,0.1,17.7,16.8,0.9,
+C96,Uva negra,63,0.2,0.1,18.1,17.2,0.9,
+C97,Uva quebranta,66,0.5,0.1,17.7,,,
+C98,Uvilla,64,0.3,0.3,16.7,,,
+C99,Zapote,73,0.9,0.3,18.8,,,21
+C100,Aguaymanto,51,1.9,0.0,17.3,12.4,4.9,
+C101,Blanquillo,47,1.0,0.3,13.3,11.6,1.8,
+C102,Carambola,23,1.0,0.5,6.5,4.5,2.0,11
+C103,"Carambola, refresco natural, cocido, sin azúcar",6,0.2,0.3,0.9,,,
+C104,"Carambola, refresco natural, crudo, sin azúcar",5,0.2,0.3,0.6,0.5,0.0,0
+C105,Coco rallado,596,7.4,66.8,19.5,3.3,16.2,101
+C106,"Cocona, jugo natural, cocido, sin azúcar",0,,,0.8,0.1,0.7,23
+C107,"Durazno, néctar envasado",6,0.0,0.0,3.1,1.4,1.7,7
+C108,"Granadilla, jugo natural, sin azúcar",25,1.1,0.2,7.3,5.4,1.9,4
+C109,Guindón sin pepa,201,2.3,0.2,60.4,53.3,7.0,1
+C110,"Kiwi, sin cáscara",39,2.9,0.3,10.6,7.3,3.2,21
+C111,"Limón dulce, sin cáscara",20,1.4,0.4,7.1,4.8,2.3,16
+C112,"Limón, néctar envasado",57,0.0,0.0,14.2,14.1,0.1,19
+C113,"Mango, néctar envasado",44,0.0,0.0,12.5,11.0,1.5,26
+C114,Manzana chilena verde con cáscara,38,0.2,0.3,11.4,9.7,1.8,
+C115,"Manzana delicia ""helada"" con cáscara",47,0.2,0.1,16.0,12.6,3.4,
+C116,Manzana delicia roja con cáscara,52,0.3,0.1,16.5,14.0,2.6,
+C117,Manzana israel con cáscara,40,0.4,0.1,12.9,10.5,2.4,
+C118,"Manzana, jugo natural, envasado",43,,,11.0,10.7,0.3,13
+C119,"Manzana, néctar envasado",38,0.0,0.0,9.5,9.5,0.1,37
+C120,Manzana pero con cáscara (para agua),31,0.3,0.1,13.8,8.3,5.5,
+C121,"Manzana santa rosa, golden o caña con cáscara",53,0.2,0.1,17.3,14.4,2.8,
+C122,Manzana winter con cáscara,44,0.3,0.1,15.0,12.0,3.1,
+C123,"Maracuyá, jugo natural, envasado",35,,,10.0,8.7,1.4,11
+C124,"Maracuyá, néctar envasado",9,0.0,0.0,2.3,2.1,0.2,27
+C125,"Naranja, bebida envasada",56,0.0,0.0,14.7,14.0,0.7,9
+C126,"Naranja, jugo natural, envasado",16,,,5.0,4.1,0.9,7
+C127,"Naranja, néctar envasado",43,,,12.3,10.7,1.6,29
+C128,Naranja tangelo,24,1.0,0.2,7.4,5.2,2.2,
+C129,"Naranja tangelo, jugo natural",16,0.7,0.2,5.9,3.5,2.4,
+C130,Naranjilla*,28,0.7,0.1,6.8,,,4
+C131,"Palta ""fuerte""",104,1.9,8.9,17.1,6.5,10.6,21
+C132,Papaya arequipeña,17,1.0,0.3,3.7,3.3,0.5,1
+C133,"Pera, néctar envasado",46,0.0,0.0,11.5,11.4,0.0,25
+C134,"Piña, bebida envasada",29,0.0,0.0,8.3,7.2,1.1,7
+C135,"Plátano ""bellaco""",102,1.3,0.1,29.5,26.9,2.6,15
+C136,"Plátano ""moquicho""",100,1.2,0.1,29.7,26.5,3.2,13
+C137,Plátano palillo,105,0.9,0.3,31.0,27.8,3.2,20
+C138,"Plátano palillo maduro, harina de",293,4.1,1.1,81.6,75.1,6.4,39
+C139,"Plátano palillo verde, harina de",295,3.3,0.2,83.2,78.3,4.9,33
+C140,Sancayo,17,0.8,0.6,4.0,2.7,1.3,2
+C141,Warr'a,102,1.5,0.2,26.4,,,
+C142,Yak'u,116,1.8,2.2,25.3,,,
+C143,Aceituna verde,186,1.4,21.7,4.5,0.0,4.5,1901
+C144,"Aguaje, néctar natural, sin azúcar",7,0.1,0.6,0.8,0.3,0.6,2
+C145,Arándano,51,0.6,0.1,14.0,13.2,0.8,1
+C146,"Arándano, néctar natural, con cáscara, sin azúcar",20,0.3,0.3,5.3,4.3,1.1,2
+C147,Cereza,30,1.2,0.0,9.6,7.3,2.3,3
+C148,"Ciruela albaricoque, con cáscara, sin pepa",34,0.4,0.1,11.0,8.8,2.2,4
+C149,"Cidra o limón cidra, sin cáscara, sin pepas",19,0.7,0.0,8.1,6.8,1.4,0
+C150,Frambuesa,31,1.6,0.8,10.1,5.2,4.9,1
+C151,Mango criollo,66,0.4,0.2,17.8,17.4,0.3,0
+C152,Mango Edward,69,0.6,0.3,18.8,17.9,0.9,2
+C153,"Mango Edward, néctar natural, sin cáscara, sin azúcar",29,0.1,0.4,7.4,6.5,0.9,1
+C154,Mango kafro,64,0.7,0.4,16.9,16.4,0.5,0
+C155,Mango kent,65,0.7,0.0,18.1,17.5,0.6,1
+C156,Manzana Royal o gala,55,0.4,0.0,16.1,14.8,1.3,1
+C157,"Manzana verde nacional, refresco natural, cocido, sin azúcar",2,0.3,0.2,1.0,0.0,1.0,1
+C158,Mora o zarzamora,27,2.1,0.5,10.4,4.4,6.0,0
+C159,"Noni, con cáscara, sin pepas",25,0.8,0.5,14.8,5.1,9.7,13
+C160,Palta dedo o cocktail,166,1.8,19.1,6.6,0.0,6.6,0
+C161,Palta Hass,204,1.0,23.5,7.8,1.0,6.8,4
+C162,"Papaya, néctar natural, sin azúcar",15,0.4,0.5,3.1,2.4,0.6,1
+C163,Pasa rubia,265,2.4,1.0,72.1,68.9,3.2,3
+C164,Piña Golden o baby golden,55,0.6,0.1,15.7,14.3,1.3,0
+C165,Piña Hawaiana,44,0.6,0.4,11.9,10.7,1.2,0
+C166,Piña Selva,30,0.5,0.4,9.3,7.1,2.1,0
+C167,"Piña Selva, néctar natural, sin azúcar",19,0.2,0.5,3.5,3.5,0.0,1
+C168,Pitajaya roja,56,0.8,0.7,14.4,13.2,1.3,0
+C169,"Plátano bellaco maduro, frito en aceite vegetal",173,1.1,3.7,39.0,33.7,5.2,0
+C170,"Uva Red Globe, con cáscara, sin pepas",52,0.6,0.4,13.6,12.8,0.8,3
+D1,Aceite compuesto (vegetal 70% pescado 30% ),884,0.0,100.0,0.0,,,
+D2,"Aceite de pescado, hidrogenado",884,0.0,100.0,0.0,,,
+D3,Aceite vegetal de algodón,884,0.0,100.0,0.0,0.0,0.0,
+D4,Aceite vegetal de girasol,884,0.0,100.0,0.0,0.0,0.0,
+D5,Aceite vegetal de maíz,884,0.0,100.0,0.0,0.0,0.0,
+D6,Aceite vegetal de maní,884,0.0,100.0,0.0,0.0,0.0,
+D7,Aceite vegetal de olivo,884,0.0,100.0,0.0,0.0,0.0,
+D8,Aceite vegetal de palma,884,0.0,100.0,0.0,0.0,0.0,
+D9,Aceite vegetal de soya,884,0.0,100.0,0.0,0.0,0.0,
+D10,Almendra,554,19.4,54.1,18.3,8.4,9.9,1
+D11,Avellana,498,10.6,52.9,30.3,4.5,25.7,61
+D12,"Cacao, semillas secas",570,12.0,46.3,34.7,,,4
+D13,Castaña peruana o nuez de Brasil,647,13.0,69.0,10.7,6.0,4.7,22
+D14,"Maní crudo, sin cáscara con piel",559,24.1,48.2,17.7,9.2,8.5,
+D15,Maní sancochado,374,15.9,27.5,21.9,13.1,8.8,
+D16,"Maní tostado, sin piel",590,27.1,51.0,16.9,8.9,8.0,
+D17,Manteca de cerdo,879,0.0,99.4,0.0,0.0,0.0,
+D18,Manteca vegetal,880,0.0,99.5,0.0,0.0,0.0,
+D19,Mantequilla,729,2.0,82.0,0.0,,,
+D20,Mantequilla con sal,717,0.9,81.1,0.1,0.1,0.0,
+D21,Margarina vegetal con sal,720,0.6,81.0,0.3,0.3,0.0,
+D22,Nuez,654,14.8,69.1,10.5,6.0,4.5,3
+D23,Cashú o castaña de cashú,574,16.5,51.1,27.4,21.8,5.7,6
+D24,"Chía, semilla de",362,19.9,32.5,35.3,5.2,30.1,3
+D25,"Linaza, semilla de",420,17.8,42.5,28.7,0.7,27.9,42
+D26,"Margarina, Astra de La Danesa 60% grasa vegetal",506,0.0,57.2,0.0,,,1048
+D27,"Margarina, Dorina Batida al 70% de grasa",597,0.0,67.6,0.0,,,762
+D28,"Margarina, Dorina Clásica al 70% de grasa",578,0.0,65.4,0.0,,,861
+D29,"Margarina, Dorina Light al 50% de grasa",409,0.0,46.2,0.0,,,711
+D30,"Margarina, La Danesa 70% de grasa vegetal",590,0.0,66.8,0.0,,,1247
+D31,"Margarina, La Preferida 70% grasa",598,0.0,67.6,0.0,,,1229
+D32,"Margarina, Manty 40% de grasa vegetal",325,0.0,36.8,0.0,,,1790
+D33,"Margarina, Sello de Oro",607,0.0,68.6,0.0,,,926
+D34,"Margarina, Swis Light",407,0.0,46.1,0.0,,,864
+D35,"Margarina, Swis 60% de grasa",479,0.0,54.1,0.0,,,800
+D36,Ñuña tostada,385,17.2,13.1,61.8,53.1,8.8,26
+D37,Pecana,670,9.1,73.8,11.7,5.2,6.5,1
+D38,Sacha Inchi tostado,574,25.6,54.4,14.5,7.4,7.1,3
+D39,"Ajonjolí, semilla de*",525,17.7,49.7,23.5,11.7,11.8,11
+D40,"Ajonjolí negro, semilla de",501,16.0,51.3,21.7,3.8,17.9,3
+D41,"Girasol, semilla de",587,20.2,58.6,15.4,6.6,8.8,2
+D42,Aceite vegetal de girasol con adición de EPA y DHA,883,0.0,99.9,0.0,,,0
+D43,Aceite vegetal de girasol con canola,883,0.0,99.9,0.0,,,0
+D44,Aceite vegetal de oliva extravirgen,883,0.0,99.9,0.0,,,0
+D45,Aceite vegetal de sacha Inchi,883,0.0,99.9,0.0,,,0
+D46,Mantequilla sin sal,746,0.2,84.7,0.0,,,10
+D47,"Maní tostado, acaramelado con ajonjolí, envasado",473,13.4,23.0,60.7,53.0,7.7,4
+D48,Pasta untable de maní con sal,642,26.0,51.6,18.5,,,306
+D49,Pistasho,582,19.2,54.2,22.3,15.3,6.9,418
+E1,Almeja blanca,71,14.4,1.1,0.0,,,
+E2,"Aska (crustáceo), al estado natural",462,56.6,19.4,11.1,,,
+E3,"Aska, sometido a cocción (crustáceo)",467,56.0,20.3,10.9,,,
+E4,Barquillos,89,18.5,0.5,1.3,,,
+E5,Camaroncito seco (chino),247,52.3,1.9,1.6,,,
+E6,Camarones frescos,88,17.8,0.2,2.6,,,
+E7,Cangrejo,94,19.8,0.6,1.1,,,1000
+E8,Cangrejo cocido*,97,14.8,2.9,1.9,,,41
+E9,Caracol,87,16.9,0.8,1.9,1.9,0.0,206
+E10,"Chanque, loco o tolina",104,21.9,0.3,1.8,,,
+E11,Choros,91,13.0,2.3,3.7,,,
+E12,Concha de abanico,92,15.9,1.8,1.9,,,
+E13,Erizo,147,16.3,7.9,1.4,,,
+E14,Langostino blanco,69,14.5,0.8,,,,
+E15,Lapas,86,18.5,0.4,0.9,,,
+E16,Machas,130,23.2,1.3,4.7,,,
+E17,"Pescado acarabuazú, salado deshidratado",292,47.5,9.9,0.0,,,
+E18,Pescado anchoveta,156,19.1,8.2,0.0,,,
+E19,"Pescado atún, en conserva",181,22.9,9.9,,,,
+E20,"Pescado atún, enlatado en agua",116,25.5,0.8,,,,
+E21,"Pescado atún, enlatado en aceite",186,26.5,8.1,,,0.0,
+E22,"Pescado atún, fresco",141,23.3,4.6,,,,
+E23,Pescado ayanque o cachema,88,19.6,0.5,0.0,,,
+E24,Pescado bacalao fresco,82,17.8,0.7,,,0.0,
+E25,Pescado bacalao seco salado,290,62.8,2.4,,,,
+E26,Pescado bagre,80,15.2,1.7,,,,
+E27,Pescado bonito,138,23.4,4.2,,,,40
+E28,"Pescado bonito, huevera de",101,17.2,3.0,0.0,,,
+E29,"Pescado bonito fresco, músculo claro",115,23.5,1.3,0.7,,,30
+E30,"Pescado bonito fresco, músculo oscuro",106,23.1,0.7,0.2,,,40
+E31,"Pescado bonito, pulpa asada",136,24.0,3.7,0.0,,,
+E32,"Pescado bonito, seco salado",184,32.3,5.1,0.0,,,40
+E33,"Pescado boquichico, salado deshidratado",287,47.9,9.1,0.0,,,
+E34,"Pescado caballa, en conserva",225,24.8,14.0,,,,
+E35,"Pescado caballa, fresco",182,21.5,10.0,0.0,,,90
+E36,"Pescado caballa, salado",132,21.4,4.1,0.8,,,4015
+E37,Pescado cabinza,96,19.1,1.6,,,,
+E38,Pescado cabrilla,96,18.6,1.8,,,,
+E39,Pescado carachama,64,14.2,0.4,0.0,,,
+E40,Pescado cazón,98,21.8,0.5,0.0,,,
+E41,Pescado chita,88,19.8,0.4,,,,
+E42,"Pescado chita, huevera de",62,12.3,1.0,,,,
+E43,"Pescado chita, pulpa asada",99,21.0,1.0,0.0,,,
+E44,Pescado coco,99,17.4,2.7,,,,
+E45,Pescado cojinova,103,20.7,1.6,0.0,,,
+E46,Pescado congrio,73,15.7,0.7,,,,
+E47,Pescado corvina,124,19.5,4.5,0.0,,0.0,
+E48,"Pescado fuasaco, con espinas",72,16.3,0.3,0.0,,,
+E49,"Pescado jurel, en conserva",127,23.2,3.8,0.0,,,
+E50,"Pescado jurel, fresco",121,22.2,2.7,0.3,,,115
+E51,Pescado lenguado,91,18.8,1.2,,,0.0,
+E52,Pescado lisa,119,20.8,3.3,,,,
+E53,"Pescado lorna, fresco",96,18.5,1.9,0.0,,,
+E54,"Pescado lorna, pulpa seca salada",150,30.9,2.0,0.0,,,
+E55,Pescado machete,136,20.5,5.4,,,,
+E56,"Pescado maparate, con espinas",73,15.1,0.9,0.0,,,
+E57,"Pescado merluza, fresco",72,15.8,0.5,,,,
+E58,"Pescado merluza, seco",363,73.8,5.3,,,,
+E59,"Pescado mero, fresco",85,18.6,0.6,0.0,,,76
+E60,"Pescado paiche, seco",247,38.2,9.3,0.0,,,
+E61,Pescado pampanito,106,19.2,2.7,0.0,,,
+E62,"Pescado paña, salado deshidratado",288,54.3,6.2,0.0,,,
+E63,Pescado pejerrey,105,19.6,2.4,,,,
+E64,Pescado pejesapo,101,22.1,0.7,,,,
+E65,"Pescado pejesapo, pulpa asada",87,19.5,0.4,0.0,,,
+E66,"Pescado pejesapo, pulpa sancochada",83,18.7,0.3,0.0,,,
+E67,"Pescado perico, fresco, pulpa sin piel",91,20.2,0.5,0.0,,,60
+E68,Pescado pintadilla,85,18.8,0.5,0.0,,,
+E69,"Pescado ractacara, con espinas",87,15.4,2.3,0.0,,,
+E70,"Pescado raya, pulpa asada",136,31.1,0.4,0.0,,,
+E71,Pescado róbalo,95,21.3,0.5,,,,
+E72,"Pescado sardina, en aceite vegetal, conserva",242,20.6,17.7,0.0,,,210
+E73,"Pescado sardina, en salsa de tomate, conserva",85,14.9,1.6,2.8,,,220
+E74,"Pescado sardina, en grated, conserva",171,22.4,9.0,,,,
+E75,"Pescado sardina, filete, conserva",202,25.8,11.0,,,,
+E76,"Pescado sardina, fresco",146,20.2,6.6,0.0,,,
+E77,"Pescado Tilapia, fresco",100,18.4,2.1,0.7,,,43
+E78,"Pescado toyo, fresco",89,19.5,0.6,,,,
+E79,"Pescado toyo, seco salado",186,38.6,2.3,0.0,,,
+E80,Pescado tramboyo,85,19.2,0.3,0.0,,,
+E81,Pescado trucha rosada,110,20.9,2.3,,,,
+E82,"Pescado trucha, en conserva",167,21.5,9.0,0.0,,,
+E83,"Pescado trucha, fresca",111,19.5,3.1,,,,52
+E84,"Pescado yahuarachi, con espinas",86,15.5,2.2,0.0,,,
+E85,"Pescado yuliya, con espinas",85,16.9,1.4,0.0,,,
+E86,"Pescado zúngaro, salado deshidratado",286,47.3,9.3,0.0,,,
+E87,Pique,78,15.9,1.1,0.0,,,
+E88,Pota,91,16.0,1.1,3.1,,,
+E89,"Pota, concentrado proteico de",396,91.8,0.3,0.5,,,
+E90,Pulpo,80,13.6,1.4,2.2,,,
+E91,"Choro, pulpa cocida, envasado",101,17.2,1.5,4.6,,,166
+E92,"Mixtura de mariscos: langostino, mejillones, caracol, concha de abanico, calamar, pota, envasado",80,15.3,0.9,2.8,,,170
+E93,"Pescado ayanque o cachema, pulpa con piel, sancochado sin sal",159,20.8,7.7,0.0,,,140
+E94,"Pescado Boquichico, fresco",95,18.3,1.8,0.1,,,43
+E95,"Pescado Cojinova, pulpa con piel, sancochado sin sal",120,26.8,0.6,0.0,,,57
+E96,"Pescado Doncella, fresco",84,18.8,0.4,0.0,,,46
+E97,"Pescado jurel, pulpa con piel, frita en aceite vegetal, sin sal",159,26.8,3.9,4.2,,,59
+E98,"Pescado Jurel, pulpa con piel, sancochado sin sal",151,26.5,4.0,0.4,,,93
+E99,"Pescado Paco, fresco",83,18.6,0.4,0.0,,,51
+E100,"Pescado Palometa, fresco",124,18.0,5.2,0.0,,,83
+E101,"Pescado Reyneta, fresco",94,20.3,0.9,0.0,,,83
+E102,"Pez espada, fresco",211,19.8,14.0,0.0,,,25
+E103,"Pescado trucha rosada, pulpa con piel, sancochado sin sal",168,22.3,8.0,0.1,,,40
+F1,"Ballena, carne pulpa de",90,18.6,1.2,0.0,,,
+F2,"Carnero, cabeza sancochada de",111,14.2,5.6,0.0,,,
+F3,"Carnero, corazón de",115,15.9,4.6,1.4,1.4,0.0,
+F4,"Carnero, hígado de",131,19.9,4.0,2.6,2.6,0.0,
+F5,"Carnero, panza de (mondongo)",72,15.7,0.6,0.0,0.0,0.0,
+F6,"Carnero, patas sancochadas de",108,20.9,2.1,0.0,,,
+F7,"Carnero, pulmón de (bofe)",77,13.4,2.2,0.0,0.0,0.0,
+F8,"Carnero, riñón",109,18.0,3.2,0.8,0.8,0.0,
+F9,"Carnero, sesos de",113,10.0,7.8,0.0,0.0,0.0,
+F10,"Carnero, pulpa gorda",267,16.9,21.6,0.0,0.0,0.0,
+F11,"Carnero, pulpa muy magra",136,19.0,6.1,0.0,,,
+F12,"Carnero, pulpa semigorda",253,18.2,19.4,0.0,0.0,0.0,
+F13,"Cerdo, carne sin hueso",198,14.4,15.1,0.1,0.1,0.0,
+F14,"Cerdo, hígado de",128,18.5,4.7,1.7,1.7,0.0,
+F15,"Cerdo, patas semigordas",284,20.0,22.0,0.0,,,
+F16,"Cerdo, pulmón de (bofe)",79,13.5,2.4,0.0,0.0,0.0,
+F17,"Cerdo, riñón de",139,13.9,8.8,0.0,0.0,0.0,
+F18,"Chivo, carne pulpa de",115,19.4,3.6,0.0,0.0,0.0,
+F19,"Conejo, carne pulpa de",136,20.1,5.6,0.0,0.0,0.0,
+F20,"Gallina, pechuga de, sin piel",108,19.2,2.9,0.0,0.0,0.0,
+F21,"Gallina, pierna de, sin piel",120,20.6,3.6,0.0,0.0,0.0,
+F22,"Majaz, carne pulpa de",108,21.4,1.2,1.4,,,
+F23,"Motelo, carne pulpa de",113,21.4,1.8,1.4,,,
+F24,"Pato, carne de",326,16.0,28.6,0.0,0.0,0.0,
+F25,"Pavo, carne de",160,20.4,8.0,0.0,0.0,0.0,
+F26,"Pollo, carne pulpa",119,21.4,3.1,0.0,0.0,0.0,
+F27,"Pollo, corazón de",157,15.6,9.3,1.6,1.6,0.0,
+F28,"Pollo, hígado de",125,18.0,3.9,3.4,,,71
+F29,"Pollo, sangre de, sancochada sin sal",89,19.8,0.3,0.5,,,70
+F30,"Pollo, sangre cruda de",65,15.0,0.1,,,,
+F31,"Rana, carne de",73,16.4,0.3,0.0,0.0,0.0,
+F32,"Tortuga charapa, carne de",79,16.4,0.9,0.1,,,
+F33,"Res, bazo de",92,18.9,1.2,0.0,0.0,0.0,
+F34,"Res, cabeza sancochada de",111,18.6,3.4,0.2,,,
+F35,"Res, carne pulpa de",105,21.3,1.6,0.0,0.0,0.0,
+F36,"Res, corazón de",103,16.6,3.5,0.1,0.1,0.0,
+F37,"Res, criadillas de",60,9.8,1.8,0.4,,,
+F38,"Res, hígado de",140,20.0,4.6,3.3,3.3,0.0,
+F39,"Res, lengua de",173,16.5,11.2,0.3,0.3,0.0,
+F40,"Res, panza de (mondongo)",104,16.9,3.5,0.0,0.0,0.0,
+F41,"Res, pata sancochada de",152,23.7,5.6,0.0,0.0,0.0,
+F42,"Res, pulmón de (bofe)",83,17.2,1.1,0.0,0.0,0.0,
+F43,"Res, riñón de",92,15.1,2.9,0.3,0.3,0.0,
+F44,"Res, sesos de",135,11.3,9.6,0.0,0.0,0.0,
+F45,"Res, ubre de",233,14.1,19.2,,0.0,0.0,
+F46,"Carnero, carne seca sin hueso (chalona)",320,50.3,11.7,,,,
+F47,"Chicharrón de cerdo, cocido",602,11.3,61.4,,,,
+F48,Chicharrón de prensa,438,23.9,37.2,,,,
+F49,Chorizo,287,21.0,21.9,,0.0,0.0,
+F50,Jamón del país,344,24.7,26.4,,0.0,0.0,
+F51,Jamonada,344,15.7,29.5,2.8,2.8,0.0,
+F52,Mortadela,256,9.8,19.7,9.4,9.4,0.0,
+F53,Paté,500,10.9,49.8,1.1,1.1,0.0,
+F54,Queso de chancho,242,20.1,17.3,,,,
+F55,Relleno,119,14.4,5.0,3.2,3.2,0.0,
+F56,Salchicha blanca chica,449,12.0,43.2,2.0,2.0,0.0,
+F57,Salchicha blanca grande,363,13.6,32.3,3.5,3.5,0.0,
+F58,Hot Dog,364,11.0,34.3,2.1,,,
+F59,"Salchicha de ""Huacho""",461,12.9,44.0,2.4,2.4,0.0,
+F60,Tocino,493,13.5,47.9,0.8,0.8,0.0,
+F61,"Alpaca, carne pulpa de",109,24.1,0.5,0.3,,,
+F62,"Carnero, criadillas fritas**",97,15.8,3.0,1.6,,,
+F63,"Carnero, panza cocida (mondongo)**",92,12.3,3.1,3.7,,,
+F64,"Carnero, pierna cocida**",260,24.8,17.6,0.5,,,
+F65,"Carnero, sangre cocida**",122,20.4,4.5,0.0,,,
+F66,"Cerdo, carne magra, cruda*",143,21.4,5.7,0.0,0.0,0.0,52
+F67,"Cerdo, corazón de**",131,15.9,6.2,2.9,,,
+F68,"Cerdo, costilla con piel y grasa, crudo",298,17.6,24.7,0.0,,,57
+F69,"Cerdo, cuero o pellejo crocante*",527,58.5,30.5,4.6,,,
+F70,"Cerdo, cuero**",505,48.4,34.6,0.0,,,
+F71,"Cerdo, lengua cocida de**",325,6.1,27.5,13.0,,,
+F72,"Cordero, pierna cruda*",128,20.6,4.5,0.0,0.0,0.0,62
+F73,"Codorniz, carne cocida de **",199,21.1,8.4,9.6,,,
+F74,"Cuy, carne de",96,19.0,1.6,0.1,0.1,0.0,
+F75,"Llama, carne fresca de**",130,22.5,3.3,2.7,,,
+F76,"Llama, carne seca de (charqui)",279,57.7,3.6,1.1,,,
+F77,"Pate de hígado de pollo, envasado*",201,13.5,13.1,6.6,6.6,0.0,386
+F78,"Pollo, alas con piel, crudas*",222,18.3,16.0,0.0,0.0,0.0,73
+F79,"Pollo, molleja, cruda*",94,17.7,2.1,0.0,0.0,0.0,69
+F80,"Pollo, molleja de, sancochada sin sal",144,29.1,2.2,0.1,,,40
+F81,"Pollo, pata de, con piel, cruda",205,19.3,13.6,0.0,,,91
+F82,"Pollo, pechuga de, sin piel, sancochada sin sal",150,30.4,2.2,0.0,,,31
+F83,"Pollo, pechuga de, sin piel, frita en aceite vegetal, sin sal",201,34.9,5.7,0.1,,,64
+F84,"Pollo, pierna de, con piel, sancochada sin sal",175,23.5,8.3,0.0,,,92
+F85,"Pollo, pierna de, con piel, frita en aceite vegetal, sin sal",185,24.9,8.8,0.0,,,129
+F86,"Pollo, vísceras o menudencia cruda*",168,17.9,9.2,2.1,2.1,0.0,77
+F87,"Res, bazo de, sancochado sin sal",107,20.8,2.0,0.0,,,66
+F88,"Res, carne frita**",182,15.4,10.7,6.1,,,
+F89,"Res, carne molida de, cruda",164,21.0,8.3,0.0,,,165
+F90,"Res, carne molida de, frita en aceite vegetal, sin sal",277,27.3,17.7,0.1,,,211
+F91,"Res, charque crudo**",292,62.4,4.1,1.4,,,
+F92,"Res, cuadril, churrasco***",133,22.0,5.0,0.0,,,
+F93,"Res (ternera), costilla cruda***",95,20.0,1.7,0.0,,,88
+F94,"Res, hígado de, frito en aceite vegetal, sin sal",161,21.5,6.5,2.7,,,47
+F95,"Res, lengua cocida**",269,16.6,18.2,9.5,,,
+F96,"Res, panza de (mondongo), sancochado sin sal",67,10.6,2.4,0.0,,,61
+F97,"Res, pata de, con piel y grasa, cruda",141,24.9,3.9,0.1,,,158
+F98,"Res, sangre cocida**",137,19.5,6.6,0.0,,,
+F99,"Res, sangre cruda**",135,19.8,6.2,0.0,,,
+F100,"Sajino, carne pulpa de",106,21.4,1.1,1.3,,,
+F101,"Venado, carne pulpa de",110,22.9,0.8,1.4,,,
+F102,"Venado, carne seca de",160,32.4,1.4,2.4,,,
+F103,Ziqui - zapa (hormiga),487,36.3,28.9,18.4,,,
+F104,"Cabanossi, embutido cocido y ahumado",345,28.9,24.2,2.8,,,937
+F105,"Carnero, pulpa de, sin piel, sancochada sin sal",229,31.6,10.3,0.1,,,35
+F106,Cecina,171,30.1,4.8,0.0,,,575
+F107,"Cerdo, chuleta de, con piel, frita en aceite vegetal, sin sal",299,26.6,20.5,0.1,,,50
+F108,"Cerdo, pulpa de, sin piel, sancochada sin sal",202,32.3,7.1,0.0,,,30
+F109,"Cerdo, sangre de, cocida, envasada",115,25.8,0.5,0.1,,,220
+F110,"Chorizo, embutido de carne de cerdo, frito en aceite vegetal",338,13.6,27.8,7.3,,,1157
+F111,"Cuy, pecho de, pulpa con piel, cruda",269,16.0,18.7,8.1,,,51
+F112,"Cuy, pierna de, pulpa con piel, cruda",219,16.6,16.0,0.8,,,55
+F113,"Gallina, pierna y encuentro de, pulpa con piel, sancochada sin sal",209,27.3,10.2,0.1,,,50
+F114,"Hot dog, embutido de carne de pollo, cerdo y pavo, frito en aceite vegetal",202,10.3,14.3,7.2,,,1194
+F115,Jamonada especial,155,12.1,9.3,4.9,,,1109
+F116,"Majaz, pulpa ahumada de, sancochada sin sal",219,41.4,4.7,0.0,,,1887
+F117,"Paté de hígado de pollo, pavo y carne de cerdo",195,13.5,15.3,0.8,,,738
+F118,"Pavo, pechuga de, con piel",94,17.7,1.3,1.6,,,141
+F119,"Pavo, pierna de, con piel",105,16.4,2.6,2.8,,,132
+F120,"Pollo, ala de, con piel, sancochada sin sal (brazuelo, centro y punta)",262,20.1,19.1,1.2,,,55
+F121,"Pollo, corazón de, sancochado sin sal",154,25.7,4.9,0.0,,,64
+F122,"Pollo, encuentro de, con piel, frito en aceite vegetal, sin sal",202,26.0,9.9,0.4,,,128
+F123,"Pollo, encuentro de, con piel, sancochado sin sal",198,23.4,10.8,0.1,,,72
+F124,"Pollo, hamburguesa de, cruda, envasada",208,13.6,12.2,10.0,,,649
+F125,"Pollo, hígado de, sancochado sin sal",157,23.9,4.9,2.9,,,72
+F126,"Pollo, nuggets de pechuga de, crudo, envasado",185,11.2,10.8,9.8,,,770
+F127,"Pollo, pecho y ala de, con piel a la brasa",170,25.8,6.4,2.3,,,299
+F128,"Pollo, pierna y encuentro de, con piel a la brasa",213,20.9,12.7,3.7,,,439
+F129,"Res, bofe de, con verduras, cocido, envasado",107,18.8,2.8,0.4,,,210
+F130,"Res, hamburguesa de carne de, cruda, envasada",219,12.1,15.7,6.4,,,636
+F131,"Res, osobuco de",121,22.5,2.7,0.1,,,55
+F132,"Sajino ahumado, pulpa de, sancochada sin sal",173,32.0,4.0,0.0,,,3182
+F133,"Salchicha de Huacho, frita en aceite vegetal",498,15.5,47.5,0.9,,,1345
+F134,"Tocino, sancochado",350,25.0,27.0,0.0,,,1745
+G1,"Crema de leche, espesa",345,2.1,37.0,2.8,2.8,0.0,
+G2,"Crema de leche, rala",195,2.7,19.3,3.7,3.7,0.0,
+G3,Leche condensada endulzada,322,7.9,9.2,53.7,53.7,0.0,
+G4,Leche en polvo descremada,362,36.2,0.8,52.0,52.0,0.0,
+G5,Leche en polvo entera,484,27.0,26.1,36.1,36.1,0.0,
+G6,Leche evaporada descremada,79,7.1,0.9,10.5,10.5,0.0,
+G7,Leche evaporada entera,133,6.3,7.7,10.9,10.9,0.0,
+G8,Leche fresca c/menos de 1% grasa,43,3.5,1.0,4.7,4.7,0.0,
+G9,Leche fresca entera (Plusa),64,3.2,3.2,5.1,5.1,0.0,
+G10,Leche fresca de cabra,66,3.2,3.8,5.0,5.0,0.0,
+G11,Leche fresca de vaca,63,3.1,3.5,4.9,4.9,0.0,
+G12,Leche materna,70,1.0,4.4,6.9,6.9,0.0,
+G13,Queso fresco de cabra,173,16.3,10.3,3.4,3.4,0.0,
+G14,Queso fresco de vaca,265,17.2,20.2,3.6,3.6,0.0,573.0
+G15,Queso mantecoso,322,19.5,26.5,1.5,,,952.0
+G16,Queso parmesano duro,440,39.1,30.3,1.8,1.8,0.0,
+G17,Yogurt de leche entera,61,3.5,3.3,4.7,4.7,0.0,
+G18,Yogurt frutado de leche semidescremada,97,4.1,2.8,18.5,18.2,0.3,
+G19,Yogurt frutado de leche descremada,95,4.4,0.2,19.0,19.0,0.0,
+G20,Yogurt natural de leche descremada,56,5.7,0.2,7.7,7.7,0.0,
+G21,"Leche fresca de vaca, descremada***",30,2.5,0.0,5.0,5.0,0.0,
+G22,"Leche parcialmente descremada sabor ""chocolate"" UHT",82,3.0,2.8,11.3,,,74.0
+G23,Queso andino,375,22.6,31.4,0.6,,,608.0
+G24,Queso paria,298,19.2,24.5,0.0,,,2254.0
+G25,Yogurt bebible descremado durazno con calcio,50,4.1,0.1,8.1,,,49.0
+G26,Yogurt bebible de fresa,78,2.7,1.2,14.5,,,40.0
+G27,"Leche concentrada endulzada, enriquecida con DHA, zinc y vitaminas",124,5.5,6.0,12.5,,,96.0
+G28,"Leche concentrada, sin lactosa",89,7.2,3.7,6.8,,,108.0
+G29,Queso cabaña (cottage),106,12.5,4.8,2.8,,,354.0
+G30,Queso edam,330,24.4,25.3,1.0,,,732.0
+G31,"Queso fresco, parcialmente descremado, reducido en grasa",153,17.6,7.7,2.6,,,391.0
+G32,Queso Mozarella,301,24.2,21.6,2.1,,,495.0
+G33,Queso ricotta,115,13.5,4.2,5.3,,,43.0
+G34,"Yogurt bebible descremado, endulzado con stevia, linaza en almibar y frutos secos",55,4.0,0.8,9.2,7.9,1.3,41.0
+G35,Yogurt bebible parcialmente descremado con mora,65,3.3,1.7,10.0,9.1,0.9,57.0
+G36,Yogurt bebible parcialmente descremado con sauco,72,2.6,2.7,9.5,9.5,0.0,33.0
+G37,Yogurt griego descremado con fresas,74,4.2,0.3,14.9,14.0,1.0,67.0
+G38,Yogurt griego natural sin azúcar,79,4.0,3.9,7.9,7.2,0.7,62.0
+H1,Cerveza,36,0.3,0.0,5.1,5.1,0.0,
+H2,Chicha de aguaje,54,0.4,0.8,11.2,,,
+H3,Chicha de cebada,24,0.1,0.2,5.5,,,
+H4,Chicha de jora,28,0.4,0.3,5.8,,,
+H5,Chicha de maíz morado con azúcar,20,0.0,0.0,4.9,,,
+H6,Chicha de maní,34,0.5,0.8,6.3,,,
+H7,Chicha de pijuayo,47,0.8,0.1,10.6,,,
+H8,Chicha de soya,41,0.6,0.2,9.1,,,
+H9,Chicha de yuca (masato),37,0.2,0.1,8.9,,,
+H10,Coca Cola,39,0.0,0.0,10.5,10.5,0.0,
+H11,Inca Kola,41,0.0,0.0,11.0,,,
+H12,Bebida de soya,38,3.0,1.4,3.8,2.5,1.3,
+H13,Té sin azúcar,1,0.1,0.0,0.2,0.2,0.0,
+H14,Vino blanco (grado alcohólico: 12.0),81,,,,,,
+H15,Vino tinto (grado alcohólico: 10.2),69,,,,,,
+H16,Café sin azúcar,2,0.1,0.0,0.6,0.6,0.0,
+H17,"Ajonjolí, bebida de, natural, sin azúcar",46,1.6,4.2,3.4,0.3,3.1,1.0
+H18,"Almendra, bebida de, natural, sin azúcar",73,3.0,6.4,4.7,0.7,4.0,2.0
+H19,"Arándano y uva, bebida de, envasada",17,0.0,0.0,4.3,,,6.0
+H20,"Avellana, bebida de, natural, sin azúcar",58,1.4,5.7,3.4,0.3,3.1,1.0
+H21,"Carambola, refresco de, con azúcar",30,0.0,0.0,7.4,7.3,0.1,
+H22,"Cebada, agua de , natural, sin azúcar",3,0.1,0.1,0.3,,,2.0
+H23,"Cebada, refresco de, con azúcar",22,0.1,0.0,5.4,5.4,0.0,
+H24,"Emoliente, con azúcar",15,0.1,0.3,3.0,3.0,0.0,
+H25,"Infusión de hierbas, con azúcar",28,0.0,0.2,6.7,6.7,0.0,
+H26,"Infusión de hierba luisa, con azúcar",14,0.0,0.0,3.5,3.5,0.0,
+H27,"Maíz morado, chicha de, natural, sin azúcar, sin limón",2,0.1,0.2,0.2,,,3.0
+H28,"Malta, bebida de, sin alcohol, envasada",32,0.3,0.0,7.6,,,13.0
+H29,"Manzana, refresco de, con azúcar",34,0.1,0.1,8.2,8.2,0.0,
+H30,"Maracuyá, refresco de, con azúcar",34,0.1,0.2,7.9,7.9,0.0,
+H31,"Naranja, mandarina y limón, bebida sabor a, envasada",12,0.0,0.0,3.1,,,12.0
+H32,"Piña, néctar de, con edulcorante, envasada",15,0.1,0.0,3.7,,,17.0
+J1,Huevo de charapa,222,16.3,16.0,1.8,,,
+J2,"Huevo de gallina, clara de",51,10.9,0.2,0.7,0.7,0.0,
+J3,"Huevo de gallina entero, sancochado en agua",148,12.8,9.9,0.8,,,
+J4,"Huevo de gallina entero, crudo",166,12.7,11.1,2.9,,,
+J5,"Huevo de gallina, yema de",354,15.6,30.9,1.9,1.9,0.0,
+J6,Huevo de tortuga motelo,143,16.4,7.3,1.6,,,
+J7,Huevo de pata,166,13.1,11.1,2.3,2.3,0.0,
+J8,"Huevo de pata, yema de",426,15.1,38.8,2.8,2.8,0.0,
+J9,Huevo de tortuga taricaya,178,15.1,11.3,2.9,,,
+J10,"Huevo de gallina, clara sancochada en agua",59,11.9,0.3,1.0,,,
+J11,"Huevo de gallina, yema sancochada en agua",364,16.3,32.1,1.0,,,
+J12,"Huevo de codorniz, entero crudo",162,12.6,9.4,6.0,,,
+J13,"Huevo de codorniz, entero sancochado en agua",182,12.7,12.4,3.9,,,
+J14,"Huevo de codorniz, clara sancochada en agua",55,10.6,0.1,2.2,,,
+J15,"Huevo de codorniz, yema sancochada en agua",326,13.5,26.2,8.4,,,
+J16,"Huevo de gallina, entero, frito en aceite vegetal, sin sal",176,13.8,12.5,2.3,,,147
+K1,Azúcar granulada o refinada,384,0.0,0.0,99.2,99.2,0.0,
+K2,Azúcar rubia,380,0.0,0.0,97.5,97.5,0.0,
+K3,Chancaca,324,0.0,0.0,83.9,83.9,0.0,
+K4,Miel de abeja,330,0.0,0.0,85.6,85.4,0.2,
+K5,Miel de caña,282,0.3,0.2,72.0,72.0,0.0,
+K6,Mermelada de durazno,196,0.6,0.1,50.7,,,
+K7,Mermelada frutilla,229,0.4,0.2,59.4,,,
+K8,Mermelada de sauco,268,0.4,0.1,67.2,66.6,0.6,11.0
+L1,Achiote seco,388,11.3,5.3,74.9,,,
+L2,Algas,249,67.8,6.5,15.3,,,
+L3,"Azafrán de raíz, cúrcuma o palillo fresco, sin cáscara",71,1.3,0.4,16.7,,,
+L4,Café grano sin tostar,203,11.7,10.8,68.2,,,
+L5,Cochayuyo fresco,20,1.7,0.4,4.7,2.5,2.2,167
+L6,Cocoa,404,19.0,17.1,47.8,,,
+L7,Cominos,375,17.8,22.3,44.2,33.7,10.5,168
+L8,Extracto de algarrobo en polvo,340,12.0,3.2,65.8,,,
+L9,Champiñones u hongos (Callampa),22,3.0,0.4,5.6,1.7,3.9,5
+L10,Laurel,188,4.2,1.2,47.1,,,
+L11,Pimienta negra,255,11.0,3.3,71.0,44.5,26.5,
+L12,Té hojas secas,308,8.0,4.0,71.4,,,
+L13,Yuyo fresco,41,2.1,0.1,8.0,,,
+L14,"Ají dulce seco, molido (paprika)",362,14.5,17.9,49.5,,,
+L15,"Algarrobina, líquida",368,5.2,0.2,85.5,,,
+L16,"Anís, semilla*",337,17.6,15.9,50.0,35.4,14.6,16
+L17,Caldo de res*,40,1.2,2.4,3.3,,,
+L18,"Caldo de pollo, o gallina*",89,0.2,9.8,0.0,,,
+L19,"Clavo de olor, molido*",323,6.0,20.1,61.2,27.0,34.2,243
+L20,"Canela, molida*",261,3.9,3.2,79.9,25.6,54.3,26
+L21,Condimentos o especies molidas no especificadas*,263,6.1,8.7,72.1,50.5,21.6,77
+L22,Cushuro o nostoc deshidratada (alga),242,29.0,0.5,46.9,,,
+L23,Levadura fresca para pan**,113,13.4,0.3,14.2,,,
+L24,Levadura seca**,359,41.6,1.2,45.5,,,
+L25,"Nuez moscada, molida*",440,5.8,36.3,49.3,28.5,20.8,16
+L26,Pimienta blanca*,296,10.4,2.1,68.6,42.4,26.2,
+L27,"Salsa envasada, inglesa*",67,0.0,0.0,19.5,19.5,0.0,980
+L28,Setas,19,2.3,0.1,6.5,2.1,4.4,3
+L29,"Vainilla, extracto*",288,0.1,0.1,12.7,12.7,0.0,9
+L30,"Alimento granulado con malta, leche, cacao y azúcar, en polvo, para bebida",366,9.8,7.3,75.0,65.5,9.6,245
+L31,"Azafrán de raíz, cúrcuma o palillo en polvo",324,7.3,5.1,68.0,,,2070
+L32,"Cachanga, frita en aceite",422,8.4,19.8,52.4,,,663
+L33,"Caldo de ave, tabletas",314,13.2,25.2,6.3,,,
+L34,"Caldo de carne, tabletas",300,5.8,24.7,13.7,,,
+L35,"Camote, hojuela frita en aceite vegetal, endulzado, envasado",483,4.6,26.0,64.6,57.5,7.2,206
+L36,"""Chicharrón"" (piel de cerdo, frito en aceite vegetal con sal), envasado",554,62.8,33.7,1.3,0.0,1.3,1816
+L37,"Chocolate con leche y maní, barra, envasado",534,9.5,33.5,54.1,48.6,5.5,89
+L38,Chocolate simple con azúcar (para taza),248,3.8,16.8,75.1,,,
+L39,"Churro relleno con crema pastelera, frito en aceite",330,4.8,14.3,45.3,,,240
+L40,"Churro relleno con majarblanco, frito en aceite",378,7.9,13.4,56.5,,,333
+L41,"Haba, frita en aceite vegetal con sal, envasada",413,25.1,18.1,52.3,37.5,14.9,308
+L42,"Mayonesa con sal, envasada*",390,0.9,33.4,23.9,23.9,0.0,711
+L43,"Papa, al hilo frita en aceite vegetal con sal, envasada",512,4.9,32.0,57.7,51.1,6.6,342
+L44,"Papa, hojuela frita en aceite vegetal con sal, envasada",524,6.1,35.1,53.8,46.1,7.7,316
+L45,"Pizza americana, (listo para consumo)",260,9.7,10.4,35.1,31.8,3.3,454
+L46,"Plátano, hojuela frita en aceite vegetal con sal (chifles), envasado",500,2.1,30.1,63.5,55.0,8.4,400
+L47,"Ravioles relleno con carne, crudo, envasado",186,9.6,1.8,45.7,33.0,12.8,471
+L48,Salsa de soya*,60,10.5,0.1,5.6,4.8,0.8,5586
+L49,"Sopa con fideo precocido y sazonador en polvo sabor a pollo, envasado",420,11.1,16.0,61.6,57.9,3.8,2128
+L50,Vinagre,21,0.0,0.0,6.0,6.0,0.0,
+L51,"""Yuquita"" de harina, frita en aceite con sal",343,8.3,7.3,60.9,,,109
+Q1,Al 110 maternizada,502,14.0,25.0,55.3,,,
+Q2,Cerelac manzana,414,11.0,7.4,75.6,,,
+Q3,Cerelac trigo,425,11.5,7.8,77.2,,,
+Q4,Eledón maternizada,417,27.9,12.0,49.8,49.8,0.0,
+Q5,Nan maternizada,509,11.4,26.0,57.7,,,
+Q6,Nestúm cereal mixto,380,9.4,1.2,82.9,,,
+Q7,Nestúm tres cereales,376,10.7,2.4,77.8,,,
+Q8,Pelargón maternizada,458,16.5,17.1,59.6,,,
+Q9,"Alimento instantáneo en polvo, a base de harina de arroz, para niños a partir de 6 meses de edad",370,7.4,0.6,86.0,83.8,2.2,32.0
+Q10,"Alimento complementario en polvo, a base de leche descremada, maltodextrina, vitaminas y minerales, para mayores de 2 años de edad",398,14.5,21.2,58.0,37.4,20.7,303.0
+Q11,"Alimento lácteo en polvo con leche descremada, prebióticos, probióticos, vitaminas y minerales, para mayores de 2 años de edad",392,17.4,22.8,53.1,29.4,23.7,244.0
+Q12,"Fórmula infantil, en polvo con DHA, prebióticos, vitaminas y minerales, sin sacarosa y fructosa, niños en crecimiento",389,11.4,14.8,67.9,52.5,15.5,168.0
+Q13,"Fórmula láctea infantil, líquida con hierro y prebióticos; a partir de los 6 meses de edad",112,4.0,5.3,17.2,12.2,5.1,62.0
+Q14,"Fórmula láctea infantil, en polvo con hierro y probióticos, lactantes a partir de los 6 meses de edad",399,14.3,21.0,59.6,38.2,21.4,208.0
+Q15,"Fórmula láctea para lactantes, a base de leche; en polvo, de 0 a 6 meses de edad",418,10.1,28.3,56.9,30.8,26.0,155.0
+Q16,"Fórmula láctea para lactantes, a base de leche; en polvo, lactantes a partir de 6 meses de edad",399,14.8,23.5,55.6,32.2,23.4,261.0
+Q17,"Fórmula láctea para lactantes, en polvo con DHA, ARA, hierro,vitaminas y minerales; de 0 a 12 meses de edad",408,11.3,26.9,56.6,30.0,26.5,182.0
+Q18,"Mezcla de cereales instantánea en polvo (harinas de trigo, arroz, maíz, cebada y avena) con leche descremada en polvo, a partir de 6 meses de edad",374,15.9,8.0,69.6,59.5,10.1,119.0
+T1,"Arveja partida, harina de",346,21.6,1.1,64.4,,,
+T2,"Arveja, fresca sin vaina",85,7.1,0.6,18.8,13.7,5.1,3
+T3,"Arveja, seca sin cáscara",247,21.7,3.2,61.1,35.6,25.5,
+T4,Arvejón,238,21.4,1.9,61.9,36.4,25.5,
+T5,Frejol aguisho,231,22.7,1.6,59.1,34.2,24.9,
+T6,Frejol amarillo común,232,21.1,1.5,61.0,35.9,25.1,
+T7,Frejol bayo,244,20.3,2.2,59.5,38.1,21.4,25
+T8,Frejol bayo americano,232,20.3,1.5,61.5,36.6,24.9,25
+T9,"Frejol zarandaja, chileno, cancate, bocón",236,21.7,1.8,60.3,35.7,24.5,
+T10,Frejol bountiful bean,334,17.3,0.9,65.2,,,
+T11,Frejol bush bean,227,24.2,1.6,56.8,31.9,24.9,
+T12,Frejol caballero,267,22.9,1.5,58.3,43.1,15.2,
+T13,Frejol caballero o blanco cocido,67,5.1,0.4,17.5,11.2,6.3,
+T14,Frejol california,232,20.7,2.1,59.9,35.0,24.9,
+T15,Frejol canario,236,21.9,2.1,60.1,35.0,25.1,43
+T16,Frejol canario cocido,43,5.2,0.5,15.5,5.1,10.4,
+T17,"Frejol canario, fresco (frejol verde)",102,9.7,0.6,29.6,15.6,14.0,3
+T18,Frejol canario serranito,238,19.2,1.8,63.3,38.4,24.9,43
+T19,Frejol caraotas,228,21.2,1.4,60.0,35.1,24.9,
+T20,Frejol castilla,227,23.3,2.7,56.9,30.5,26.4,
+T21,Frejol chavín,234,19.2,1.4,63.1,38.2,24.9,
+T22,Frejol chiclayo,223,21.4,1.6,58.2,33.3,24.9,
+T23,Frejol chiclayo dosmesino fresco,100,8.4,0.4,16.6,,,
+T24,Frejol cocacho,230,21.3,1.2,60.8,35.9,24.9,
+T25,Frejol dulce (Ancash),236,19.4,1.8,62.7,37.8,24.9,
+T26,Frejol negro,270,18.2,1.3,63.4,48.2,15.2,30
+T27,Frejol nucya blanco,237,20.0,1.9,62.1,37.2,24.9,
+T28,Frejol nucya plomo,233,19.8,1.6,62.0,37.1,24.9,
+T29,Frejol palo,345,18.4,1.4,66.1,,,
+T30,"Frejol palo, fresco (Lenteja verde)",82,7.0,0.8,23.2,12.5,10.7,1
+T31,Frejol panamito,235,21.5,1.7,60.7,35.8,24.9,13
+T32,Frejol plomo,236,20.1,1.8,62.0,37.1,24.9,
+T33,Frejol pole bean,229,22.4,1.2,59.7,34.8,24.9,
+T34,Frejol red kidney,270,19.2,1.2,62.6,47.4,15.2,
+T35,Frejol shimpe fresco,51,3.7,0.1,9.1,,,
+T36,Frejol soya,369,33.7,18.7,32.7,23.4,9.3,63
+T37,Frejol tarhui o chocho cocido con cáscara,140,11.6,8.6,9.5,6.7,2.8,
+T38,"Frejol tarhui o chocho, harina de",458,49.6,27.9,12.9,,,
+T39,"Frejol tarhui o chocho, seco",277,17.3,17.5,17.3,,,
+T40,Frejol terciopelo,358,21.0,5.6,58.5,,,
+T41,Frejol vacapaleta,226,18.3,2.4,60.1,35.2,24.9,
+T42,Frejol white kidney,268,22.1,1.1,59.9,44.7,15.2,
+T43,"Garbanzo, cocido",127,6.9,2.5,27.8,20.2,7.6,
+T44,Garbanzo,293,17.6,5.4,63.3,45.9,17.4,29
+T45,Guaba fresco,141,10.7,0.7,24.0,,,
+T46,Guaba seco,346,20.3,2.1,63.3,,,
+T47,"Habas frescas, sin cáscara y sin vaina",134,11.3,0.8,25.9,21.7,4.2,6
+T48,Habas secas con cáscara cruda,340,23.8,1.5,60.1,,,63
+T49,Habas secas sin cáscara,233,25.9,2.4,55.3,30.3,25.0,63
+T50,Habas secas sin cáscara cocida,83,7.3,0.5,18.5,13.1,5.4,
+T51,"Habas, harina de",310,22.4,2.3,64.6,52.5,12.1,
+T52,Lentejas chicas,211,22.6,1.0,61.0,30.5,30.5,
+T53,Lentejas chicas cocidas,65,6.4,0.1,18.3,10.4,7.9,
+T54,Lentejas grandes,214,23.2,1.1,61.0,30.5,30.5,
+T55,Pallar morado,259,20.0,1.3,62.8,43.8,19.0,
+T56,Pallar seco,253,20.4,1.2,61.4,42.4,19.0,55
+T57,Pallar sin cáscara,260,21.6,1.4,61.6,42.6,19.0,55
+T58,"Pallar cocido, con cáscara",94,7.7,0.8,21.9,14.9,7.0,
+T59,"Arveja colantao, fresca",35,3.1,0.1,7.8,5.9,2.0,11
+T60,"Arveja, harina de",306,19.9,2.4,67.0,53.3,13.7,
+T61,"Arveja verde partida, sancochada sin sal",120,10.1,1.8,21.8,17.3,4.5,8
+T62,Caza o parka,342,25.1,2.0,58.6,,,
+T63,Frejol bayo sancochado sin sal,111,9.8,0.9,24.3,16.9,7.3,18
+T64,Frejol castilla sancochado sin sal,119,10.1,1.8,22.7,17.1,5.6,3
+T65,Frejol chiclayo marrón,334,22.6,2.1,58.4,,,
+T66,Frejol chiclayo pindayllo,343,25.1,2.9,57.0,,,
+T67,Frejol chiclayo rojo,335,21.8,2.5,58.8,,,
+T68,Frejol de Iberia,343,22.7,1.3,62.3,,,
+T69,Frejol negro sancochado sin sal,104,9.8,1.7,22.8,13.8,9.1,19
+T70,Frejol ñuña,271,19.1,1.2,64.6,47.9,16.7,
+T71,Frejol panamito sancochado sin sal,106,9.5,1.4,25.4,15.1,10.3,5
+T72,"Frejol soya, bebida de, (""leche"" de soya UHT)",49,3.0,1.8,6.0,,,49
+T73,"Frejol soya, cocido",176,15.3,9.2,11.1,,,
+T74,"Frejol soya, harina integral",359,37.4,23.0,26.4,9.2,17.2,
+T75,"Frejol soya, harina integral tostada",433,40.5,23.4,23.9,,,
+T76,Frejol ucayalino,334,21.7,2.3,58.8,,,
+T77,"Frejol zarandaja, chileno, cancate o bocón, sancochado sin sal",114,9.9,1.0,25.5,17.6,7.9,3
+T78,"Gigante rojo, cáscara del grano",348,4.4,0.7,80.3,,,
+T79,"Gigante rojo, cáscara fresca del grano",125,2.7,0.2,28.0,,,
+T80,"Gigante rojo, pulpa fresca",166,16.3,0.6,25.7,,,
+T81,"Gigante rojo, pulpa seca",333,31.6,1.3,52.3,,,
+T82,Hemico leguminoso,331,25.6,1.7,56.1,,,
+T83,Pallar del río Manú,329,22.0,0.9,60.2,,,
+T84,Poroto de cumbasa,357,22.5,5.5,57.3,,,
+T85,"Proteínas, (proteína de soya)*",350,49.3,0.5,36.0,,,
+T86,"Arverja verde, partida, seca",290,21.2,1.6,64.0,49.9,14.1,2
+T87,Frejol chuyo,265,18.0,1.4,63.6,46.8,16.8,24
+T88,"Tofu o ""queso"" de soya, crudo",128,11.0,9.7,2.5,2.2,0.3,108
+U1,Arracacha o racacha,94,1.1,0.3,25.2,22.9,2.3,8
+U2,Ashipa,170,1.4,0.3,42.7,40.8,1.9,
+U3,Camote amarillo sin cáscara,95,2.0,0.0,23.4,20.5,2.9,
+U4,Camote blanco,114,1.7,0.1,28.3,,,
+U5,Camote morado sin cáscara,105,1.4,0.3,25.7,,,
+U6,"Camote, harina de",341,2.1,0.9,84.3,81.3,3.0,
+U7,Curao,62,1.6,0.1,14.7,,,
+U8,Koshñipa,135,1.6,0.2,33.6,,,
+U9,Kuros,93,1.8,0.2,22.6,,,
+U10,Llacón,51,0.3,0.3,12.5,,,
+U11,Maca (tubérculo seco),301,11.8,1.6,66.3,,,
+U12,Maca silvestre,69,3.5,1.0,13.2,,,
+U13,"Maca, afrechillo",316,10.5,0.6,73.4,,,
+U14,"Maca, almidón",350,6.1,1.2,80.1,,,
+U15,"Maca, pasta integral",310,14.0,1.0,68.4,,,
+U16,Mashua o isaño,32,0.7,0.1,10.6,7.7,2.9,
+U17,Olluco sin cáscara,59,1.1,0.1,14.3,,,
+U18,Papa amarilla sin cáscara,101,2.0,0.4,23.3,22.9,0.4,
+U19,Papa blanca,87,2.1,0.1,22.3,19.9,2.4,
+U20,Papa chuño negro,333,4.0,0.2,79.4,,,
+U21,Papa color morado deshidratada,324,8.7,0.2,74.1,,,
+U22,Papa helada amarga,180,1.8,0.6,42.1,,,
+U23,Papa huayro con cáscara,71,1.9,0.1,15.9,,,
+U24,Papa moraya chuño pelado,323,1.9,0.5,77.7,,,
+U25,Papa seca,322,8.2,0.7,72.8,,,
+U26,"Papa, harina de",308,6.4,0.4,77.1,71.2,5.9,
+U27,Papas deshidratadas con lejía,319,8.0,0.3,73.1,,,
+U28,Pituca o taro,82,1.6,0.5,23.2,19.1,4.1,
+U29,"Pituca, harina de",342,8.1,0.3,78.6,,,
+U30,Radiche,77,1.8,0.1,18.6,,,
+U31,Betarraga,18,2.0,0.3,5.4,2.7,2.7,
+U32,Sachapapa,96,1.8,1.5,23.5,19.4,4.1,
+U33,"Sachapapa blanca, bulbo",126,2.5,0.1,29.4,,,
+U34,Yuca amarilla fresca sin cáscara,147,0.6,0.2,39.1,37.3,1.8,
+U35,Yuca asada,168,0.6,0.3,44.4,42.6,1.8,
+U36,Yuca blanca fresca sin cáscara,115,0.7,0.5,31.8,28.3,3.5,
+U37,Yuca blanca sancochada,136,0.5,0.2,36.4,34.6,1.8,
+U38,"Yuca, harina de",333,0.3,0.1,82.2,82.1,0.1,
+U39,"Achira blanca (rizoma, raíz)",96,1.4,0.1,23.8,,,
+U40,"Achira morada (rizoma, raíz)",94,1.4,0.1,23.2,,,
+U41,Camote de Huarayoc,106,1.6,0.2,26.1,,,
+U42,Camote deshidratado,333,3.7,0.7,82.4,,,
+U43,Camote deshidratado tratado con lejía,327,5.3,0.8,79.6,,,
+U44,Cushusho (tubérculo),287,16.3,0.5,61.9,,,
+U45,Dale - Dale (tubérculo),115,4.3,0.2,26.5,,,
+U46,Iguana papa (tubérculo),77,5.0,0.2,15.3,,,
+U47,"Maca, harina de",328,8.7,4.1,78.9,70.3,8.6,3
+U48,Nopu - zumaca (tubérculo),143,7.1,0.4,31.1,,,
+U49,Oca deshidratada (ccaya),311,4.3,1.1,75.4,,,
+U50,Oca sin cáscara,53,0.7,0.0,15.6,13.1,2.4,
+U51,Oca variedad nativa ccaya oga con cáscara,29,0.8,0.4,15.4,6.2,9.2,
+U52,Oca variedad nativa garwuaricra con cáscara,28,0.9,0.4,13.5,5.9,7.6,
+U53,Papa canchan,66,2.4,0.1,19.1,14.4,4.7,8
+U54,"Papa, chuño negro, harina de",322,5.8,0.1,75.6,,,
+U55,"Papa moraya, harina de",332,2.3,0.1,80.6,,,
+U56,Papa negra andina,63,1.8,0.4,16.2,13.6,2.6,6
+U57,"Papa sin cáscara, variedad amarilis",64,2.1,0.1,15.4,14.4,1.1,
+U58,"Papa sin cáscara, variedad huevo de indio",84,2.1,0.2,21.1,19.1,1.9,
+U59,"Papa sin cáscara, variedad tumbay",86,2.0,0.1,21.5,19.8,1.7,
+U60,"Papa sin cáscara, variedad única",77,2.3,0.2,19.0,17.1,1.9,
+U61,"Papa sin cáscara, variedad Yungay",86,2.1,0.1,19.9,,,
+U62,Papa variedad nativa capulí con cáscara,115,1.2,0.3,31.5,27.1,4.3,
+U63,Papa variedad nativa caramarquina con cáscara,98,1.7,0.3,27.5,22.4,5.0,
+U64,Papa variedad nativa chimbina amarilla con cáscara,68,2.3,0.2,21.0,14.8,6.2,
+U65,Papa variedad nativa huagalina con cáscara,54,2.4,0.2,18.3,11.2,7.1,
+U66,Papa variedad nativa hualash con cáscara,54,2.0,0.4,17.6,11.0,6.6,
+U67,Papa variedad nativa huayro con cáscara,76,1.7,0.2,21.8,17.3,4.5,
+U68,Papa variedad nativa huevo de toro con cáscara,72,2.4,0.3,22.4,15.6,6.8,
+U69,Papa variedad nativa limeña con cáscara,68,2.5,0.3,20.9,14.6,6.3,
+U70,Papa variedad nativa maga blanca con cáscara,65,3.0,0.3,18.9,13.5,5.4,
+U71,Papa variedad nativa peruanita con cáscara,78,2.0,0.3,22.4,17.3,5.1,
+U72,Papa variedad nativa puca pampamachay con cáscara,81,2.0,0.2,24.8,18.3,6.4,
+U73,Papa variedad nativa puca pishgosh con cáscara,99,1.9,0.5,27.5,22.4,5.0,
+U74,Papa variedad nativa quinuapa tulum con cáscara,70,1.9,0.5,21.8,15.1,6.7,
+U75,Papa variedad nativa sapa negra con cáscara,72,2.2,0.3,22.6,15.7,6.9,
+U76,Papa variedad nativa yana shaque con cáscara,108,1.8,0.4,29.1,24.7,4.5,
+U77,Quillu uncucha (tubérculo),146,4.5,0.2,34.3,,,
+U78,"Sachapapa, bulbo aéreo",138,2.3,0.3,32.0,,,
+U79,Tallapaqui culli (tubérculo),72,2.0,0.2,16.9,,,
+U80,Tallapaqui yurak (tubérculo),88,2.0,0.1,21.2,,,
+U81,Yuca de moja,160,1.5,0.2,40.2,,,
+U82,"Papa ""cóctel"", con cáscara, cruda",49,2.2,0.0,14.0,10.6,3.5,1
+U83,"Papa, prefrita en aceite vegetal, congelada, envasada",92,2.2,0.9,22.3,19.5,2.8,11
+U84,"Papa, chuño de, envasado (almidón de papa o fécula de papa)",326,0.2,0.0,80.8,80.8,0.0,
+U85,Papa morada sin cáscara,120,2.1,0.0,30.2,28.4,1.8,2
+U86,"Papa, tocosh fresco",172,0.9,0.0,43.5,42.2,1.4,3
+U87,"Papa, tocosh harina",332,3.1,0.3,80.8,79.5,1.3,3

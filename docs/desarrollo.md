@@ -122,7 +122,7 @@ El plan gratuito da **15 compilaciones de Android al mes**, en una cola que en h
 Cuándo hay que compilar de nuevo la development build:
 
 - Al agregar o quitar un paquete con código nativo (por ejemplo `expo-camera`).
-- **Pendiente desde la fase 2**: se agregaron `react-native-svg` y `expo-crypto`. La development build instalada no los trae, así que hay que compilarla de nuevo antes de probar las fases 1 y 2 en el teléfono. Sin esa compilación, la app falla al abrir.
+- Ejemplo: en la fase 2 se agregaron `react-native-svg` y `expo-crypto`, y la development build se volvió a compilar (11 de octubre de 2026). Una build anterior a eso falla al abrir.
 - Al cambiar configuración nativa: identificador, nombre, esquema, ícono, splash, plugins o permisos en `app.json` o `app.config.ts`.
 
 No hace falta compilar al cambiar TypeScript, textos, estilos ni los archivos de `assets/db/` (`catalog.db`, `off.db`, `manifest.json`): Metro los sirve, y la app vuelve a copiar una base cuando cambia su versión.

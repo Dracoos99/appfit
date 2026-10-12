@@ -165,6 +165,7 @@ Tomadas el 11 de octubre de 2026, al planificar y ejecutar la fase 1. El detalle
 | F1-5 | Versión de las bases incluidas | Hash del contenido, `manifest.json` y un proveedor propio | Los mismos datos dan el mismo archivo y la misma versión, así la app solo vuelve a copiar cuando algo cambió. `SQLiteProvider` solo da una base por contexto |
 | F1-6 | Resultados de búsqueda | Nombre, grupo y kcal por 100 g, o "sin dato" | Permite comprobar en el teléfono algunos valores contra el PDF. `off.db` no se muestra hasta la fase 4, que agrega la atribución de la ODbL |
 | F1-7 | Contacto en las descargas | `AppFit-pipeline/0.1 (jose.montoya.delpozo@gmail.com)` | El formato que pide Open Food Facts; quien administre la web del INS puede escribir si algo le molesta |
+| F1-8 | Muestra de control | Los 1 125 alimentos de la tabla principal, sacados del PDF por el dueño, en lugar de 30 copiados a mano | Sigue siendo independiente del pipeline, que lee la web: su formato es el del PDF (kcal enteras, macros con un decimal, asteriscos de las notas, un espacio extra en D1). Coincide en todos los valores, así que la web y el PDF dan los mismos datos en todo el catálogo |
 
 ## Decisiones de la fase 2
 
