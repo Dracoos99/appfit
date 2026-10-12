@@ -243,7 +243,7 @@ Los valores salen del catálogo real. Ten a mano diez productos envasados de la 
 
 ## Pruebas en el teléfono de las fases 6 y 7
 
-Con la development build de las fases 4 y 5 (las fases 6 y 7 no agregan paquetes nativos) y `npm start`. La parte de datos de la fase 6 (TAFERA, USDA y recetas estándar) tendrá sus propios pasos cuando esté.
+Con la development build de las fases 4 y 5 (las fases 6 y 7 no agregan paquetes nativos) y `npm start`. La app copia el `catalog.db` nuevo (versión cf709694c8bb) al abrirse, porque cambió su versión en `manifest.json`. Los pasos 10 a 14 cubren la parte de datos de la fase 6; USDA tendrá los suyos cuando se pueda descargar.
 
 1. **Receta propia.** Buscar → **Crear receta**. Nombre `Arroz con pollo de prueba`, 4 porciones, peso final cocido `1800`. **Agregar ingrediente** → busca `arroz` → elige uno y escribe `400` g; agrega otro ingrediente y escribe su cantidad. "Valores calculados" muestra las kcal por 100 g y por porción de 450 g. **Guardar receta** abre su detalle con la etiqueta **Receta propia**, los ingredientes y el atajo **1 porción · 450 g**.
 2. **Comprobar el cálculo.** Con las kcal por 100 g de cada ingrediente (ábrelos desde Buscar), suma `kcal × gramos / 100` de todos y divide entre 18 (1,800 g / 100): debe dar lo mismo que la receta.
@@ -254,3 +254,8 @@ Con la development build de las fases 4 y 5 (las fases 6 y 7 no agregan paquetes
 7. **Eliminar receta.** **Editar receta** → **Eliminar receta** vuelve a Hoy con "Deshacer".
 8. **Gasto adaptativo sin datos.** En Progreso, la sección **Ajuste con tus datos** dice qué falta; **Ver el cálculo** muestra cuántos días con tendencia, días completos y pesajes hay y cuántos hacen falta.
 9. **Propuesta.** Después de 3 o 4 semanas de uso real, con casi todos los días marcados como completos y 2 pesajes por semana, Progreso dice "Hay un ajuste propuesto". **Ver la propuesta** explica cada paso; **Aceptar el nuevo objetivo** lo guarda (Perfil explica el GET "estimado con lo que registraste") y **Deshacer** lo revierte. **Mantener mi objetivo** no vuelve a proponer nada durante una semana.
+10. **Porciones de TAFERA.** Busca `arroz blanco corriente`: el detalle ofrece **Taza de acero al ras · 203.8 g**, **Taza loza al ras · 281.8 g** y las demás medidas. En `trucha` aparece **Unidad (trucha pequeña), filete**.
+11. **Lo pesé ya cocido.** En `arroz blanco corriente` enciende **Lo pesé ya cocido**: aparecen Sancochado, Graneado, Panetela y Tostado como lista con radio (son cuatro). Elige **Graneado** con `200` g: dice que equivale a 86 g en crudo (200 × 0.43) y cita TAFERA, p. 76.
+12. **Estimar el peso de una receta propia.** En **Crear receta**, agrega `arroz blanco corriente` con `300` g y aceite con `20` g. Toca **Estimar peso cocido**, elige **Graneado** en el arroz: el peso final dice 718 g (300 / 0.43 + 20) y nombra el aceite entre los que cuentan crudos.
+13. **Receta estándar.** Busca `lomo saltado`: **Lomo saltado con arroz y papa frita** aparece justo antes de **Lomo saltado con arroz** (estimado de menú), y la variante con taza de loza no aparece. En su detalle: la fuente (CENAN Huancavelica 2024, p. 26), los ingredientes en gramos, **1 porción · 374.4 g** y el sodio como "Sin dato".
+14. **Taza de la receta.** En ese detalle, **Taza de la receta** marca **Taza de acero**. Toca **Taza de loza**: se abre la variante, **1 porción · 431.1 g**, con más kcal por porción. Agrégala al almuerzo: el registro dice "(taza de loza)".
