@@ -6,6 +6,7 @@ import { SectionList, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/app-text';
+import { Button } from '@/components/button';
 import { EmptyState } from '@/components/empty-state';
 import { StarIcon } from '@/components/icons';
 import { TextField } from '@/components/text-field';
@@ -141,6 +142,14 @@ export function SearchScreen() {
     });
   }
 
+  const createFood = (
+    <Button
+      variant="secondary"
+      label={t('search.createFood')}
+      onPress={() => router.push({ pathname: '/custom-food', params: { date, meal } })}
+    />
+  );
+
   return (
     <View style={[styles.fill, { backgroundColor: colors.bg }]}>
       <Stack.Screen
@@ -177,15 +186,30 @@ export function SearchScreen() {
         )}
         renderSectionFooter={({ section }) => (section.off ? <OffAttribution /> : null)}
         renderItem={({ item }) => <FoodRow item={item} onPress={() => open(item)} />}
+        ListHeaderComponent={
+          results.status === 'idle' ? (
+            <View style={styles.shortcuts}>
+              <Button
+                variant="secondary"
+                label={t('search.quickEntry')}
+                onPress={() => router.push({ pathname: '/quick-entry', params: { date, meal } })}
+              />
+              {createFood}
+            </View>
+          ) : null
+        }
         ListEmptyComponent={
           results.status === 'error' ? (
             <AppText variant="body" tone="red">
               {t('search.error', { message: results.message })}
             </AppText>
           ) : results.status === 'done' ? (
-            <AppText variant="body" tone="secondary">
-              {t('search.noResults', { query: results.query })}
-            </AppText>
+            <View style={styles.noResults}>
+              <AppText variant="body" tone="secondary">
+                {t('search.noResults', { query: results.query })}
+              </AppText>
+              {createFood}
+            </View>
           ) : (
             <EmptyState
               icon={<StarIcon color={colors.textMuted} size={24} />}
@@ -209,7 +233,15 @@ const styles = StyleSheet.create({
   },
   list: {
     paddingHorizontal: layout.gutter,
-    gap: 0,
+  },
+  shortcuts: {
+    gap: space[2],
+    paddingTop: space[2],
+    paddingBottom: space[2],
+  },
+  noResults: {
+    gap: space[3],
+    paddingTop: space[4],
   },
   sectionTitle: {
     paddingTop: space[6],

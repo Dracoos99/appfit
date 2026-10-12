@@ -1,8 +1,16 @@
 import type { TFunction } from 'i18next';
 
-import { formatKcal, formatNumber } from '@/i18n/format';
+import type { LocalDate } from '@/calc/types';
+import { capitalize, formatDayName, formatKcal, formatNumber } from '@/i18n/format';
 
+import { dayKind } from './dates';
 import type { Total } from './nutrition';
+
+/** "Hoy", "Ayer", "Mañana" or "Sábado, 10 de octubre". */
+export function dayLabel(t: TFunction, date: LocalDate, today: LocalDate): string {
+  const kind = dayKind(date, today);
+  return kind === 'other' ? capitalize(formatDayName(date)) : t(`diary.${kind}`);
+}
 
 /** "350 g", "250 ml" or "Ingreso rápido". */
 export function amountText(

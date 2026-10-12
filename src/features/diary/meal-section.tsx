@@ -17,8 +17,8 @@ type Props = {
   meal: Meal;
   entries: DiaryEntry[];
   onAdd: () => void;
-  onCopy?: () => void;
-  onOpenEntry?: (id: string) => void;
+  onCopy: () => void;
+  onOpenEntry: (id: string) => void;
 };
 
 /** One meal of the day: its entries, its subtotal and the way to add to it. */
@@ -50,9 +50,8 @@ export function MealSection({ meal, entries, onAdd, onCopy, onOpenEntry }: Props
           {entries.map((entry) => (
             <Pressable
               key={entry.id}
-              accessibilityRole={onOpenEntry ? 'button' : undefined}
-              disabled={!onOpenEntry}
-              onPress={() => onOpenEntry?.(entry.id)}
+              accessibilityRole="button"
+              onPress={() => onOpenEntry(entry.id)}
               style={({ pressed }) => [
                 styles.row,
                 { borderTopColor: colors.dividerSoft },
@@ -65,7 +64,7 @@ export function MealSection({ meal, entries, onAdd, onCopy, onOpenEntry }: Props
                   {amountText(t, entry)} · {kcalText(t, entryValues(entry).energyKcal)}
                 </AppText>
               </View>
-              {onOpenEntry ? <ChevronRightIcon color={colors.textMuted} /> : null}
+              <ChevronRightIcon color={colors.textMuted} />
             </Pressable>
           ))}
         </View>
@@ -75,11 +74,9 @@ export function MealSection({ meal, entries, onAdd, onCopy, onOpenEntry }: Props
         <View style={styles.flex}>
           <Button variant="secondary" label={t('diary.add')} onPress={onAdd} />
         </View>
-        {onCopy ? (
-          <View style={styles.flex}>
-            <Button variant="ghost" label={t('diary.copyFrom')} onPress={onCopy} />
-          </View>
-        ) : null}
+        <View style={styles.flex}>
+          <Button variant="ghost" label={t('diary.copyFrom')} onPress={onCopy} />
+        </View>
       </View>
     </Panel>
   );

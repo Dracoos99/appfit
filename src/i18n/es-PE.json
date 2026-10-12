@@ -335,11 +335,13 @@
     "hint": "Copia los valores de la etiqueta. Deja vacío lo que no sepas: se mostrará como «Sin dato».",
     "save": "Guardar alimento",
     "nameError": "Escribe un nombre.",
+    "over100Error": "No puede pasar de 100 g en 100 g de alimento.",
     "numberError": "Escribe un número con coma o punto, o déjalo vacío."
   },
   "copy": {
     "title": "Copiar a {{meal}}",
     "subtitle": "Elige el día de donde copiar.",
+    "noneTitle": "Nada que copiar todavía",
     "none": "No hay otros días con registros en esta comida.",
     "entries_one": "{{count, number}} registro",
     "entries_many": "{{count, number}} de registros",
