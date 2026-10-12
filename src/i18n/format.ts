@@ -1,6 +1,32 @@
-// Values are stored with decimals and rounded only for display (CLAUDE.md).
-const kcalFormat = new Intl.NumberFormat('es-PE', { maximumFractionDigits: 0 });
+import type { LocalDate } from '@/calc/types';
+
+// Values are stored with decimals and rounded only for display (CLAUDE.md): calories to
+// the unit, macros to the gram (docs/03 §7). Peruvian format: "1,234.5".
+const formats = new Map<number, Intl.NumberFormat>();
+
+export function formatNumber(value: number, maxDecimals = 0): string {
+  let format = formats.get(maxDecimals);
+  if (format === undefined) {
+    format = new Intl.NumberFormat('es-PE', { maximumFractionDigits: maxDecimals });
+    formats.set(maxDecimals, format);
+  }
+  // Avoid "-0" when a tiny negative rounds to zero.
+  return format.format(value).replace(/^-(?=0(?:\.0+)?$)/, '');
+}
 
 export function formatKcal(value: number): string {
-  return kcalFormat.format(value);
+  return formatNumber(value, 0);
+}
+
+const dateFormat = new Intl.DateTimeFormat('es-PE', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+});
+
+/** "2026-10-11" → "11 de octubre de 2026". A local date has no time zone to shift. */
+export function formatLocalDate(date: LocalDate): string {
+  const [year, month, day] = date.split('-').map(Number);
+  return dateFormat.format(new Date(Date.UTC(year, month - 1, day)));
 }

@@ -35,5 +35,181 @@
     "SR": "Plato: refresco",
     "SB": "Plato: bebida de desayuno",
     "SP": "Plato: postre"
+  },
+  "common": {
+    "back": "Atrás",
+    "continue": "Continuar",
+    "noData": "Sin dato",
+    "kcal": "{{value}} kcal",
+    "grams": "{{value}} g",
+    "kg": "{{value}} kg",
+    "percent": "{{value}} %",
+    "decimalHint": "Puedes usar coma o punto."
+  },
+  "startup": {
+    "userDbError": "No se pudo preparar tus datos: {{message}}"
+  },
+  "disclaimer": {
+    "title": "Antes de empezar",
+    "estimates": "AppFit calcula estimaciones con fórmulas conocidas. No reemplaza el consejo de un profesional de salud.",
+    "adults": "Es solo para personas de 18 años o más.",
+    "outOfScope": "Si estás embarazada, das de lactar o tienes una condición médica, estas fórmulas no aplican: consulta a un profesional de salud.",
+    "short": "Son estimaciones, no consejo médico."
+  },
+  "profileForm": {
+    "title": "Tus datos",
+    "sex": "Sexo para la fórmula",
+    "sexHint": "Las fórmulas y el mínimo seguro de calorías dependen de él.",
+    "female": "Femenino",
+    "male": "Masculino",
+    "birthDate": "Fecha de nacimiento",
+    "day": "Día",
+    "month": "Mes",
+    "year": "Año",
+    "height": "Estatura",
+    "weight": "Peso",
+    "bodyFat": "Grasa corporal (opcional)",
+    "bodyFatHint": "Solo si la conoces por una medición confiable. Con este dato se usa la fórmula de Katch-McArdle; un valor mal estimado empeora el resultado.",
+    "errors": {
+      "birthDate": "Escribe una fecha que exista: día, mes y año.",
+      "under18": "AppFit es solo para personas de 18 años o más.",
+      "height": "Escribe tu estatura en cm, entre 120 y 230.",
+      "weight": "Escribe tu peso en kg, entre 30 y 300.",
+      "bodyFat": "Escribe un porcentaje entre 3 y 60, o déjalo vacío."
+    }
+  },
+  "activity": {
+    "title": "Tu actividad",
+    "label": "Nivel de actividad",
+    "hint": "Elige el de una semana normal. Casi todos lo sobrestiman: si dudas, elige el menor.",
+    "chooseReason": "Elige tu nivel de actividad para continuar.",
+    "sedentary": "Sedentario",
+    "sedentaryDescription": "Trabajo de escritorio y poco o ningún ejercicio",
+    "light": "Ligero",
+    "lightDescription": "Ejercicio suave 1 a 3 días por semana",
+    "moderate": "Moderado",
+    "moderateDescription": "Ejercicio 3 a 5 días por semana",
+    "high": "Alto",
+    "highDescription": "Ejercicio intenso 6 a 7 días por semana",
+    "very_high": "Muy alto",
+    "very_highDescription": "Trabajo físico o doble sesión de entrenamiento"
+  },
+  "goal": {
+    "title": "Tu objetivo",
+    "label": "Objetivo",
+    "deficit": "Perder grasa",
+    "deficitDescription": "Déficit calórico: comer menos que tu gasto diario.",
+    "maintenance": "Mantener mi peso",
+    "maintenanceDescription": "Mantenimiento: comer lo que gastas cada día.",
+    "surplus": "Ganar músculo",
+    "surplusDescription": "Superávit calórico: comer más que tu gasto diario.",
+    "recomposition": "Recomposición corporal",
+    "recompositionDescription": "Perder grasa y ganar músculo a la vez: 10 % por debajo de tu gasto diario.",
+    "rate": "Ritmo",
+    "rateHint": "Porcentaje de tu peso por semana: unos {{kg}} kg con tu peso actual. Es un ritmo estimado, nunca una fecha exacta."
+  },
+  "result": {
+    "title": "Tu objetivo diario",
+    "perDay": "kcal al día",
+    "rate": "Ritmo estimado: {{kg}} kg por semana ({{pct}} % de tu peso).",
+    "rateLoss": "Pérdida estimada: {{kg}} kg por semana ({{pct}} % de tu peso).",
+    "rateGain": "Ganancia estimada: {{kg}} kg por semana ({{pct}} % de tu peso).",
+    "rateNone": "Sin cambio de peso estimado.",
+    "howTitle": "Cómo se calculó",
+    "bmr": "Tasa metabólica basal (TMB)",
+    "bmrExplain": "Lo que tu cuerpo gasta en reposo. Fórmula de {{formula}}.",
+    "formula_mifflin_st_jeor": "Mifflin-St Jeor",
+    "formula_katch_mcardle": "Katch-McArdle",
+    "tdee": "Gasto energético total diario (GET)",
+    "tdeeExplain": "Tu TMB por tu factor de actividad ({{factor}}). Es un punto de partida: más adelante se corrige con tus datos reales.",
+    "deficit": "Déficit",
+    "deficitExplain": "Lo que comes por debajo de tu gasto para perder grasa.",
+    "surplus": "Superávit",
+    "surplusExplain": "Lo que comes por encima de tu gasto para ganar músculo.",
+    "recomposition": "Recomposición",
+    "recompositionExplain": "10 % por debajo de tu gasto, cerca del mantenimiento.",
+    "maintenance": "Mantenimiento",
+    "maintenanceExplain": "Comes lo mismo que gastas.",
+    "target": "Objetivo",
+    "targetExplain": "Las calorías que te propones comer cada día.",
+    "macrosTitle": "Macronutrientes al día",
+    "protein": "Proteína",
+    "fat": "Grasa",
+    "carbs": "Carbohidratos",
+    "fiber": "Fibra",
+    "adjustedTitle": "Objetivo ajustado:",
+    "adjustment": {
+      "deficit_cap": "El déficit pedido supera el 25 % de tu gasto diario, así que se recortó a ese máximo.",
+      "calorie_floor": "El objetivo quedaba por debajo del mínimo seguro de {{floor}} kcal, así que se subió a ese mínimo.",
+      "floor_above_tdee": "Tu gasto diario ya está por debajo del mínimo seguro de {{floor}} kcal: no hay margen para un déficit seguro, así que tu objetivo es mantener.",
+      "surplus_cap": "El superávit pedido supera el 20 % de tu gasto diario, así que se recortó a ese máximo."
+    },
+    "note": {
+      "below_bmr": "Tu objetivo queda por debajo de tu tasa metabólica basal. No es un bloqueo, pero conviene no sostenerlo mucho tiempo sin consultar a un profesional.",
+      "age_over_80": "La fórmula se desarrolló con personas de 19 a 78 años y es menos precisa a tu edad."
+    },
+    "blockedTitle": "Objetivo no disponible:",
+    "blocked": {
+      "under_18": "Para menores de 18 años solo se calcula el mantenimiento. Consulta a un profesional de salud.",
+      "underweight": "Tu índice de masa corporal es {{bmi}}, menor que 18.5, así que no se calcula un déficit ni una recomposición. Puedes mantener tu peso o ganar músculo."
+    }
+  },
+  "onboarding": {
+    "step": "Paso {{current}} de {{total}}",
+    "start": "Empezar",
+    "seeResult": "Ver resultado",
+    "save": "Guardar y continuar",
+    "saveError": "No se pudo guardar: {{message}}. Inténtalo de nuevo."
+  },
+  "profile": {
+    "title": "Perfil y objetivos",
+    "subtitle": "Tu objetivo diario y cómo se calculó.",
+    "goalSince": "Desde el {{date}}",
+    "weight": "Calculado con {{weight}} kg y {{height}} cm.",
+    "changeGoal": "Cambiar objetivo",
+    "adjustMacros": "Ajustar macros",
+    "editData": "Editar mis datos",
+    "searchFoods": "Buscar alimento",
+    "history_one": "{{count}} objetivo anterior guardado en tu historial.",
+    "history_many": "{{count}} de objetivos anteriores guardados en tu historial.",
+    "history_other": "{{count}} objetivos anteriores guardados en tu historial.",
+    "appearance": "Apariencia",
+    "appearanceHint": "Automática sigue la configuración de tu teléfono.",
+    "appearanceAutomatic": "Automática",
+    "appearanceLight": "Clara",
+    "appearanceDark": "Oscura"
+  },
+  "goalEdit": {
+    "title": "Cambiar objetivo",
+    "weight": "Tu peso de hoy",
+    "weightHint": "Si cambió, se guarda como el peso de hoy.",
+    "save": "Guardar objetivo",
+    "blockedReason": "Elige un objetivo disponible para guardarlo."
+  },
+  "macros": {
+    "title": "Macronutrientes",
+    "mode": "Cómo se reparten",
+    "auto": "Automático",
+    "percent": "Porcentajes",
+    "manual": "Manual",
+    "autoHint": "Proteína por kilo de tu peso de referencia ({{weight}} kg), grasa al 25 % de las calorías y carbohidratos con el resto.",
+    "proteinPerKg": "Proteína por kg",
+    "proteinPerKgHint": "Entre 1.2 y 3.0 g por kg.",
+    "percentHint": "Porcentaje de tus {{kcal}} kcal para cada uno. Ahora suman {{sum}} %.",
+    "manualHint": "Gramos de cada uno al día.",
+    "difference": "Tus macros suman {{macros}} kcal: {{difference}} kcal respecto de tu objetivo.",
+    "save": "Guardar macros",
+    "errors": {
+      "number": "Escribe un número con coma o punto.",
+      "protein_out_of_range": "La proteína debe estar entre 1.2 y 3.0 g por kg.",
+      "negative_carbs": "Con esta proteína y esta grasa no quedan calorías para carbohidratos. Reduce la proteína o la grasa.",
+      "percentages_not_100": "Los porcentajes deben sumar 100.",
+      "negative_value": "Los valores no pueden ser negativos."
+    }
+  },
+  "profileEdit": {
+    "title": "Mis datos",
+    "save": "Guardar mis datos",
+    "recalcNote": "Al guardar, tu objetivo se vuelve a calcular con estos datos."
   }
 }

@@ -39,40 +39,49 @@ const newestFirst = (table: typeof goals | typeof profile) => [
   desc(sql`rowid`),
 ];
 
-export function getProfile(db: UserDb): Profile | undefined {
+// Queries without .get()/.all(), so screens can also watch them with useLiveQuery.
+
+export function profileQuery(db: UserDb) {
   return db
     .select()
     .from(profile)
     .where(isNull(profile.deletedAt))
     .orderBy(...newestFirst(profile))
-    .get();
+    .limit(1);
 }
 
-export function getLatestWeight(db: UserDb): WeightEntry | undefined {
+export function latestWeightQuery(db: UserDb) {
   return db
     .select()
     .from(weightLog)
     .where(isNull(weightLog.deletedAt))
     .orderBy(desc(weightLog.date), desc(weightLog.createdAt), desc(sql`rowid`))
-    .get();
+    .limit(1);
+}
+
+/** Newest first: the first row is the current goal, the rest is the history. */
+export function goalsQuery(db: UserDb) {
+  return db
+    .select()
+    .from(goals)
+    .where(isNull(goals.deletedAt))
+    .orderBy(...newestFirst(goals));
+}
+
+export function getProfile(db: UserDb): Profile | undefined {
+  return profileQuery(db).get();
+}
+
+export function getLatestWeight(db: UserDb): WeightEntry | undefined {
+  return latestWeightQuery(db).get();
 }
 
 export function getCurrentGoal(db: UserDb): Goal | undefined {
-  return db
-    .select()
-    .from(goals)
-    .where(isNull(goals.deletedAt))
-    .orderBy(...newestFirst(goals))
-    .get();
+  return goalsQuery(db).limit(1).get();
 }
 
 export function listGoals(db: UserDb): Goal[] {
-  return db
-    .select()
-    .from(goals)
-    .where(isNull(goals.deletedAt))
-    .orderBy(...newestFirst(goals))
-    .all();
+  return goalsQuery(db).all();
 }
 
 /** The end of the onboarding, in one transaction: profile, first weight and first goal. */

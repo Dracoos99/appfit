@@ -1,4 +1,4 @@
-import { formatKcal } from './format';
+import { formatKcal, formatLocalDate, formatNumber } from './format';
 
 // Jest uses Node's ICU; the phone uses Android's. The phone check is manual (docs/04, phase 2).
 describe('formatKcal', () => {
@@ -10,5 +10,26 @@ describe('formatKcal', () => {
 
   it('uses the Peruvian thousands separator', () => {
     expect(formatKcal(1234.5)).toBe('1,235');
+    expect(formatKcal(2309.3125)).toBe('2,309');
+  });
+});
+
+describe('formatNumber', () => {
+  it('keeps up to the given decimals with a point', () => {
+    expect(formatNumber(79.5, 1)).toBe('79.5');
+    expect(formatNumber(1234.56, 1)).toBe('1,234.6');
+    expect(formatNumber(0.1448, 2)).toBe('0.14');
+    expect(formatNumber(80, 1)).toBe('80');
+  });
+
+  it('never shows minus zero', () => {
+    expect(formatNumber(-0.0001, 2)).toBe('0');
+  });
+});
+
+describe('formatLocalDate', () => {
+  it('writes the date in Spanish without shifting the day', () => {
+    expect(formatLocalDate('2026-10-11')).toBe('11 de octubre de 2026');
+    expect(formatLocalDate('2026-01-01')).toBe('1 de enero de 2026');
   });
 });

@@ -1,14 +1,10 @@
-import { Stack } from 'expo-router';
-import { useTranslation } from 'react-i18next';
+import { Redirect } from 'expo-router';
 
-import { FoodSearch } from '@/features/foods/food-search';
+import { userDb } from '@/db/user-db';
+import { getProfile } from '@/db/user-repository';
 
+/** First run goes to the onboarding; afterwards, to the profile and goals. */
 export default function IndexScreen() {
-  const { t } = useTranslation();
-  return (
-    <>
-      <Stack.Screen options={{ title: t('foodSearch.title') }} />
-      <FoodSearch />
-    </>
-  );
+  // The root layout renders routes only after the migrations, so the read is safe.
+  return <Redirect href={getProfile(userDb) ? '/profile' : '/onboarding'} />;
 }

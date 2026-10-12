@@ -1,3 +1,4 @@
+import { Stack } from 'expo-router';
 import type { ReactNode } from 'react';
 import { KeyboardAvoidingView, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -15,19 +16,44 @@ type Props = {
   children: ReactNode;
   /** Actions at the end; the main one must fit the first screen when it matters (rule 30). */
   footer?: ReactNode;
+  /** A screen that serves another: native header with the back arrow and no title. */
+  withBackHeader?: boolean;
 };
 
 /** A scrolling screen on the ground color, with the 16 dp phone gutter. */
-export function Screen({ title, titleSize = 'hero', subtitle, children, footer }: Props) {
+export function Screen({
+  title,
+  titleSize = 'hero',
+  subtitle,
+  children,
+  footer,
+  withBackHeader,
+}: Props) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   return (
     <KeyboardAvoidingView behavior="height" style={[styles.fill, { backgroundColor: colors.bg }]}>
+      <Stack.Screen
+        options={
+          withBackHeader
+            ? {
+                headerShown: true,
+                title: '',
+                headerShadowVisible: false,
+                headerStyle: { backgroundColor: colors.bg },
+                headerTintColor: colors.text,
+              }
+            : { headerShown: false }
+        }
+      />
       <ScrollView
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={[
           styles.content,
-          { paddingTop: insets.top + space[6], paddingBottom: insets.bottom + space[8] },
+          {
+            paddingTop: (withBackHeader ? 0 : insets.top) + space[6],
+            paddingBottom: insets.bottom + space[8],
+          },
         ]}
       >
         <View style={styles.header}>

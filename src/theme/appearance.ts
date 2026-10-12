@@ -5,6 +5,8 @@ import type { Appearance as AppearancePreference } from '@/db/user-repository';
 
 type AppearanceState = {
   preference: AppearancePreference;
+  /** True once the saved preference was read at startup. */
+  loaded: boolean;
   setPreference: (preference: AppearancePreference) => void;
 };
 
@@ -14,8 +16,9 @@ type AppearanceState = {
  */
 export const useAppearance = create<AppearanceState>((set) => ({
   preference: 'automatic',
+  loaded: false,
   setPreference: (preference) => {
     Appearance.setColorScheme(preference === 'automatic' ? 'unspecified' : preference);
-    set({ preference });
+    set({ preference, loaded: true });
   },
 }));
