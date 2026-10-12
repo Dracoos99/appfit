@@ -70,6 +70,10 @@ Cómo se lee (`pipeline/tafera.py`), sin estimar nada:
 - Un asterisco marca los datos que la edición de 2016 tomó de la de 1985: 111 filas de la tabla I y 106 de la tabla II.
 - La energía impresa en cada fila de la tabla I solo sirve para comprobar que la fila pertenece a su alimento: las kcal por 100 g deben parecerse a las del resto del bloque.
 
+De las tablas a `servings.csv` y `cooking_factors.csv` (`python -m pipeline.tafera_curate`, sin el PDF): cada alimento de TAFERA necesita una decisión en `curated/tafera_map.csv` (su alimento de las TPCA, o ninguno), las notas que distinguen dos filas de una misma unidad se nombran en `tafera_variants.csv` («con cáscara», «jugo colado») y las filas sueltas se excluyen o se mueven en `tafera_rows.csv`. Las porciones usan el peso neto y las filas con asterisco llevan «dato de 1985» en `source` (decidido con el dueño). La etiqueta es la unidad de TAFERA, con el calificador del mapa entre paréntesis y la variante al final: «Unidad (trucha pequeña), filete». El método de un factor lleva el calificador entre paréntesis: «Sancochado (en rodajas)». El comando se detiene si falta una decisión, si un alimento recibiría dos veces la misma etiqueta o el mismo método, o si alguna regla sigue pendiente de aprobación. Conserva las filas de `servings.csv` y `cooking_factors.csv` que no vienen de TAFERA.
+
+Criterios del emparejamiento: el nombre, el estado (crudo o cocido) y la energía por 100 g que imprime TAFERA, que calculó sus valores con las TPCA. Una pieza con hueso o espinas no recibe factor de cocción, porque TAFERA no dice si el peso cocido los incluye.
+
 Hallazgos del PDF que no se corrigen solos: en la página 57 las líneas y los nombres ponen las filas 7-6 y 7-13 en la leche fresca, pero sus kcal por 100 g son las de la leche evaporada y la leche en polvo; el código 11-91 aparece dos veces (el segundo debería ser 11-92); y tres alimentos repiten una unidad sin nota que la distinga (harina de trigo, charqui de llama/alpaca y frijol zarandaja sancochado).
 
 ## 4. Productos envasados
@@ -290,6 +294,10 @@ Archivos de `curated/`. Todos llevan una columna `source` obligatoria, y el pipe
 | `dish_items.csv` | `dish_id`, `ingredient_source_id`, `grams_raw`, `source` | 6 |
 | `cooking_factors.csv` | `source_id`, `method`, `cooked_to_raw_factor`, `source` | 6 |
 | `usda_map.csv` | `source_id`, `fdc_id`, `nutrients`, `source` | 6 |
+| `tafera_table1.csv`, `tafera_table2.csv` | Filas extraídas de TAFERA con su página (las escribe `extract_tafera`) | 6 |
+| `tafera_map.csv` | `table`, `group`, `tafera_food`, `source_id`, `qualifier`, `note`, `source` | 6 |
+| `tafera_variants.csv` | `table`, `tafera_food`, `mark`, `variant`, `source_id`, `note`, `source` | 6 |
+| `tafera_rows.csv` | `page`, `code`, `action` (`skip` o `move`), `source_id`, `note`, `source` | 6 |
 
 Validaciones que el pipeline ejecuta siempre:
 
