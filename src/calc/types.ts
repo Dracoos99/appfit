@@ -47,6 +47,8 @@ export type EnergyBreakdown = {
   bmr: number;
   activityFactor: number;
   tdee: number;
+  /** 'formula': BMR × activity factor; 'adaptive': observed from intake and trend (phase 7). */
+  tdeeSource: 'formula' | 'adaptive';
 };
 
 export type GoalResult =

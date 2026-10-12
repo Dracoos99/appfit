@@ -241,7 +241,15 @@ Los criterios de aceptación de estas fases se definen al llegar a cada una.
 
 ### Fase 7 · Gasto adaptativo
 
-El algoritmo de la sección 10 de `03-motor-calculo.md`, con una pantalla que explica el cálculo y propone el ajuste. Punto de partida para las pruebas: con datos sintéticos se reproduce el ejemplo de 2 630 kcal, y con menos datos de los requeridos la app no propone ningún cambio.
+El algoritmo de la sección 10 de `03-motor-calculo.md`, con una pantalla que explica el cálculo y propone el ajuste.
+
+Criterios de aceptación (acordados con el dueño el 12 de octubre de 2026, con los parámetros de 03 §10 tal cual):
+
+- Con datos sintéticos se reproduce el ejemplo de 2 630 kcal.
+- Con menos datos de los requeridos la app no propone ningún cambio y dice qué falta: menos de 21 días transcurridos, menos del 80 % de días completos o menos de 2 pesajes por semana.
+- El gasto nuevo es `0.7 × anterior + 0.3 × observado`, y su cambio no supera el 10 % del anterior.
+- La app propone el objetivo nuevo con el cálculo explicado; nunca lo cambia sin que la persona lo acepte. Rechazarlo no vuelve a proponerlo durante una semana.
+- El objetivo nuevo conserva el tipo, el ritmo y el modo de macros, y pasa por los mismos límites de seguridad de 03 §6.
 
 ### Fase 8 · Cuentas y sincronización
 

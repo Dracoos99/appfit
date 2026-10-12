@@ -281,3 +281,30 @@ describe('additional safety cases', () => {
     ).toThrow();
   });
 });
+
+describe('a goal over an observed expenditure (phase 7)', () => {
+  const woman = profile('female', 30, 70, 165, 'moderate');
+
+  it('uses the given expenditure instead of the activity factor, and says so', () => {
+    const result = ok(
+      computeGoal(woman, { type: 'maintenance', ratePct: null }, TODAY, { tdee: 2100 }),
+    );
+    expect(result.energy.tdee).toBe(2100);
+    expect(result.energy.tdeeSource).toBe('adaptive');
+    expect(result.targetKcal).toBe(2100);
+    expect(
+      ok(computeGoal(woman, { type: 'maintenance', ratePct: null }, TODAY)).energy.tdeeSource,
+    ).toBe('formula');
+  });
+
+  it('keeps the safety limits over that expenditure', () => {
+    // 1 % of 70 kg per week asks for 770 kcal a day; the cap is 25 % of 1,900.
+    const capped = ok(computeGoal(woman, { type: 'deficit', ratePct: 1 }, TODAY, { tdee: 1900 }));
+    expect(capped.targetKcal).toBeCloseTo(1900 * 0.75, 10);
+    expect(capped.adjustments).toContain('deficit_cap');
+    // The floor of 1,200 kcal still protects her.
+    const floor = ok(computeGoal(woman, { type: 'deficit', ratePct: 1 }, TODAY, { tdee: 1500 }));
+    expect(floor.targetKcal).toBe(1200);
+    expect(floor.adjustments).toContain('calorie_floor');
+  });
+});

@@ -46,6 +46,7 @@ export function computeEnergy(profile: ProfileInput, on: LocalDate): EnergyBreak
     bmr,
     activityFactor,
     tdee: bmr * activityFactor,
+    tdeeSource: 'formula',
   };
 }
 
@@ -59,10 +60,21 @@ function checkRate(goal: GoalInput): void {
 /**
  * Daily calorie target with the safety limits of docs/03 §6, applied in order.
  * A blocked goal is a result with its reason, not an exception. No intermediate rounding.
+ * `options.tdee` is an observed expenditure (docs/03 §10) used instead of the activity
+ * factor; every safety limit still applies over it.
  */
-export function computeGoal(profile: ProfileInput, goal: GoalInput, on: LocalDate): GoalResult {
+export function computeGoal(
+  profile: ProfileInput,
+  goal: GoalInput,
+  on: LocalDate,
+  options: { tdee?: number } = {},
+): GoalResult {
   checkRate(goal);
-  const energy = computeEnergy(profile, on);
+  const formula = computeEnergy(profile, on);
+  const energy =
+    options.tdee === undefined
+      ? formula
+      : { ...formula, tdee: options.tdee, tdeeSource: 'adaptive' as const };
   const { tdee, bmr } = energy;
 
   // Rule 1: under 18 only allows maintenance (the form already rejects these profiles).
