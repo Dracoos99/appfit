@@ -9,7 +9,6 @@ import { Button } from '@/components/button';
 import { IconButton } from '@/components/icon-button';
 import { StarIcon } from '@/components/icons';
 import { Section, Screen } from '@/components/screen';
-import { SegmentedControl } from '@/components/segmented-control';
 import { Panel } from '@/components/surfaces';
 import { SwitchRow } from '@/components/switch-row';
 import { useUndo } from '@/components/undo-bar';
@@ -39,6 +38,7 @@ import { formatNumber } from '@/i18n/format';
 import { space, useTheme } from '@/theme';
 
 import type { FoodDetail } from './food-detail';
+import { CookingMethodPicker } from './cooking-method-picker';
 import { AmountField, FoodFacts, NutrientTable } from './food-parts';
 import { loadFood } from './load-food';
 import { OctagonPanel } from './octagon-panel';
@@ -217,7 +217,7 @@ export function FoodScreen() {
             onChange={(on) => setCookedMethod(on ? food.cookingFactors[0].method : null)}
           />
           {cookedMethod !== null && food.cookingFactors.length > 1 ? (
-            <SegmentedControl
+            <CookingMethodPicker
               accessibilityLabel={t('food.cookingMethod')}
               options={food.cookingFactors.map((f) => ({ value: f.method, label: f.method }))}
               value={cookedMethod}

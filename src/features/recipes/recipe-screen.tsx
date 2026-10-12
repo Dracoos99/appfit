@@ -6,7 +6,6 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Screen, Section } from '@/components/screen';
-import { SegmentedControl } from '@/components/segmented-control';
 import { Panel } from '@/components/surfaces';
 import { TextField } from '@/components/text-field';
 import { useUndo } from '@/components/undo-bar';
@@ -16,6 +15,7 @@ import { appEnv, userDb } from '@/db/user-db';
 import { useDiaryDay } from '@/features/diary/diary-day';
 import type { NutritionValues } from '@/features/diary/nutrition';
 import { dateParam, mealParam } from '@/features/diary/route-params';
+import { CookingMethodPicker } from '@/features/foods/cooking-method-picker';
 import type { FoodDetail } from '@/features/foods/food-detail';
 import { loadFood } from '@/features/foods/load-food';
 import { parseDecimal } from '@/features/profile/profile-form';
@@ -349,7 +349,7 @@ export function RecipeScreen() {
                   </View>
                 </View>
                 {estimating && row.factors.length > 0 ? (
-                  <SegmentedControl
+                  <CookingMethodPicker
                     accessibilityLabel={t('recipe.cookingMethodLabel', {
                       name: row.name ?? t('recipe.missingIngredient'),
                     })}
