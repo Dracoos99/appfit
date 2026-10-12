@@ -28,7 +28,8 @@ const SETTING_DEFAULTS = {
 };
 export type SettingKey = keyof typeof SETTING_DEFAULTS;
 
-function newRecord(env: RecordEnv) {
+/** id, created_at, updated_at and deleted_at of a new row. */
+export function newRecord(env: RecordEnv) {
   const now = utcTimestamp(env.now());
   return { id: env.newId(), createdAt: now, updatedAt: now, deletedAt: null };
 }

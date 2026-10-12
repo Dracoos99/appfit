@@ -84,3 +84,80 @@ export const settings = sqliteTable(
   },
   (table) => [uniqueIndex('settings_key').on(table.key)],
 );
+
+// --- Diary (phase 3) ---
+
+const MEAL = ['breakfast', 'lunch', 'dinner', 'snacks'] as const;
+const ORIGIN = ['catalog', 'off', 'custom', 'quick'] as const;
+/** '100g' and '100ml' copy the food's basis; 'entry' means the values are for the whole entry. */
+const ENTRY_BASIS = ['100g', '100ml', 'entry'] as const;
+const FOOD_BASIS = ['100g', '100ml'] as const;
+
+/** The nutritional columns of foods in catalog.db, per the basis of each row. */
+const nutritionColumns = () => ({
+  energyKcal: real('energy_kcal'),
+  proteinG: real('protein_g'),
+  fatG: real('fat_g'),
+  carbsTotalG: real('carbs_total_g'),
+  carbsAvailG: real('carbs_avail_g'),
+  fiberG: real('fiber_g'),
+  sugarsG: real('sugars_g'),
+  satFatG: real('sat_fat_g'),
+  sodiumMg: real('sodium_mg'),
+});
+
+/**
+ * One logged food. It keeps a copy of the values used, so the history does not change when
+ * the catalog is corrected. A food is referenced by origin + stable key, never by a catalog id.
+ */
+export const diaryEntries = sqliteTable(
+  'diary_entries',
+  {
+    ...syncColumns,
+    date: text('date').notNull(),
+    meal: text('meal', { enum: MEAL }).notNull(),
+    origin: text('origin', { enum: ORIGIN }).notNull(),
+    /** 'tpca:SS155' in the catalog, the barcode in Open Food Facts, the UUID of an own food. */
+    foodKey: text('food_key'),
+    name: text('name').notNull(),
+    brand: text('brand'),
+    groupCode: text('group_code'),
+    quality: text('quality'),
+    basis: text('basis', { enum: ENTRY_BASIS }).notNull(),
+    /** Grams for '100g', milliliters for '100ml', null for 'entry'. */
+    amount: real('amount'),
+    ...nutritionColumns(),
+  },
+  (table) => [index('diary_entries_date').on(table.date)],
+);
+
+/** Foods and products the person adds; empty fields are NULL ("sin dato"). */
+export const customFoods = sqliteTable('custom_foods', {
+  ...syncColumns,
+  name: text('name').notNull(),
+  brand: text('brand'),
+  barcode: text('barcode'),
+  basis: text('basis', { enum: FOOD_BASIS }).notNull(),
+  ...nutritionColumns(),
+});
+
+export const favorites = sqliteTable(
+  'favorites',
+  {
+    ...syncColumns,
+    origin: text('origin', { enum: ORIGIN }).notNull(),
+    foodKey: text('food_key').notNull(),
+  },
+  (table) => [uniqueIndex('favorites_food').on(table.origin, table.foodKey)],
+);
+
+/** "Día completo": the person says the day is fully logged (used by adherence, phase 5). */
+export const dayStatus = sqliteTable(
+  'day_status',
+  {
+    ...syncColumns,
+    date: text('date').notNull(),
+    complete: integer('complete', { mode: 'boolean' }).notNull(),
+  },
+  (table) => [uniqueIndex('day_status_date').on(table.date)],
+);
