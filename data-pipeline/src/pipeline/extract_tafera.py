@@ -20,7 +20,7 @@ from pipeline.tafera import FactorRow, ServingRow, fetch_pdf, read_pdf
 
 TABLE1_COLUMNS = [
     "page", "code", "food", "food_notes", "unit", "unit_notes", "net_g", "net_notes", "kcal",
-    "from_1985",
+    "gross_g", "edible_pct", "from_1985",
 ]
 TABLE2_COLUMNS = ["page", "group", "food", "food_notes", "method", "factor", "from_1985"]
 
@@ -46,7 +46,8 @@ def write_table1(path: Path, rows: list[ServingRow]) -> None:
         TABLE1_COLUMNS,
         [
             [r.page, r.code, r.food, r.food_marks, r.unit, r.unit_marks, _number(r.net_g),
-             r.net_marks, _number(r.kcal), int(r.from_1985)]
+             r.net_marks, _number(r.kcal), _number(r.gross_g), _number(r.edible_pct),
+             int(r.from_1985)]
             for r in rows
         ],
     )

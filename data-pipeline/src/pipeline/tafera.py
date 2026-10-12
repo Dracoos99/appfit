@@ -102,6 +102,9 @@ class ServingRow:
     net_marks: str
     # Energy printed for the measure, only to check that the row belongs to its food.
     kcal: float | None
+    # Gross weight and edible share, when the row has a single one of each ("-": none).
+    gross_g: float | None
+    edible_pct: float | None
     from_1985: bool
 
 
@@ -199,8 +202,8 @@ def _header(words: list[Word], text: str, below: float = 120) -> Word:
 def parse_table1(layout: PageLayout) -> list[ServingRow]:
     words = build_words(layout.chars)
     name_header = _header(words, "ALIMENTO")
-    bruto, neto, energy, protein = (
-        _header(words, h) for h in ("Bruto", "Neto", "Energía", "Proteínas")
+    bruto, neto, energy, protein, edible = (
+        _header(words, h) for h in ("Bruto", "Neto", "Energía", "Proteínas", "comestible")
     )
     column = next(
         r for r in layout.rects
@@ -209,6 +212,8 @@ def parse_table1(layout: PageLayout) -> list[ServingRow]:
     unit_x = (column.x1, bruto.x0 - 4)
     net_x = ((bruto.x1 + neto.x0) / 2, (neto.x1 + energy.x0) / 2)
     kcal_x = (net_x[1], (energy.x1 + protein.x0) / 2)
+    gross_x = (unit_x[1], net_x[0])
+    edible_x = (edible.x0 - 8, float("inf"))
     inside = [w for w in words if column.top - 1 <= w.top <= column.bottom + 1]
 
     separators = sorted(
@@ -235,6 +240,8 @@ def parse_table1(layout: PageLayout) -> list[ServingRow]:
         band = [w for w in inside if top <= (w.top + w.bottom) / 2 < bottom]
         net_g, net_marks = _number([w for w in band if net_x[0] <= w.center < net_x[1]])
         kcal, _kcal_marks = _number([w for w in band if kcal_x[0] <= w.center < kcal_x[1]])
+        gross_g = _single([w for w in band if gross_x[0] <= w.center < gross_x[1]])
+        edible_pct = _single([w for w in band if edible_x[0] <= w.center < edible_x[1]])
         b_top, b_bottom, (food, food_marks, food_star) = next(
             (block for block in blocks if block[0] <= code.top + 3 < block[1]),
             (column.top, column.bottom, ("", "", False)),
@@ -254,6 +261,8 @@ def parse_table1(layout: PageLayout) -> list[ServingRow]:
                 net_g=net_g,
                 net_marks=net_marks,
                 kcal=kcal,
+                gross_g=gross_g,
+                edible_pct=edible_pct,
                 from_1985=food_star or "*" in unit,
             )
         )
@@ -309,6 +318,15 @@ def _nearest_cell(cells: list[tuple[float, float, str, str]], top: float) -> tup
         return "", ""
     _first, _last, text, marks = min(cells, key=distance)
     return text, marks
+
+
+def _single(words: list[Word]) -> float | None:
+    """The number of a cell that holds only one; None for "-", "." or several (d and e)."""
+    numbers = [w for w in words if not w.small and re.match(r"^\d", w.text)]
+    if len(numbers) != 1:
+        return None
+    value, _marks = _number(numbers)
+    return value
 
 
 def _number(words: list[Word]) -> tuple[float | None, str]:

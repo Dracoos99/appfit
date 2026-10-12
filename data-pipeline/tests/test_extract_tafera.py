@@ -51,18 +51,18 @@ def read(path):
 
 def test_writes_table_i_with_page_code_and_notes(tmp_path):
     rows = [
-        ServingRow(13, "1-1", "Arroz blanco corriente", "", "Taza de acero al ras", "", 203.8, "", 731.0, False),
-        ServingRow(30, "3-6", "Ciruela peruana", "", "Unidad pequeña", "", 8.2, "ε", None, True),
+        ServingRow(13, "1-1", "Arroz blanco corriente", "", "Taza de acero al ras", "", 203.8, "", 731.0, None, 100.0, False),
+        ServingRow(30, "3-6", "Ciruela peruana", "", "Unidad pequeña", "", 8.2, "ε", None, 11.5, 71.0, True),
     ]
     path = tmp_path / "tafera_table1.csv"
     write_table1(path, rows)
     assert read(path) == [
         {"page": "13", "code": "1-1", "food": "Arroz blanco corriente", "food_notes": "",
          "unit": "Taza de acero al ras", "unit_notes": "", "net_g": "203.8", "net_notes": "",
-         "kcal": "731", "from_1985": "0"},
+         "kcal": "731", "gross_g": "", "edible_pct": "100", "from_1985": "0"},
         {"page": "30", "code": "3-6", "food": "Ciruela peruana", "food_notes": "",
          "unit": "Unidad pequeña", "unit_notes": "", "net_g": "8.2", "net_notes": "ε",
-         "kcal": "", "from_1985": "1"},
+         "kcal": "", "gross_g": "11.5", "edible_pct": "71", "from_1985": "1"},
     ]
 
 

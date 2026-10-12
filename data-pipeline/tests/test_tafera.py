@@ -59,6 +59,7 @@ TABLE1_HEADER = (
     + text("Neto", 224, 94)
     + text("Energía", 249, 94)
     + text("Proteínas", 276.6, 94)
+    + text("comestible", 544.3, 94.7)
 )
 FOOD_COLUMN = Box(75.6, 113.5, 108.0, 380.0)
 
@@ -69,10 +70,16 @@ def table1_page(chars: list[Char], separators: tuple[float, ...] = (), page: int
 
 
 def row(
-    code: str, top: float, unit: str | None, net: str, bruto: str = "-", kcal: str = "10"
+    code: str,
+    top: float,
+    unit: str | None,
+    net: str,
+    bruto: str = "-",
+    kcal: str = "10",
+    edible: str = "100",
 ) -> list[Char]:
     chars = text(code, 61.9, top) + text(bruto, 198.4, top) + text(net, 221.5, top)
-    chars += text(kcal, 253.6, top)
+    chars += text(kcal, 253.6, top) + text(edible, 553.2, top)
     if unit is not None:
         chars += text(unit, 127.3, top)
     return chars
@@ -318,4 +325,24 @@ def test_a_small_asterisk_is_also_data_from_1985_and_spaces_are_tidied():
     assert [(r.food, r.food_marks, r.from_1985) for r in rows] == [
         ("Pan serrano (cebada)", "", False),
         ("Mayonesa", "π", True),
+    ]
+
+
+def test_reads_the_gross_weight_and_the_edible_share_when_the_row_has_one_of_each():
+    chars = (
+        text("Papa", 88, 140)
+        + row("12-52", 112.3, "Unidad mediana", "197,7", bruto="230,0", edible="86")
+        + row("12-50", 126.5, "Taza de acero llena de cubitos", "166,6")
+        # Pollo: two gross weights and shares, with and without skin (d, e), one above the other.
+        + row("6-77", 140.7, "Unidad pequeña", "12,3", bruto="", edible="")
+        + text("43,2", 194.0, 137.0)
+        + text("37,9", 194.0, 144.0)
+        + text("29", 553.2, 137.0)
+        + text("33", 553.2, 144.0)
+    )
+    rows = parse_table1(table1_page(chars))
+    assert [(r.code, r.gross_g, r.edible_pct) for r in rows] == [
+        ("12-52", 230.0, 86.0),
+        ("12-50", None, 100.0),
+        ("6-77", None, None),
     ]
