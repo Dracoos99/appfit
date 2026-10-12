@@ -75,3 +75,32 @@ export function estimateCookedGrams(
   }
   return { grams, unchanged };
 }
+
+export type RecipeCookedEstimate =
+  { kind: 'pending' } | { kind: 'ml' } | { kind: 'estimated'; grams: number; unchanged: number[] };
+
+/**
+ * What the recipe screen shows while estimating: nothing until every amount is typed and
+ * every ingredient is still in its database, the reason when an ingredient is in ml, or
+ * the estimate.
+ */
+export function recipeCookedEstimate(
+  rows: readonly {
+    amount: number | null;
+    food: { basis: '100g' | '100ml' } | null;
+    factor: number | null;
+  }[],
+): RecipeCookedEstimate {
+  if (rows.length === 0 || rows.some((row) => row.amount === null || row.food === null)) {
+    return { kind: 'pending' };
+  }
+  if (rows.some((row) => row.food?.basis === '100ml')) return { kind: 'ml' };
+  const estimate = estimateCookedGrams(
+    rows.map((row) => ({
+      amount: row.amount as number,
+      basis: '100g' as const,
+      factor: row.factor,
+    })),
+  );
+  return estimate === null ? { kind: 'pending' } : { kind: 'estimated', ...estimate };
+}

@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { Screen, Section } from '@/components/screen';
+import { SegmentedControl } from '@/components/segmented-control';
 import { Panel } from '@/components/surfaces';
 import { TextField } from '@/components/text-field';
 import { useUndo } from '@/components/undo-bar';
@@ -15,13 +16,14 @@ import { appEnv, userDb } from '@/db/user-db';
 import { useDiaryDay } from '@/features/diary/diary-day';
 import type { NutritionValues } from '@/features/diary/nutrition';
 import { dateParam, mealParam } from '@/features/diary/route-params';
+import type { FoodDetail } from '@/features/foods/food-detail';
 import { loadFood } from '@/features/foods/load-food';
 import { parseDecimal } from '@/features/profile/profile-form';
 import { formatKcal, formatNumber } from '@/i18n/format';
 import { space, useTheme } from '@/theme';
 
 import { useIngredientPick } from './ingredient-store';
-import { recipeServingGrams, recipeValues } from './recipe-calc';
+import { recipeCookedEstimate, recipeServingGrams, recipeValues } from './recipe-calc';
 import { recipeFormSchema } from './recipe-form';
 
 type Row = {
@@ -31,7 +33,14 @@ type Row = {
   name: string | null;
   food: { basis: '100g' | '100ml'; values: NutritionValues } | null;
   amount: string;
+  /** TAFERA table II for this food; empty without factors or with an older catalog.db. */
+  factors: FoodDetail['cookingFactors'];
+  /** Cooking method chosen for the estimate; NO_FACTOR counts the raw weight unchanged. */
+  method: string;
 };
+
+// Not stored in user.db: the estimate only fills the cooked weight (F6-11).
+const NO_FACTOR = '';
 
 const positive = (text: string) => {
   const value = parseDecimal(text);
@@ -62,6 +71,8 @@ export function RecipeScreen() {
   const [cooked, setCooked] = useState('');
   const [rows, setRows] = useState<Row[]>([]);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  // While on, the cooked weight is the estimate from the factors; typing it turns it off.
+  const [estimating, setEstimating] = useState(false);
   const [loading, setLoading] = useState(editingId !== undefined);
 
   // Editing: the recipe and the current values of its ingredients.
@@ -86,6 +97,8 @@ export function RecipeScreen() {
           name: foods[i]?.name ?? null,
           food: foods[i] ? { basis: foods[i].basis, values: foods[i].values } : null,
           amount: String(item.amount),
+          factors: foods[i]?.cookingFactors ?? [],
+          method: NO_FACTOR,
         })),
       );
       setLoading(false);
@@ -109,6 +122,8 @@ export function RecipeScreen() {
           name: food.name,
           food: { basis: food.basis, values: food.values },
           amount: '',
+          factors: food.cookingFactors,
+          method: NO_FACTOR,
         },
       ]);
       setErrors((current) => ({ ...current, ingredients: '' }));
@@ -118,7 +133,22 @@ export function RecipeScreen() {
   if (loading) return null;
 
   const errorText = (key?: string) => (key ? t(key as 'recipe.nameError') : undefined);
-  const cookedGrams = positive(cooked);
+  const estimate = estimating
+    ? recipeCookedEstimate(
+        rows.map((row) => ({
+          amount: positive(row.amount),
+          food: row.food,
+          factor: row.factors.find((f) => f.method === row.method)?.factor ?? null,
+        })),
+      )
+    : null;
+  // The estimate keeps its decimals for the values; the field shows it rounded.
+  const cookedText = estimating
+    ? estimate?.kind === 'estimated'
+      ? String(estimate.grams)
+      : ''
+    : cooked;
+  const cookedGrams = positive(cookedText);
   const servingCount = /^\d+$/.test(servings.trim()) ? Number(servings.trim()) : null;
   const complete =
     rows.length > 0 && cookedGrams !== null && rows.every((row) => positive(row.amount) !== null);
@@ -134,6 +164,10 @@ export function RecipeScreen() {
     setErrors((current) => ({ ...current, [`ingredients.${index}`]: '' }));
   }
 
+  function setMethod(index: number, method: string) {
+    setRows((current) => current.map((row, i) => (i === index ? { ...row, method } : row)));
+  }
+
   function removeRow(index: number) {
     setRows((current) => current.filter((_, i) => i !== index));
     setErrors({});
@@ -143,7 +177,7 @@ export function RecipeScreen() {
     const result = recipeFormSchema.safeParse({
       name,
       servings,
-      finalCookedGrams: cooked,
+      finalCookedGrams: cookedText,
       ingredients: rows.map(({ origin, foodKey, amount }) => ({ origin, foodKey, amount })),
     });
     if (!result.success) {
@@ -213,8 +247,15 @@ export function RecipeScreen() {
           <TextField
             label={t('recipe.cooked')}
             unit="g"
-            value={cooked}
+            value={
+              estimating
+                ? estimate?.kind === 'estimated'
+                  ? String(Math.round(estimate.grams))
+                  : ''
+                : cooked
+            }
             onChangeText={(value) => {
+              setEstimating(false);
               setCooked(value);
               setErrors((current) => ({ ...current, finalCookedGrams: '' }));
             }}
@@ -223,9 +264,53 @@ export function RecipeScreen() {
           />
         </View>
       </View>
-      <AppText variant="footnote" tone="muted">
-        {t('recipe.cookedHint')}
-      </AppText>
+      {estimating ? (
+        <>
+          <AppText variant="footnote" tone="muted">
+            {estimate?.kind === 'estimated'
+              ? t('recipe.estimated')
+              : estimate?.kind === 'ml'
+                ? t('recipe.estimateMl')
+                : t('recipe.estimatePending')}
+          </AppText>
+          {rows.some((row) => row.factors.length > 0) ? (
+            <AppText variant="footnote" tone="muted">
+              {t('recipe.estimateChoose')}
+            </AppText>
+          ) : null}
+          {estimate?.kind === 'estimated' && estimate.unchanged.length > 0 ? (
+            <AppText variant="footnote" tone="muted">
+              {t('recipe.estimateUnchanged', {
+                names: estimate.unchanged
+                  .map((i) => rows[i].name ?? t('recipe.missingIngredient'))
+                  .join(', '),
+              })}
+            </AppText>
+          ) : null}
+          <Button
+            variant="ghost"
+            label={t('recipe.estimateStop')}
+            onPress={() => {
+              setEstimating(false);
+              setCooked(cookedGrams === null ? '' : String(Math.round(cookedGrams)));
+            }}
+          />
+        </>
+      ) : (
+        <>
+          <AppText variant="footnote" tone="muted">
+            {t('recipe.cookedHint')}
+          </AppText>
+          <Button
+            variant="secondary"
+            label={t('recipe.estimate')}
+            onPress={() => {
+              setEstimating(true);
+              setErrors((current) => ({ ...current, finalCookedGrams: '' }));
+            }}
+          />
+        </>
+      )}
 
       <Section title={t('recipe.ingredients')}>
         {rows.length > 0 ? (
@@ -263,6 +348,19 @@ export function RecipeScreen() {
                     />
                   </View>
                 </View>
+                {estimating && row.factors.length > 0 ? (
+                  <SegmentedControl
+                    accessibilityLabel={t('recipe.cookingMethodLabel', {
+                      name: row.name ?? t('recipe.missingIngredient'),
+                    })}
+                    options={[
+                      { value: NO_FACTOR, label: t('recipe.noFactor') },
+                      ...row.factors.map((f) => ({ value: f.method, label: f.method })),
+                    ]}
+                    value={row.method}
+                    onChange={(method) => setMethod(index, method)}
+                  />
+                ) : null}
               </View>
             ))}
           </Panel>

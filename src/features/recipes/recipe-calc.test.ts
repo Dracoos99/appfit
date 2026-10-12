@@ -1,6 +1,11 @@
 import { NUTRIENT_KEYS, type NutritionValues } from '@/features/diary/nutrition';
 
-import { estimateCookedGrams, recipeServingGrams, recipeValues } from './recipe-calc';
+import {
+  estimateCookedGrams,
+  recipeCookedEstimate,
+  recipeServingGrams,
+  recipeValues,
+} from './recipe-calc';
 
 const values = (overrides: Partial<NutritionValues>): NutritionValues => ({
   ...(Object.fromEntries(NUTRIENT_KEYS.map((k) => [k, 0])) as NutritionValues),
@@ -109,5 +114,37 @@ describe('estimateCookedGrams', () => {
     expect(estimateCookedGrams([])).toBeNull();
     expect(estimateCookedGrams([{ amount: 0, basis: '100g', factor: null }])).toBeNull();
     expect(estimateCookedGrams([{ amount: 100, basis: '100g', factor: 0 }])).toBeNull();
+  });
+});
+
+describe('recipeCookedEstimate', () => {
+  const g = { basis: '100g' as const };
+
+  it('waits for every amount and for ingredients still in their database', () => {
+    expect(recipeCookedEstimate([])).toEqual({ kind: 'pending' });
+    expect(recipeCookedEstimate([{ amount: null, food: g, factor: null }])).toEqual({
+      kind: 'pending',
+    });
+    expect(recipeCookedEstimate([{ amount: 100, food: null, factor: null }])).toEqual({
+      kind: 'pending',
+    });
+  });
+
+  it('says why there is no estimate with an ingredient in ml', () => {
+    expect(
+      recipeCookedEstimate([
+        { amount: 100, food: g, factor: 0.5 },
+        { amount: 200, food: { basis: '100ml' }, factor: null },
+      ]),
+    ).toEqual({ kind: 'ml' });
+  });
+
+  it('estimates from the chosen factors', () => {
+    expect(
+      recipeCookedEstimate([
+        { amount: 100, food: g, factor: 0.5 },
+        { amount: 10, food: g, factor: null },
+      ]),
+    ).toEqual({ kind: 'estimated', grams: 210, unchanged: [1] });
   });
 });
