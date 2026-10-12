@@ -42,11 +42,16 @@ def test_catalog_has_every_food_and_dish():
                 "SELECT quality, count(*) FROM foods WHERE kind = 'dish' AND source = 'tpca' GROUP BY quality"
             )
         )
-        # Standard recipes (phase 6): four CENAN dishes, each with a steel and a porcelain cup.
+        # Standard recipes (phase 6): ten CENAN dishes. The nine served with rice have a steel
+        # and a porcelain cup, and only the base one (steel) is a dish of its own.
         recipes = conn.execute("SELECT count(*) FROM foods WHERE quality = 'recipe'").fetchone()[0]
+        bases = conn.execute(
+            "SELECT count(*) FROM foods WHERE quality = 'recipe' "
+            "AND json_extract(provenance, '$.variant_of') IS NULL"
+        ).fetchone()[0]
     assert counts == {"generic": EXPECTED_FOOD_ROWS, "dish": EXPECTED_DISHES}
     assert qualities == {"menu_estimate": 515, "table": 52}
-    assert recipes == 8
+    assert (recipes, bases) == (19, 10)
 
 
 def test_catalog_search_finds_accented_names():

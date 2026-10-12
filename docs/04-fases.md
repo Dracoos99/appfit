@@ -235,11 +235,11 @@ Criterios de aceptación:
 - Un plato con receta estándar aparece antes que su estimado de menú en la búsqueda.
 - Cada valor completado desde USDA aparece en `provenance`.
 
-Notas de la implementación (12 de octubre de 2026): recetas propias y porciones personales (F6-1 a F6-7); TAFERA extraída del PDF del repositorio del INS, con 951 porciones y 163 factores aprobados por el dueño; estimación del peso cocido (F6-11); recetas estándar del CENAN convertidas con TAFERA, con dos tazas (F6-12). De las diez recetas aprobadas entran cuatro (lomo saltado, seco de res con frijol panamito, quinua guisada con tacu tacu y lenteja con pollo mechado): el arroz con pollo, el tallarín verde y el cebiche tienen ingredientes que TAFERA no permite convertir, y el ají de gallina, la causa limeña y la papa a la huancaína no están en los recetarios del CENAN.
+Notas de la implementación (12 de octubre de 2026): recetas propias y porciones personales (F6-1 a F6-7); TAFERA extraída del PDF del repositorio del INS, con 951 porciones y 163 factores aprobados por el dueño; estimación del peso cocido (F6-11); recetas estándar del CENAN convertidas con TAFERA, con dos tazas (F6-12). De los diez platos de la lista inicial entran cuatro (lomo saltado, seco de res con frijol panamito, quinua guisada con tacu tacu y lenteja con pollo mechado): el arroz con pollo, el tallarín verde y el cebiche tienen ingredientes que TAFERA no permite convertir, y el ají de gallina, la causa limeña y la papa a la huancaína no están en los recetarios del CENAN. Para llegar a diez, el dueño aprobó seis platos del CENAN que sí se convierten: chanfainita (Arequipa), arroz a la jardinera con pejerrey (Áncash), picante de pota (Junín), saltado de jurel (Lambayeque), tallarín con corazón de pollo (Ica) y saltado de hígado de pollo con frijol guisado (Piura). Son 19 recetas en el catálogo: nueve platos con dos tazas y el tallarín, que no lleva arroz.
 
 Cómo se cubren los criterios: `recipe-calc.test.ts` y `test_standard_recipes.py` comparan con el cálculo manual; `test_curated.py`, `test_tafera_curate.py` y `test_dish_measures.py` fallan sin fuente; `catalog-repository.test.ts` y `test_catalog_db.py` ponen la receta antes de su estimado.
 
-**Estado**: falta el completado desde USDA (`fdc.nal.usda.gov` no respondió desde la nube el 12 de octubre), completar las diez recetas con otras fuentes y las pruebas en el teléfono. No se crea la etiqueta `fase-6` todavía.
+**Estado**: falta el completado desde USDA (`fdc.nal.usda.gov` no respondió desde la nube el 12 de octubre) y las pruebas en el teléfono. Las diez recetas estándar están completas. No se crea la etiqueta `fase-6` todavía.
 
 ## Fases 7 a 10
 
