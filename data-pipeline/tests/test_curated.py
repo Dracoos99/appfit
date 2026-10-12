@@ -152,6 +152,8 @@ def test_loads_the_usda_map(tmp_path):
         ("C70,173944,energy_kcal,ok", "energy_kcal"),
         ("C70,173944,,ok", "nutrients"),
         ("C70,173944,sugars_g,", "source"),
+        # The owner approves the map food by food: a proposal not yet approved stops the build.
+        ('C70,173944,sugars_g,"Propuesta de Claude Code, pendiente de aprobación"', "pending"),
     ],
 )
 def test_rejects_bad_usda_rows(tmp_path, row, match):

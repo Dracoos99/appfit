@@ -175,6 +175,8 @@ def load_usda_map(path: Path, known_ids: set[str]) -> list[UsdaMapping]:
     seen = set()
     for line, row in _read_rows(path, ["source_id", "fdc_id", "nutrients", "source"], known_ids):
         where = f"{path.name} line {line}"
+        if "pendiente" in row["source"].lower():
+            raise ValueError(f"{where}: pending approval ({row['source']})")
         if not row["fdc_id"].isdigit():
             raise ValueError(f"{where}: fdc_id {row['fdc_id']!r} is not a FoodData Central id")
         nutrients = tuple(n.strip() for n in row["nutrients"].split(";") if n.strip())

@@ -14,9 +14,10 @@ from pipeline.records import Food
 
 USDA_SOURCE = "USDA FoodData Central, SR Legacy"
 # Nutrient names in SR Legacy's nutrient.csv, all in grams per 100 g. Chosen by name, so a
-# change of numbering between releases cannot pick another nutrient.
+# change of numbering between releases cannot pick another nutrient. SR Legacy calls total
+# sugars «Sugars, Total» (the API's «Sugars, total including NLEA»).
 SR_LEGACY_NAMES = {
-    "Sugars, total including NLEA": "sugars_g",
+    "Sugars, Total": "sugars_g",
     "Fatty acids, total saturated": "sat_fat_g",
     "Fiber, total dietary": "fiber_g",
 }

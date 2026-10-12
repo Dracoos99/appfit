@@ -132,7 +132,7 @@ La app puede calcular las advertencias de la Ley 30021 cuando el producto tiene 
 - Para alimentos genéricos el conjunto útil es **SR Legacy**, de cobertura amplia y congelado desde 2018. Pesa pocos megabytes en CSV.
 - Uso en este proyecto: completar azúcares, grasa saturada y fibra cuando las TPCA no los traen. Nunca reemplaza las calorías ni los macronutrientes de un alimento que sí está en las TPCA, y no aporta alimentos nuevos al catálogo.
 - El emparejamiento entre un alimento peruano y uno de USDA se hace con una tabla revisada a mano (`curated/usda_map.csv`), no de forma automática por nombre. Cada valor completado así queda anotado en `provenance`.
-- Se hace en la fase 6 (decisión F6-10): `pipeline/usda.py` elige los nutrientes por su nombre en `nutrient.csv` ("Sugars, total including NLEA", "Fatty acids, total saturated", "Fiber, total dietary") y `fetch_usda.py` descarga SR Legacy a `raw/usda/` solo si el mapa tiene filas.
+- Se hace en la fase 6 (decisión F6-10): `pipeline/usda.py` elige los nutrientes por su nombre en `nutrient.csv` ("Sugars, Total", "Fatty acids, total saturated", "Fiber, total dietary", tal como los nombra la descarga de abril de 2018) y `fetch_usda.py` descarga SR Legacy a `raw/usda/` solo si el mapa tiene filas.
 
 ## 6. Fuentes descartadas
 

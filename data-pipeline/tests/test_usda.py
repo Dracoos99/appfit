@@ -6,12 +6,15 @@ from pipeline.curated import UsdaMapping
 from pipeline.records import Food
 from pipeline.usda import apply_usda, read_sr_legacy
 
+# Rows as printed in nutrient.csv of the SR Legacy download (April 2018). Total sugars are
+# «Sugars, Total»; «Sugars, Total NLEA» is another nutrient, which SR Legacy foods do not use.
 NUTRIENT_CSV = (
     '"id","name","unit_name","nutrient_nbr","rank"\n'
-    '"1003","Protein","G","203","600"\n'
-    '"1079","Fiber, total dietary","G","291","1200"\n'
-    '"1258","Fatty acids, total saturated","G","606","9700"\n'
-    '"2000","Sugars, total including NLEA","G","269","1510"\n'
+    '"1003","Protein","G","203","600.0"\n'
+    '"1063","Sugars, Total NLEA","G","269.3","1500.0"\n'
+    '"1079","Fiber, total dietary","G","291","1200.0"\n'
+    '"1258","Fatty acids, total saturated","G","606","9700.0"\n'
+    '"2000","Sugars, Total","G","269","1510.0"\n'
 )
 FOOD_NUTRIENT_CSV = (
     '"id","fdc_id","nutrient_id","amount","data_points","derivation_id","min","max",'
