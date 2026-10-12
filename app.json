@@ -20,6 +20,13 @@
       "expo-router",
       "expo-sqlite",
       [
+        "expo-camera",
+        {
+          "cameraPermission": "AppFit usa la cámara para leer el código de barras de los productos.",
+          "recordAudioAndroid": false
+        }
+      ],
+      [
         "expo-splash-screen",
         {
           "backgroundColor": "#208AEF",
