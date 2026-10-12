@@ -497,5 +497,12 @@
     "save": "Guardar peso",
     "saved": "Se guardó {{weight}} kg.",
     "futureError": "Elige hoy o un día anterior."
+  },
+  "water": {
+    "title": "Agua",
+    "ofGoal": "{{total}} de {{goal}} ml",
+    "reached": "Llegaste a tu meta de agua.",
+    "add": "+{{ml}} ml",
+    "added": "Se agregaron {{ml}} ml de agua."
   }
 }

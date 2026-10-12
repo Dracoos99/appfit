@@ -164,13 +164,25 @@ export function addGoal(db: UserDb, env: RecordEnv, goal: GoalData): void {
     .run();
 }
 
-export function getSetting<K extends SettingKey>(db: UserDb, key: K): (typeof SETTING_DEFAULTS)[K] {
-  const row = db
+/** One setting's row, to watch it with useLiveQuery; read the value with settingValue. */
+export function settingQuery(db: UserDb, key: SettingKey) {
+  return db
     .select({ value: settings.value })
     .from(settings)
     .where(and(eq(settings.key, key), isNull(settings.deletedAt)))
-    .get();
+    .limit(1);
+}
+
+/** The value of a row from settingQuery, or the default when there is none. */
+export function settingValue<K extends SettingKey>(
+  key: K,
+  row: { value: string } | undefined,
+): (typeof SETTING_DEFAULTS)[K] {
   return row === undefined ? SETTING_DEFAULTS[key] : JSON.parse(row.value);
+}
+
+export function getSetting<K extends SettingKey>(db: UserDb, key: K): (typeof SETTING_DEFAULTS)[K] {
+  return settingValue(key, settingQuery(db, key).get());
 }
 
 export function setSetting<K extends SettingKey>(

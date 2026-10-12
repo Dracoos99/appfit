@@ -19,8 +19,9 @@ import {
 } from '@/db/diary-repository';
 import { localDate } from '@/db/time';
 import { appEnv, userDb } from '@/db/user-db';
-import { goalsQuery } from '@/db/user-repository';
-import { capitalize, formatDayName } from '@/i18n/format';
+import { goalsQuery, settingQuery, settingValue } from '@/db/user-repository';
+import { addWater, dayWaterQuery, removeWater } from '@/db/water-repository';
+import { capitalize, formatDayName, formatNumber } from '@/i18n/format';
 import { useTheme } from '@/theme';
 
 import { addDays, dayKind } from './dates';
@@ -28,6 +29,7 @@ import { goalForDay } from './day-goal';
 import { DaySummary } from './day-summary';
 import { useDiaryDay } from './diary-day';
 import { MealSection } from './meal-section';
+import { WaterPanel } from './water-panel';
 
 /** "Hoy": the chosen day's totals against the goal and its four meals. */
 export function TodayScreen() {
@@ -45,6 +47,8 @@ export function TodayScreen() {
   const previousEntries = useLiveQuery(dayEntriesQuery(userDb, previousDate), [previousDate]);
   const status = useLiveQuery(dayStatusQuery(userDb, date), [date]);
   const goals = useLiveQuery(goalsQuery(userDb));
+  const water = useLiveQuery(dayWaterQuery(userDb, date), [date]);
+  const waterGoal = useLiveQuery(settingQuery(userDb, 'water_goal_ml'));
 
   if (goals.updatedAt === undefined || entries.updatedAt === undefined) {
     return null;
@@ -56,6 +60,11 @@ export function TodayScreen() {
   const kind = dayKind(date, today);
   const dayName = capitalize(formatDayName(date));
   const isEmpty = entries.data.length === 0;
+
+  function drink(ml: number) {
+    const id = addWater(userDb, appEnv, date, ml);
+    showUndo(t('water.added', { ml: formatNumber(ml) }), () => removeWater(userDb, appEnv, id));
+  }
 
   function copyPreviousDay() {
     const ids = copyDay(userDb, appEnv, previousDate, date);
@@ -108,6 +117,12 @@ export function TodayScreen() {
           onCopy={() => router.push({ pathname: '/copy', params: { date, meal } })}
         />
       ))}
+
+      <WaterPanel
+        totalMl={Number(water.data[0]?.total ?? 0)}
+        goalMl={settingValue('water_goal_ml', waterGoal.data[0])}
+        onAdd={drink}
+      />
 
       <Panel>
         <SwitchRow

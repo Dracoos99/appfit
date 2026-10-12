@@ -6,7 +6,7 @@ Este archivo existe para continuar el trabajo en una sesión de Claude Code en l
 
 - Fases 0 a 4 cerradas con etiqueta. Las fases 3 y 4 se cerraron sin las pruebas en el teléfono, por decisión del dueño; sus pasos están en `desarrollo.md`.
 - Fase 4: decisiones F4-1 a F4-11 en `docs/01-decisiones.md`.
-- Siguiente: paso 14 (agua en Hoy).
+- Siguiente: paso 15 (Ajustes: recordatorios, meta de agua, respaldo, restauración y CSV).
 - Las decisiones F5-1 a F5-3 ya están en `docs/01-decisiones.md`.
 
 ## Contexto que no está en el repo
@@ -249,7 +249,7 @@ En `src/features/progress/`:
 11. ✅ Migración `0003` (agua) y quitar pesos.
 12. ✅ Gráficos.
 13. ✅ Pestaña Progreso y `/weight`.
-14. Agua en Hoy.
+14. ✅ Agua en Hoy.
 15. Ajustes: recordatorios, meta de agua, respaldo, restauración y CSV.
 16. Documentos y etiqueta `fase-5`.
 
