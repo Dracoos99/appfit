@@ -277,6 +277,8 @@ Health Connect (peso, nutrición, hidratación y calorías activas), widget de c
 
 Ayuno intermitente, plan de comidas con lista de compras, importar recetas desde una URL, fotos de progreso y medidas corporales, micronutrientes, rachas, modo familiar y precios de productos por supermercado.
 
+Agrupar o plegar las porciones de un alimento cuando son muchas: con TAFERA, «Pollo, carne pulpa» trae 37 (una por pieza y tamaño) y el detalle las muestra todas como botones.
+
 - Editar las comidas del día (decisión A6) desde la pantalla Ajustes, que aún no tiene fase. En la fase 3 son cuatro fijas (F3-6).
 - Copiar una comida a otra comida distinta (el almuerzo de ayer como cena de hoy). En la fase 3 se copia a la misma comida (F3-13).
 - Probar la `TabBar` con vidrio en Android; en la fase 3 se usa la versión sólida (F3-4).
