@@ -300,7 +300,10 @@
     "saveChanges": "Guardar cambios",
     "remove": "Quitar del diario",
     "meal": "Comida",
-    "copiedValues": "Valores guardados al registrarlo; no cambian si se corrige el catálogo."
+    "copiedValues": "Valores guardados al registrarlo; no cambian si se corrige el catálogo.",
+    "labelServing": "Porción de la etiqueta",
+    "linkedValues": "Valores de «{{name}}» ({{quality}}): el envase no trae tabla nutricional.",
+    "linkedMissing": "El alimento enlazado ya no está en el catálogo, así que este producto no tiene valores."
   },
   "nutrients": {
     "energyKcal": "Energía",
@@ -341,7 +344,25 @@
     "servingError": "Escribe el tamaño de la porción, mayor que cero.",
     "barcodeError": "Revisa el código: debe tener 8, 12 o 13 dígitos y el último no coincide.",
     "barcodeTakenError": "Ya tienes otro producto con este código.",
-    "linkError": "Elige el alimento que se parece a este producto."
+    "linkError": "Elige el alimento que se parece a este producto.",
+    "titleProduct": "Producto desde la etiqueta",
+    "barcode": "Código de barras (opcional)",
+    "barcodeHint": "Los números debajo de las barras. Así lo encuentras después al escanearlo.",
+    "noLabel": "El envase no trae la tabla nutricional",
+    "noLabelHint": "Usa los valores de un alimento parecido de las tablas del INS.",
+    "linkedTitle": "Alimento parecido",
+    "linkedNote": "El producto usará los valores de este alimento.",
+    "chooseLinked": "Elegir alimento parecido",
+    "changeLinked": "Cambiar alimento parecido",
+    "perServing": "Porción",
+    "servingUnit": "La porción se mide en",
+    "servingGrams": "Gramos",
+    "servingMl": "Mililitros",
+    "servingSize": "Tamaño de la porción",
+    "servingOptional": "Porción de la etiqueta (opcional)",
+    "servingHint": "Aparecerá como atajo al registrarlo.",
+    "perServingTitle": "Por porción",
+    "perServingNote": "AppFit guarda los valores por 100 g o 100 ml, calculados desde la porción."
   },
   "copy": {
     "title": "Copiar a {{meal}}",
@@ -373,5 +394,30 @@
     "createFromLabel": "Crear producto desde la etiqueta",
     "scanAnother": "Escanear otro código",
     "useCamera": "Usar la cámara"
+  },
+  "octagons": {
+    "title": "Advertencias",
+    "highIn": "ALTO EN",
+    "legend_sodium": "SODIO",
+    "legend_sugars": "AZÚCAR",
+    "legend_satFat": "GRASAS SATURADAS",
+    "high_sodium": "Alto en sodio",
+    "high_sugars": "Alto en azúcar",
+    "high_satFat": "Alto en grasas saturadas",
+    "name_sodium": "sodio",
+    "name_sugars": "azúcar",
+    "name_satFat": "grasas saturadas",
+    "and": "y",
+    "avoid": "EVITAR SU CONSUMO EXCESIVO",
+    "none": "No supera ningún límite de la ley de octógonos.",
+    "missing": "Sin datos para calcular: {{nutrients}}.",
+    "calculated": "Calculado por AppFit con los datos de la etiqueta.",
+    "toPrepare": "Sin octógonos calculados: es un producto para preparar, y la norma lo evalúa ya preparado."
+  },
+  "linkFood": {
+    "title": "Alimento parecido",
+    "placeholder": "Busca en las tablas del INS",
+    "hint": "Elige el alimento que más se parezca al producto.",
+    "noResults": "Sin resultados para «{{query}}». Prueba con otra palabra."
   }
 }

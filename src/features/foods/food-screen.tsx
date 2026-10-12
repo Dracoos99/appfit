@@ -6,7 +6,7 @@ import { View } from 'react-native';
 import { Button } from '@/components/button';
 import { IconButton } from '@/components/icon-button';
 import { StarIcon } from '@/components/icons';
-import { Screen } from '@/components/screen';
+import { Section, Screen } from '@/components/screen';
 import { useUndo } from '@/components/undo-bar';
 import { useCatalogDb, useOffDb } from '@/db/bundled-databases-provider';
 import {
@@ -30,6 +30,7 @@ import { useTheme } from '@/theme';
 import type { FoodDetail } from './food-detail';
 import { AmountField, FoodFacts, NutrientTable } from './food-parts';
 import { loadFood } from './load-food';
+import { OctagonPanel } from './octagon-panel';
 
 type Loaded = { status: 'loading' } | { status: 'missing' } | { status: 'ready'; food: FoodDetail };
 
@@ -75,6 +76,7 @@ export function FoodScreen() {
       const amount = initialAmount({
         lastAmount: lastAmount(userDb, ref),
         defaultServingGrams: food.servings.find((serving) => serving.isDefault)?.grams ?? null,
+        labelServing: food.servingAmount,
       });
       setText(String(amount));
       setLoaded({ status: 'ready', food });
@@ -96,6 +98,16 @@ export function FoodScreen() {
   }
 
   const { food } = loaded;
+  // The serving on the label of an own product is one more shortcut (in g or ml).
+  const servings =
+    food.servingAmount === null
+      ? food.servings
+      : [
+          ...food.servings,
+          { label: t('food.labelServing'), grams: food.servingAmount, isDefault: false },
+        ];
+  // Octagons need label values: Open Food Facts and own products with their own values.
+  const showOctagons = food.origin === 'off' || (food.origin === 'custom' && food.linked === null);
   const parsed = parseDecimal(text);
   const amount = parsed !== null && parsed > 0 ? parsed : null;
   const mealName = t(`meals.${meal}`);
@@ -149,7 +161,7 @@ export function FoodScreen() {
         text={text}
         onChangeText={setText}
         amount={amount}
-        servings={food.servings}
+        servings={servings}
       />
       <NutrientTable
         title={
@@ -161,6 +173,11 @@ export function FoodScreen() {
           amount === null ? food.values : entryValues({ ...food.values, basis: food.basis, amount })
         }
       />
+      {showOctagons ? (
+        <Section title={t('octagons.title')}>
+          <OctagonPanel food={food} />
+        </Section>
+      ) : null}
     </Screen>
   );
 }

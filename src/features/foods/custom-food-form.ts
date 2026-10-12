@@ -117,14 +117,15 @@ export function customFoodSchema(isBarcodeTaken: (code: string) => boolean = () 
         else if (isBarcodeTaken(code)) issue('barcode', 'barcodeTakenError');
       }
 
-      const servingTyped = form.servingAmount.trim() !== '';
-      if ((form.per === 'serving' || servingTyped) && servingOf(form) === null) {
-        issue('servingAmount', 'servingError');
-      }
-
+      // Without a label there are no values nor serving to check: they come from `linked`.
       if (form.noLabel) {
         if (form.linked === null) issue('linked', 'linkError');
         return;
+      }
+
+      const servingTyped = form.servingAmount.trim() !== '';
+      if ((form.per === 'serving' || servingTyped) && servingOf(form) === null) {
+        issue('servingAmount', 'servingError');
       }
       const basis = basisOf(form);
       for (const key of CUSTOM_FOOD_NUTRIENTS) {
@@ -152,7 +153,7 @@ export function customFoodSchema(isBarcodeTaken: (code: string) => boolean = () 
         brand: form.brand.trim() === '' ? null : form.brand.trim(),
         barcode: code === '' ? null : code,
         basis: basisOf(form),
-        servingAmount: servingOf(form),
+        servingAmount: form.noLabel ? null : servingOf(form),
         linkedOrigin: form.noLabel && form.linked ? form.linked.origin : null,
         linkedFoodKey: form.noLabel && form.linked ? form.linked.foodKey : null,
         energyKcal: value('energyKcal'),

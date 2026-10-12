@@ -18,6 +18,35 @@ const menuDish = {
 };
 
 describe('FoodFacts', () => {
+  it('says where a product without a label takes its values from', async () => {
+    const product = {
+      source: 'custom' as const,
+      groupCode: null,
+      provenance: null,
+      energyKcalMin: null,
+      energyKcalMax: null,
+    };
+    await render(
+      <FoodFacts
+        origin="custom"
+        quality={null}
+        detail={{ ...product, linked: { foodKey: 'tpca:A12', name: 'Pan', quality: 'table' } }}
+      />,
+    );
+    expect(
+      screen.getByText('Valores de «Pan» (Tabla del INS): el envase no trae tabla nutricional.'),
+    ).toBeOnTheScreen();
+
+    await render(
+      <FoodFacts
+        origin="custom"
+        quality={null}
+        detail={{ ...product, linked: { foodKey: 'tpca:X', name: null, quality: null } }}
+      />,
+    );
+    expect(screen.getByText(/ya no está en el catálogo/)).toBeOnTheScreen();
+  });
+
   it('labels a group S dish as a menu estimate with its energy range', async () => {
     await render(<FoodFacts origin="catalog" quality="menu_estimate" detail={menuDish} />);
 

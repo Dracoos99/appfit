@@ -24,7 +24,7 @@ type FactsProps = {
   detail?: Pick<
     FoodDetail,
     'source' | 'groupCode' | 'provenance' | 'energyKcalMin' | 'energyKcalMax'
-  >;
+  > & { linked?: FoodDetail['linked'] };
 };
 
 /** Where the values come from and how far to trust them (docs/02 §2). */
@@ -65,6 +65,18 @@ export function FoodFacts({ origin, quality, detail }: FactsProps) {
       {note?.kind === 'lab' ? (
         <AppText variant="footnote" tone="muted">
           {t('food.labAnalysis')}
+        </AppText>
+      ) : null}
+      {detail?.linked ? (
+        <AppText variant="footnote" tone="secondary">
+          {detail.linked.name === null
+            ? t('food.linkedMissing')
+            : t('food.linkedValues', {
+                name: detail.linked.name,
+                quality: detail.linked.quality
+                  ? t(`food.quality_${detail.linked.quality}` as 'food.quality_table')
+                  : t('food.source_tpca'),
+              })}
         </AppText>
       ) : null}
       {origin === 'off' ? <OffAttribution /> : null}

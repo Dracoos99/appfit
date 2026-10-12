@@ -211,7 +211,9 @@ describe('customFoodSchema', () => {
     expect(errorsOf(form({ name: 'Pan', noLabel: true }))).toEqual({
       linked: 'customFood.linkError',
     });
-    // Without a label, the values are not checked.
-    expect(errorsOf(form({ name: 'Pan', noLabel: true, linked: SEMITA, fatG: 'x' }))).toEqual({});
+    // Without a label, the values and the serving are not checked.
+    expect(
+      errorsOf(form({ name: 'Pan', noLabel: true, linked: SEMITA, fatG: 'x', servingAmount: '0' })),
+    ).toEqual({});
   });
 });

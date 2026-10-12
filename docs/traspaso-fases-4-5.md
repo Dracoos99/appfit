@@ -238,7 +238,7 @@ En `src/features/progress/`:
 3. ✅ Lógica: código, límite, normalización, API, búsqueda del código, octógonos y formulario.
 4. ✅ Migración `0002` y repositorios, con pruebas.
 5. ✅ Escáner, búsqueda en la caché y carga de los enlazados.
-6. Formulario de etiqueta, enlace, octógonos y porción en el detalle.
+6. ✅ Formulario de etiqueta, enlace, octógonos y porción en el detalle.
 7. Ajustes y Acerca de.
 8. Documentos y etiqueta `fase-4`, con las pruebas en el teléfono anotadas como pendientes por decisión del dueño.
 
