@@ -3,6 +3,7 @@ import type { BaseSQLiteDatabase } from 'drizzle-orm/sqlite-core';
 
 import { DEFAULT_WATER_GOAL_ML } from '@/calc/constants';
 import type { LocalDate } from '@/calc/types';
+import { DEFAULT_REMINDERS, type Reminders } from '@/features/settings/reminders';
 
 import * as schema from './schema';
 import { goals, profile, settings, weightLog } from './schema';
@@ -25,6 +26,8 @@ export type Appearance = 'automatic' | 'light' | 'dark';
 const SETTING_DEFAULTS = {
   appearance: 'automatic' as Appearance,
   water_goal_ml: DEFAULT_WATER_GOAL_ML,
+  /** Phase 5: by meal and for the weight, { on, time: 'HH:MM' }; all off by default. */
+  reminders: DEFAULT_REMINDERS as Reminders,
 };
 export type SettingKey = keyof typeof SETTING_DEFAULTS;
 
@@ -115,13 +118,42 @@ export function updateProfile(db: UserDb, env: RecordEnv, data: ProfileData): vo
     .run();
 }
 
+/** Logs a weighing and returns its id. */
 export function addWeight(
   db: UserDb,
   env: RecordEnv,
   entry: { date: LocalDate; weightKg: number },
-): void {
+): string {
+  const record = newRecord(env);
   db.insert(weightLog)
-    .values({ ...newRecord(env), ...entry })
+    .values({ ...record, ...entry })
+    .run();
+  return record.id;
+}
+
+/** Every weighing, newest first; reusable with useLiveQuery. */
+export function weightsQuery(db: UserDb) {
+  return db
+    .select()
+    .from(weightLog)
+    .where(isNull(weightLog.deletedAt))
+    .orderBy(desc(weightLog.date), desc(weightLog.createdAt), desc(sql`rowid`));
+}
+
+export function listWeights(db: UserDb): WeightEntry[] {
+  return weightsQuery(db).all();
+}
+
+/** Soft delete: the weighing can come back with restoreWeight ("Deshacer"). */
+export function removeWeight(db: UserDb, env: RecordEnv, id: string): void {
+  const now = utcTimestamp(env.now());
+  db.update(weightLog).set({ deletedAt: now, updatedAt: now }).where(eq(weightLog.id, id)).run();
+}
+
+export function restoreWeight(db: UserDb, env: RecordEnv, id: string): void {
+  db.update(weightLog)
+    .set({ deletedAt: null, updatedAt: utcTimestamp(env.now()) })
+    .where(eq(weightLog.id, id))
     .run();
 }
 

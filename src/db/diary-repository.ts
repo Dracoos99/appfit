@@ -1,4 +1,4 @@
-import { and, asc, desc, eq, inArray, isNull, ne, sql } from 'drizzle-orm';
+import { and, asc, between, desc, eq, inArray, isNull, ne, sql } from 'drizzle-orm';
 
 import type { LocalDate } from '@/calc/types';
 
@@ -38,6 +38,29 @@ export function dayEntries(db: UserDb, date: LocalDate): DiaryEntry[] {
 
 export function getEntry(db: UserDb, id: string): DiaryEntry | undefined {
   return db.select().from(diaryEntries).where(eq(diaryEntries.id, id)).get();
+}
+
+/** The entries from one day to another, both included (Progress); reusable with useLiveQuery. */
+export function entriesBetweenQuery(db: UserDb, from: LocalDate, to: LocalDate) {
+  return db
+    .select()
+    .from(diaryEntries)
+    .where(and(between(diaryEntries.date, from, to), notDeleted))
+    .orderBy(asc(diaryEntries.date), asc(diaryEntries.createdAt), asc(sql`rowid`));
+}
+
+export function entriesBetween(db: UserDb, from: LocalDate, to: LocalDate): DiaryEntry[] {
+  return entriesBetweenQuery(db, from, to).all();
+}
+
+/** Every entry that was not removed, for the CSV export. */
+export function allEntries(db: UserDb): DiaryEntry[] {
+  return db
+    .select()
+    .from(diaryEntries)
+    .where(notDeleted)
+    .orderBy(asc(diaryEntries.date), asc(diaryEntries.createdAt), asc(sql`rowid`))
+    .all();
 }
 
 /** Logs an entry and returns its id. */
@@ -225,6 +248,23 @@ export function setDayComplete(
       set: { complete, updatedAt: utcTimestamp(env.now()), deletedAt: null },
     })
     .run();
+}
+
+/** The days marked complete from one day to another, both included (adherence). */
+export function completeDatesBetween(db: UserDb, from: LocalDate, to: LocalDate): LocalDate[] {
+  return db
+    .select({ date: dayStatus.date })
+    .from(dayStatus)
+    .where(
+      and(
+        between(dayStatus.date, from, to),
+        eq(dayStatus.complete, true),
+        isNull(dayStatus.deletedAt),
+      ),
+    )
+    .orderBy(asc(dayStatus.date))
+    .all()
+    .map((row) => row.date);
 }
 
 // --- Favorites ---

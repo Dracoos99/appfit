@@ -6,7 +6,15 @@ import {
   setFavorite,
 } from '../diary-repository';
 import { saveOffCache } from '../off-cache-repository';
-import { saveOnboarding, setSetting, type RecordEnv, type UserDb } from '../user-repository';
+import { addWater, removeWater } from '../water-repository';
+import {
+  addWeight,
+  removeWeight,
+  saveOnboarding,
+  setSetting,
+  type RecordEnv,
+  type UserDb,
+} from '../user-repository';
 
 const NO_VALUES = {
   energyKcal: null,
@@ -64,6 +72,16 @@ export function fillUserDb(db: UserDb, env: RecordEnv): void {
     },
   });
   setSetting(db, env, 'appearance', 'dark');
+  setSetting(db, env, 'reminders', {
+    breakfast: { on: false, time: '08:00' },
+    lunch: { on: true, time: '12:45' },
+    snacks: { on: false, time: '16:30' },
+    dinner: { on: false, time: '19:30' },
+    weight: { on: true, time: '07:00' },
+  });
+  removeWeight(db, env, addWeight(db, env, { date: '2026-10-12', weightKg: 99.9 }));
+  addWater(db, env, '2026-10-11', 250);
+  removeWater(db, env, addWater(db, env, '2026-10-11', 500));
   const entry = {
     date: '2026-10-11',
     meal: 'lunch' as const,

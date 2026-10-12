@@ -198,3 +198,16 @@ export const offCache = sqliteTable(
   },
   (table) => [uniqueIndex('off_cache_barcode').on(table.barcode)],
 );
+
+// --- Tracking (phase 5) ---
+
+/** One row per drink, so «Deshacer» is a soft delete of that row. */
+export const waterLog = sqliteTable(
+  'water_log',
+  {
+    ...syncColumns,
+    date: text('date').notNull(),
+    amountMl: real('amount_ml').notNull(),
+  },
+  (table) => [index('water_log_date').on(table.date)],
+);

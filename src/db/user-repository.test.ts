@@ -1,3 +1,5 @@
+import { DEFAULT_REMINDERS } from '@/features/settings/reminders';
+
 import { createTestUserDb, testEnv } from './testing/test-user-db';
 import {
   addGoal,
@@ -7,6 +9,9 @@ import {
   getProfile,
   getSetting,
   listGoals,
+  listWeights,
+  removeWeight,
+  restoreWeight,
   saveOnboarding,
   setSetting,
   updateProfile,
@@ -159,5 +164,40 @@ describe('user.db repository', () => {
     setSetting(db, env, 'appearance', 'light');
 
     expect(getSetting(db, 'appearance')).toBe('light');
+  });
+});
+
+describe('weights', () => {
+  it('removes a weighing softly and brings it back («Deshacer»)', () => {
+    const db = createTestUserDb();
+    const env = testEnv();
+    const first = addWeight(db, env, { date: '2026-10-10', weightKg: 65.4 });
+    const second = addWeight(db, env, { date: '2026-10-12', weightKg: 64.6 });
+
+    removeWeight(db, env, second);
+    expect(getLatestWeight(db)?.id).toBe(first);
+    expect(listWeights(db).map((w) => w.weightKg)).toEqual([65.4]);
+
+    restoreWeight(db, env, second);
+    expect(listWeights(db).map((w) => w.weightKg)).toEqual([64.6, 65.4]);
+  });
+
+  it('lists the weighings newest first, the last of a day first', () => {
+    const db = createTestUserDb();
+    const env = testEnv();
+    addWeight(db, env, { date: '2026-10-12', weightKg: 64.6 });
+    addWeight(db, env, { date: '2026-10-11', weightKg: 65 });
+    addWeight(db, env, { date: '2026-10-12', weightKg: 64.2 });
+    expect(listWeights(db).map((w) => w.weightKg)).toEqual([64.2, 64.6, 65]);
+  });
+});
+
+describe('reminders setting', () => {
+  it('starts with every reminder off and keeps what is saved', () => {
+    const db = createTestUserDb();
+    expect(getSetting(db, 'reminders')).toEqual(DEFAULT_REMINDERS);
+    const changed = { ...DEFAULT_REMINDERS, lunch: { on: true, time: '12:45' } };
+    setSetting(db, testEnv(), 'reminders', changed);
+    expect(getSetting(db, 'reminders')).toEqual(changed);
   });
 });

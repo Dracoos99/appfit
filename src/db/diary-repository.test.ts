@@ -4,6 +4,9 @@ import {
   copyMeal,
   createCustomFood,
   dayEntries,
+  entriesBetween,
+  completeDatesBetween,
+  allEntries,
   findCustomFoodByBarcode,
   foodHistory,
   getCustomFood,
@@ -292,5 +295,34 @@ describe('own products by barcode', () => {
       linkedFoodKey: 'tpca:A12',
       energyKcal: null,
     });
+  });
+});
+
+describe('ranges for Progress and the CSV', () => {
+  it('reads the entries of a range of days, without the deleted ones', () => {
+    const db = createTestUserDb();
+    const env = testEnv();
+    addEntry(db, env, entry({ date: '2026-10-05', name: 'Fuera' }));
+    addEntry(db, env, entry({ date: '2026-10-06', name: 'Lunes' }));
+    addEntry(db, env, entry({ date: '2026-10-12', name: 'Domingo' }));
+    removeEntry(db, env, addEntry(db, env, entry({ date: '2026-10-08', name: 'Borrado' })));
+    addEntry(db, env, entry({ date: '2026-10-13', name: 'Fuera' }));
+
+    expect(entriesBetween(db, '2026-10-06', '2026-10-12').map((e) => e.name)).toEqual([
+      'Lunes',
+      'Domingo',
+    ]);
+    expect(allEntries(db)).toHaveLength(4);
+  });
+
+  it('reads the days marked complete in a range', () => {
+    const db = createTestUserDb();
+    const env = testEnv();
+    setDayComplete(db, env, '2026-10-01', true);
+    setDayComplete(db, env, '2026-10-10', true);
+    setDayComplete(db, env, '2026-10-11', true);
+    setDayComplete(db, env, '2026-10-11', false);
+
+    expect(completeDatesBetween(db, '2026-10-05', '2026-10-12')).toEqual(['2026-10-10']);
   });
 });
