@@ -306,6 +306,8 @@
     "source_recipe": "Receta propia",
     "recipeSource": "Receta tomada de: {{source}}. Los valores se calcularon con los ingredientes de las tablas del INS.",
     "usdaCompleted": "Completado con USDA FoodData Central (SR Legacy, dominio público): {{nutrients}}.",
+    "recipeVariant": "Taza de la receta",
+    "recipeVariantHint": "El recetario no dice qué taza usa, y TAFERA les da distinto peso: cambia los gramos de arroz y quinua, y con ellos la porción.",
     "weighedCooked": "Lo pesé ya cocido",
     "weighedCookedHint": "Se convierte a crudo con el factor de cocción de TAFERA.",
     "cookingMethod": "Forma de cocción",

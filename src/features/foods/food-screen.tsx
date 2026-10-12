@@ -38,10 +38,12 @@ import { formatNumber } from '@/i18n/format';
 import { space, useTheme } from '@/theme';
 
 import type { FoodDetail } from './food-detail';
+import { catalogKey } from './catalog-repository';
 import { CookingMethodPicker } from './cooking-method-picker';
 import { AmountField, FoodFacts, NutrientTable } from './food-parts';
 import { loadFood } from './load-food';
 import { OctagonPanel } from './octagon-panel';
+import { RecipeVariantPicker } from './recipe-variant-picker';
 import { SavedServings } from './saved-servings';
 
 type Loaded = { status: 'loading' } | { status: 'missing' } | { status: 'ready'; food: FoodDetail };
@@ -200,6 +202,19 @@ export function FoodScreen() {
       }
     >
       <FoodFacts origin={food.origin} quality={food.quality} detail={food} />
+      {food.origin === 'catalog' && food.provenance?.variants ? (
+        <RecipeVariantPicker
+          variants={food.provenance.variants}
+          current={ref.foodKey.slice(ref.foodKey.indexOf(':') + 1)}
+          // Each variant is a recipe of its own: open it, with its own serving and values.
+          onChange={(sourceId) =>
+            router.replace({
+              pathname: '/food',
+              params: { origin: 'catalog', key: catalogKey('curated', sourceId), date, meal },
+            })
+          }
+        />
+      ) : null}
       <AmountField
         basis={food.basis}
         text={text}

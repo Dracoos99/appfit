@@ -24,6 +24,11 @@ export type FoodDetail = FoodSnapshot & {
     recipe_source?: string;
     servings?: number;
     final_cooked_grams?: number;
+    /** Nutrients the recipe's source leaves without amount (salt «con moderación»). */
+    missing?: string[];
+    /** The variants of a standard recipe (F6-12), the preselected one first. */
+    variants?: { source_id: string; label: string }[];
+    variant_of?: string;
     /** Nutrients completed from USDA (phase 6), with the FoodData Central id. */
     /** A recipe notes the ingredients that brought the value instead of an fdc_id. */
     completed?: Record<string, { source: string; fdc_id?: number; ingredients?: string[] }>;
