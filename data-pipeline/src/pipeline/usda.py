@@ -42,6 +42,16 @@ def read_sr_legacy(directory: Path) -> dict[int, dict[str, float]]:
     return values
 
 
+def _whole(food: Food, nutrient: str) -> float | None:
+    """The TPCA value a completed one is part of: a food whose sugars exceed its available
+    carbohydrates (or its saturated fat, its fat) is not the food USDA describes."""
+    if nutrient == "sugars_g":
+        return food.carbs_avail_g if food.carbs_avail_g is not None else food.carbs_total_g
+    if nutrient == "sat_fat_g":
+        return food.fat_g
+    return food.carbs_total_g
+
+
 def apply_usda(
     foods: list[Food], mappings: list[UsdaMapping], usda: dict[int, dict[str, float]]
 ) -> list[Food]:
@@ -64,7 +74,13 @@ def apply_usda(
                 raise ValueError(f"{food.source_id}: the TPCA already give {nutrient}; USDA never replaces it")
             if nutrient not in usda[mapping.fdc_id]:
                 raise ValueError(f"{food.source_id}: fdc_id {mapping.fdc_id} has no {nutrient}")
-            changes[nutrient] = usda[mapping.fdc_id][nutrient]
+            value = usda[mapping.fdc_id][nutrient]
+            whole = _whole(food, nutrient)
+            if whole is not None and value > whole:
+                raise ValueError(
+                    f"{food.source_id}: USDA {nutrient} {value} exceeds what it is part of in the TPCA ({whole})"
+                )
+            changes[nutrient] = value
             completed[nutrient] = {"source": USDA_SOURCE, "fdc_id": mapping.fdc_id}
         result.append(replace(food, **changes, provenance={**(food.provenance or {}), "completed": completed}))
     return result

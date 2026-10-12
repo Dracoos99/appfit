@@ -93,3 +93,20 @@ def test_rejects_a_mapping_that_cannot_be_applied(tmp_path, food, mapping, match
     usda = read_sr_legacy(write_sr_legacy(tmp_path))
     with pytest.raises(ValueError, match=match):
         apply_usda([food], [mapping], usda)
+
+
+@pytest.mark.parametrize(
+    ("food", "nutrient"),
+    [
+        # Sugars are part of the available carbohydrates, or of the total when those are missing.
+        (tpca("C70", carbs_avail_g=10.0, carbs_total_g=20.0), "sugars_g"),
+        (tpca("C70", carbs_total_g=12.0), "sugars_g"),
+        (tpca("C70", fat_g=0.1), "sat_fat_g"),
+        (tpca("C70", carbs_total_g=2.0), "fiber_g"),
+    ],
+)
+def test_a_value_never_exceeds_its_whole_in_the_tpca(tmp_path, food, nutrient):
+    # 173944 has 12.23 g of sugars, 0.112 g of saturated fat and 2.6 g of fiber.
+    usda = read_sr_legacy(write_sr_legacy(tmp_path))
+    with pytest.raises(ValueError, match=f"C70.*{nutrient}"):
+        apply_usda([food], [UsdaMapping("C70", 173944, (nutrient,), "ok")], usda)
