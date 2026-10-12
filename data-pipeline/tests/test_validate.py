@@ -2,6 +2,7 @@
 
 import sqlite3
 from contextlib import closing
+from dataclasses import replace
 
 import pytest
 
@@ -131,6 +132,18 @@ class TestGolden:
         rows[2] = "A3,Arroz blanco corriente,358,7.8,0.7,77.6,,,"  # sodium left empty
         with pytest.raises(ValidationError, match="sodium_mg"):
             check_golden(self.golden(tmp_path, *rows), self.foods())
+
+    def test_a_value_completed_from_usda_is_not_a_tpca_value(self, tmp_path):
+        # The sample copies the TPCA, which leave this fiber empty; USDA's is noted in provenance.
+        foods = self.foods()
+        usda = {"completed": {"fiber_g": {"source": "USDA FoodData Central, SR Legacy", "fdc_id": 169756}}}
+        foods[2] = replace(foods[2], fiber_g=1.3, provenance=usda)
+        assert check_golden(self.golden(tmp_path, *self.rows()), foods) == 30
+        # Where the TPCA do give the value, USDA's would have replaced it.
+        rows = self.rows()
+        rows[2] = "A3,Arroz blanco corriente,358,7.8,0.7,77.6,,1.3,19"
+        with pytest.raises(ValidationError, match="A3 fiber_g"):
+            check_golden(self.golden(tmp_path, *rows), foods)
 
     def test_an_unknown_code_fails(self, tmp_path):
         rows = self.rows()

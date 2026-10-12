@@ -128,7 +128,9 @@ def check_golden(path: Path, foods: list[Food]) -> int:
             except ValueError:
                 problems.append(f"línea {line}: {code} {column} = {cell!r} no es un número")
                 continue
-            actual = getattr(food, column)
+            # The sample copies the TPCA: a value completed from USDA (phase 6) is not theirs.
+            completed = (food.provenance or {}).get("completed", {})
+            actual = None if column in completed else getattr(food, column)
             if expected != actual:
                 problems.append(f"{code} {column}: muestra {cell or 'vacío'}, catálogo {actual}")
     if problems:
