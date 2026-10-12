@@ -1,4 +1,4 @@
-import Svg, { Circle, Path, Polygon } from 'react-native-svg';
+import Svg, { Circle, Path, Polygon, Rect } from 'react-native-svg';
 
 // The app's own icons, drawn for it with the grammar of docs/05-estilos.md: a 24 × 24 grid,
 // 2 px stroke, round caps and joins, no fill, in the color of the text next to them.
@@ -82,6 +82,63 @@ export function ChevronRightIcon(props: IconProps) {
   return (
     <IconFrame {...props}>
       <Path d="m9 5 7 7-7 7" />
+    </IconFrame>
+  );
+}
+
+export function ChevronLeftIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Path d="m15 5-7 7 7 7" />
+    </IconFrame>
+  );
+}
+
+/** The diary of the day ("Hoy"). */
+export function TodayIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Rect x={3.5} y={5} width={17} height={15.5} rx={2.5} />
+      <Path d="M3.5 10h17" />
+      <Path d="M8 3v4" />
+      <Path d="M16 3v4" />
+      <Path d="M8 14.5h3" />
+    </IconFrame>
+  );
+}
+
+export function ProfileIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Circle cx={12} cy={8} r={4} />
+      <Path d="M4.5 20.5c1.4-3.8 4.2-5.5 7.5-5.5s6.1 1.7 7.5 5.5" />
+    </IconFrame>
+  );
+}
+
+export function PlusIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Path d="M12 5v14" />
+      <Path d="M5 12h14" />
+    </IconFrame>
+  );
+}
+
+/** Favorite. The state is also said with words, never by the color alone. */
+export function StarIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Polygon points="12 3 14.8 8.8 21 9.6 16.5 13.9 17.6 20.1 12 17.1 6.4 20.1 7.5 13.9 3 9.6 9.2 8.8" />
+    </IconFrame>
+  );
+}
+
+export function CopyIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Rect x={8.5} y={8.5} width={12} height={12} rx={2.5} />
+      <Path d="M15.5 5.5V5a1.5 1.5 0 0 0-1.5-1.5H5A1.5 1.5 0 0 0 3.5 5v9A1.5 1.5 0 0 0 5 15.5h.5" />
     </IconFrame>
   );
 }
