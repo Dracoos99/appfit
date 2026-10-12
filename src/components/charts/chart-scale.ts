@@ -91,3 +91,9 @@ export function timeLabels(
   }
   return labels;
 }
+
+/** "6 oct": a day with the short month, for chart labels and the week title. */
+export function shortDate(date: LocalDate, months: readonly string[]): string {
+  const [, month, day] = date.split('-').map(Number);
+  return `${day} ${months[month - 1]}`;
+}

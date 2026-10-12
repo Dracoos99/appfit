@@ -1,4 +1,4 @@
-import { latestTrend, TREND_FACTOR, weightTrend } from './weight-trend';
+import { latestTrend, TREND_FACTOR, trendInRange, weightTrend } from './weight-trend';
 
 const weigh = (date: string, weightKg: number, createdAt = `${date}T12:00:00.000Z`) => ({
   date,
@@ -54,5 +54,25 @@ describe('weightTrend', () => {
 
   it('gives the latest trend', () => {
     expect(latestTrend([weigh('2026-10-01', 80), weigh('2026-10-02', 79)])).toBeCloseTo(79.9, 10);
+  });
+});
+
+describe('trendInRange', () => {
+  it('keeps the last days of the trend up to today, computed over the whole history', () => {
+    const points = trendInRange(
+      [weigh('2026-09-01', 82), weigh('2026-10-01', 80), weigh('2026-10-10', 79)],
+      '2026-10-12',
+      30,
+    );
+    expect(points[0].date).toBe('2026-09-13');
+    expect(points[points.length - 1].date).toBe('2026-10-12');
+    // The trend before the range still counts: it started at 82 on 1 September.
+    expect(points[0].trendKg).toBe(82);
+    expect(points).toHaveLength(30);
+  });
+
+  it('starts at the first weighing when it is inside the range', () => {
+    const points = trendInRange([weigh('2026-10-10', 79)], '2026-10-12', 30);
+    expect(points.map((p) => p.date)).toEqual(['2026-10-10', '2026-10-11', '2026-10-12']);
   });
 });

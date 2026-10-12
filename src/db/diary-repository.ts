@@ -251,7 +251,7 @@ export function setDayComplete(
 }
 
 /** The days marked complete from one day to another, both included (adherence). */
-export function completeDatesBetween(db: UserDb, from: LocalDate, to: LocalDate): LocalDate[] {
+export function completeDaysQuery(db: UserDb, from: LocalDate, to: LocalDate) {
   return db
     .select({ date: dayStatus.date })
     .from(dayStatus)
@@ -262,7 +262,11 @@ export function completeDatesBetween(db: UserDb, from: LocalDate, to: LocalDate)
         isNull(dayStatus.deletedAt),
       ),
     )
-    .orderBy(asc(dayStatus.date))
+    .orderBy(asc(dayStatus.date));
+}
+
+export function completeDatesBetween(db: UserDb, from: LocalDate, to: LocalDate): LocalDate[] {
+  return completeDaysQuery(db, from, to)
     .all()
     .map((row) => row.date);
 }

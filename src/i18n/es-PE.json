@@ -201,7 +201,8 @@
   },
   "tabs": {
     "today": "Hoy",
-    "profile": "Perfil"
+    "profile": "Perfil",
+    "progress": "Progreso"
   },
   "meals": {
     "breakfast": "Desayuno",
@@ -440,5 +441,61 @@
     "octagons": "AppFit calcula los octógonos con los parámetros del Manual de Advertencias Publicitarias (DS 017-2017-SA), vigentes desde el 17 de septiembre de 2021 y revisados el {{date}}. No reemplazan a los del envase.",
     "dataTitle": "Tus datos",
     "data": "Tu perfil, tu diario y tus alimentos propios se guardan solo en este teléfono. AppFit solo se conecta a internet para buscar en Open Food Facts un código que no tiene guardado."
+  },
+  "charts": {
+    "months": "ene,feb,mar,abr,may,jun,jul,ago,set,oct,nov,dic"
+  },
+  "progress": {
+    "title": "Progreso",
+    "subtitle": "Tu peso, tus semanas y qué tan cerca estuviste del objetivo.",
+    "weight": "Peso",
+    "trend": "tendencia",
+    "range": "Rango del gráfico",
+    "rangeMonth": "Mes",
+    "range3Months": "3 meses",
+    "rangeYear": "Año",
+    "lastWeighing": "Último pesaje: {{weight}} kg, {{date}}.",
+    "weightChart": "Tendencia del peso: {{trend}} kg. Último pesaje, {{weight}} kg.",
+    "trendNote": "La línea es la tendencia: suaviza los cambios de agua de un día a otro. Los puntos son tus pesajes.",
+    "logWeight": "Registrar peso",
+    "recentWeighings": "Últimos pesajes",
+    "removeWeight": "Quitar",
+    "removeWeightLabel": "Quitar el pesaje de {{weight}} kg del {{date}}",
+    "weightRemoved": "Se quitó el pesaje de {{weight}} kg.",
+    "noWeighings": "Todavía no hay pesajes.",
+    "recalcTitle": "Tu peso cambió:",
+    "recalc": "tu tendencia pasó de {{from}} kg a {{to}} kg ({{pct}} %) desde que calculaste tu objetivo. Conviene recalcularlo.",
+    "recalcAction": "Recalcular objetivo",
+    "week": "Semana",
+    "weekRange": "Del {{from}} al {{to}}",
+    "previousWeek": "Semana anterior",
+    "nextWeek": "Semana siguiente",
+    "kcalChart": "Calorías por día",
+    "kcalChartLabel": "Calorías por día de la semana, con tu objetivo de {{goal}} kcal.",
+    "goalLine": "Objetivo {{kcal}}",
+    "partialLegend": "Una barra con contorno es un día parcial: algún alimento no trae calorías.",
+    "averages": "Promedio por día registrado",
+    "averageGoal": "Objetivo {{value}}",
+    "partialAverage": "Parcial",
+    "noEntriesWeek": "Sin registros esta semana.",
+    "adherence": "Adherencia",
+    "adherenceHint": "Días marcados como completos con las calorías dentro del ±10 % de tu objetivo.",
+    "last7": "Últimos 7 días",
+    "last30": "Últimos 30 días",
+    "adherenceValue": "{{pct}} %",
+    "adherenceNote": "{{within}} de {{complete}} días completos",
+    "noCompleteDays": "Sin días completos"
+  },
+  "weight": {
+    "title": "Registrar peso",
+    "subtitle": "Pésate en condiciones parecidas: por la mañana, en ayunas y después de ir al baño.",
+    "date": "Fecha",
+    "today": "Hoy, {{date}}",
+    "changeDate": "Cambiar fecha",
+    "weight": "Peso",
+    "last": "Último pesaje: {{weight}} kg.",
+    "save": "Guardar peso",
+    "saved": "Se guardó {{weight}} kg.",
+    "futureError": "Elige hoy o un día anterior."
   }
 }

@@ -174,3 +174,24 @@ export function SettingsIcon(props: IconProps) {
     </IconFrame>
   );
 }
+
+/** Progress: a rising line over a baseline. */
+export function ProgressIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Path d="M3.5 20.5h17" />
+      <Path d="m4.5 16 5-5.5 4 3.5 6-7" />
+      <Path d="M15.5 7h4v4" />
+    </IconFrame>
+  );
+}
+
+/** Water: a drop. */
+export function WaterIcon(props: IconProps) {
+  return (
+    <IconFrame {...props}>
+      <Path d="M12 3.5c3.4 4.1 6 7.6 6 10.7a6 6 0 0 1-12 0c0-3.1 2.6-6.6 6-10.7Z" />
+      <Path d="M9.2 14.6a2.9 2.9 0 0 0 2.6 2.8" />
+    </IconFrame>
+  );
+}

@@ -1,17 +1,18 @@
 import { Tabs, type BottomTabBarProps } from 'expo-router/js-tabs';
 import { useTranslation } from 'react-i18next';
 
-import { ProfileIcon, TodayIcon } from '@/components/icons';
+import { ProfileIcon, ProgressIcon, TodayIcon } from '@/components/icons';
 import { TabBar } from '@/components/tab-bar';
 
-const ICONS = { today: TodayIcon, profile: ProfileIcon } as const;
+const ICONS = { today: TodayIcon, progress: ProgressIcon, profile: ProfileIcon } as const;
 type TabName = keyof typeof ICONS;
 
-/** "Hoy" and "Perfil" under the floating bar of docs/estilos; the rest of the app stacks on top. */
+/** "Hoy", "Progreso" and "Perfil" under the floating bar of docs/estilos; the rest of the app stacks on top. */
 export default function TabsLayout() {
   return (
     <Tabs screenOptions={{ headerShown: false }} tabBar={(props) => <AppTabBar {...props} />}>
       <Tabs.Screen name="today" />
+      <Tabs.Screen name="progress" />
       <Tabs.Screen name="profile" />
     </Tabs>
   );

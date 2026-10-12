@@ -1,4 +1,4 @@
-import { adherence } from './adherence';
+import { adherence, energyByDay } from './adherence';
 
 const goals = [{ startDate: '2026-01-01', targetKcal: 2000 }];
 const TODAY = '2026-10-12';
@@ -78,5 +78,33 @@ describe('adherence', () => {
       ],
     });
     expect(result).toEqual({ completeDays: 2, withinDays: 1, pct: 50 });
+  });
+});
+
+describe('energyByDay', () => {
+  it('adds up the energy of each day, partial when an entry lacks it', () => {
+    const entry = (date: string, energyKcal: number | null) => ({
+      date,
+      basis: 'entry' as const,
+      amount: null,
+      energyKcal,
+      proteinG: null,
+      fatG: null,
+      carbsTotalG: null,
+      carbsAvailG: null,
+      fiberG: null,
+      sugarsG: null,
+      satFatG: null,
+      sodiumMg: null,
+    });
+    const byDay = energyByDay([
+      entry('2026-10-11', 500),
+      entry('2026-10-11', 700),
+      entry('2026-10-12', null),
+      entry('2026-10-12', 300),
+    ]);
+    expect(byDay.get('2026-10-11')).toEqual({ value: 1200, partial: false });
+    expect(byDay.get('2026-10-12')).toEqual({ value: 300, partial: true });
+    expect(byDay.has('2026-10-10')).toBe(false);
   });
 });

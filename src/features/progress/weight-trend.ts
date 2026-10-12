@@ -44,3 +44,15 @@ export function latestTrend(weighings: readonly Weighing[]): number | null {
   const points = weightTrend(weighings);
   return points.length === 0 ? null : points[points.length - 1].trendKg;
 }
+
+/** The trend of the last `days` days up to today, computed over the whole history. */
+export function trendInRange(
+  weighings: readonly Weighing[],
+  today: LocalDate,
+  days: number,
+): TrendPoint[] {
+  const first = addDays(today, -(days - 1));
+  return weightTrend(weighings, today).filter(
+    (point) => point.date >= first && point.date <= today,
+  );
+}

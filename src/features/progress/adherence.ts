@@ -1,7 +1,7 @@
 import type { LocalDate } from '@/calc/types';
 import { addDays } from '@/features/diary/dates';
 import { goalForDay } from '@/features/diary/day-goal';
-import type { Total } from '@/features/diary/nutrition';
+import { sumValues, type Total, type ValuedEntry } from '@/features/diary/nutrition';
 
 // Adherence (docs/04, phase 5): the share of the days marked complete whose energy stayed
 // within ±10 % of that day's goal. A complete day without kcal, or with a partial energy
@@ -40,4 +40,15 @@ export function adherence(input: {
     withinDays: within.length,
     pct: complete.length === 0 ? null : (100 * within.length) / complete.length,
   };
+}
+
+/** The energy total of each day that has entries. */
+export function energyByDay(
+  entries: readonly (ValuedEntry & { date: LocalDate })[],
+): Map<LocalDate, Total> {
+  const byDay = new Map<LocalDate, (ValuedEntry & { date: LocalDate })[]>();
+  for (const entry of entries) {
+    byDay.set(entry.date, [...(byDay.get(entry.date) ?? []), entry]);
+  }
+  return new Map([...byDay].map(([date, list]) => [date, sumValues(list).energyKcal]));
 }

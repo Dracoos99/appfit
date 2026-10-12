@@ -14,9 +14,18 @@ type Props = {
   disabled?: boolean;
   /** Shown next to a disabled button: a flat button never stands alone without its reason. */
   disabledReason?: string;
+  /** When the words need their context for a screen reader («Quitar» in a list). */
+  accessibilityLabel?: string;
 };
 
-export function Button({ label, onPress, variant = 'primary', disabled, disabledReason }: Props) {
+export function Button({
+  label,
+  onPress,
+  variant = 'primary',
+  disabled,
+  disabledReason,
+  accessibilityLabel,
+}: Props) {
   const { colors } = useTheme();
   const reducedMotion = useReducedMotion();
 
@@ -36,6 +45,7 @@ export function Button({ label, onPress, variant = 'primary', disabled, disabled
     <View style={styles.wrapper}>
       <Pressable
         accessibilityRole="button"
+        accessibilityLabel={accessibilityLabel}
         accessibilityState={{ disabled: Boolean(disabled) }}
         accessibilityHint={disabled ? disabledReason : undefined}
         disabled={disabled}

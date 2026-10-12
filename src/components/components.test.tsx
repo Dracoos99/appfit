@@ -34,6 +34,20 @@ describe('Button', () => {
   });
 });
 
+describe('Button with context', () => {
+  it('lets a screen reader hear which row a short button acts on', async () => {
+    await render(
+      <Button
+        variant="ghost"
+        label="Quitar"
+        accessibilityLabel="Quitar el pesaje de 79.5 kg"
+        onPress={() => {}}
+      />,
+    );
+    expect(screen.getByRole('button', { name: 'Quitar el pesaje de 79.5 kg' })).toBeOnTheScreen();
+  });
+});
+
 describe('TextField', () => {
   it('shows the error instead of the hint', async () => {
     await render(
