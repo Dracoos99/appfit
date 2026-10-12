@@ -1,12 +1,15 @@
+import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { AppText } from '@/components/app-text';
 import { Button } from '@/components/button';
 import { IconButton } from '@/components/icon-button';
 import { StarIcon } from '@/components/icons';
 import { Section, Screen } from '@/components/screen';
+import { Panel } from '@/components/surfaces';
 import { useUndo } from '@/components/undo-bar';
 import { useCatalogDb, useOffDb } from '@/db/bundled-databases-provider';
 import {
@@ -17,6 +20,12 @@ import {
   setFavorite,
   type FoodRef,
 } from '@/db/diary-repository';
+import {
+  addSavedServing,
+  removeSavedServing,
+  restoreSavedServing,
+  savedServingsQuery,
+} from '@/db/recipe-repository';
 import { appEnv, userDb } from '@/db/user-db';
 import { useDiaryDay } from '@/features/diary/diary-day';
 import { entryFromFood } from '@/features/diary/entry-from-food';
@@ -25,12 +34,13 @@ import { initialAmount } from '@/features/diary/portion';
 import { dateParam, mealParam } from '@/features/diary/route-params';
 import { parseDecimal } from '@/features/profile/profile-form';
 import { formatNumber } from '@/i18n/format';
-import { useTheme } from '@/theme';
+import { space, useTheme } from '@/theme';
 
 import type { FoodDetail } from './food-detail';
 import { AmountField, FoodFacts, NutrientTable } from './food-parts';
 import { loadFood } from './load-food';
 import { OctagonPanel } from './octagon-panel';
+import { SavedServings } from './saved-servings';
 
 type Loaded = { status: 'loading' } | { status: 'missing' } | { status: 'ready'; food: FoodDetail };
 
@@ -63,6 +73,11 @@ export function FoodScreen() {
   const [loaded, setLoaded] = useState<Loaded>({ status: 'loading' });
   const [text, setText] = useState('');
   const [favorite, setFavoriteState] = useState(() => (ref ? isFavorite(userDb, ref) : false));
+  // Hooks run before the early returns: a missing reference watches an impossible key.
+  const saved = useLiveQuery(
+    savedServingsQuery(userDb, ref ?? { origin: 'catalog', foodKey: '' }),
+    [ref],
+  );
 
   useEffect(() => {
     if (ref === null) return;
@@ -104,8 +119,21 @@ export function FoodScreen() {
       ? food.servings
       : [
           ...food.servings,
-          { label: t('food.labelServing'), grams: food.servingAmount, isDefault: false },
+          {
+            // A recipe's serving is one of its portions; an own product's, the label's.
+            label: t(food.origin === 'recipe' ? 'recipe.oneServing' : 'food.labelServing'),
+            grams: food.servingAmount,
+            isDefault: false,
+          },
         ];
+  const allServings = [
+    ...servings,
+    ...saved.data.map((serving) => ({
+      label: serving.label,
+      grams: serving.amount,
+      isDefault: false,
+    })),
+  ];
   // Octagons need label values: Open Food Facts and own products with their own values.
   const showOctagons = food.origin === 'off' || (food.origin === 'custom' && food.linked === null);
   const parsed = parseDecimal(text);
@@ -161,7 +189,23 @@ export function FoodScreen() {
         text={text}
         onChangeText={setText}
         amount={amount}
-        servings={servings}
+        servings={allServings}
+      />
+      <SavedServings
+        servings={saved.data}
+        amount={amount}
+        unit={food.basis === '100ml' ? 'ml' : 'g'}
+        onSave={(label) => {
+          if (ref === null || amount === null) return;
+          addSavedServing(userDb, appEnv, ref, label, amount);
+        }}
+        onRemove={(id) => {
+          const serving = saved.data.find((s) => s.id === id);
+          removeSavedServing(userDb, appEnv, id);
+          showUndo(t('servings.removed', { name: serving?.label ?? '' }), () =>
+            restoreSavedServing(userDb, appEnv, id),
+          );
+        }}
       />
       <NutrientTable
         title={
@@ -173,6 +217,46 @@ export function FoodScreen() {
           amount === null ? food.values : entryValues({ ...food.values, basis: food.basis, amount })
         }
       />
+      {food.recipe ? (
+        <Section title={t('recipe.detailIngredients')}>
+          <AppText variant="footnote" tone="secondary" tabular>
+            {t('recipe.detailCooked', {
+              servings: food.recipe.servings,
+              grams: formatNumber(food.recipe.finalCookedGrams / food.recipe.servings),
+              cooked: formatNumber(food.recipe.finalCookedGrams),
+            })}
+          </AppText>
+          <Panel>
+            {food.recipe.ingredients.map((item, index) => (
+              <View
+                key={`${item.origin}|${item.foodKey}|${index}`}
+                style={[
+                  styles.ingredient,
+                  index > 0 && { borderTopColor: colors.dividerSoft, borderTopWidth: 1 },
+                ]}
+              >
+                <AppText
+                  variant="body"
+                  tone={item.name === null ? 'muted' : 'secondary'}
+                  style={styles.flex}
+                >
+                  {item.name ?? t('recipe.missingIngredient')}
+                </AppText>
+                <AppText variant="body" tabular>
+                  {`${formatNumber(item.amount, 1)} ${item.basis === '100ml' ? 'ml' : 'g'}`}
+                </AppText>
+              </View>
+            ))}
+          </Panel>
+          <Button
+            variant="secondary"
+            label={t('recipe.edit')}
+            onPress={() =>
+              router.push({ pathname: '/recipe', params: { id: food.foodKey, date, meal } })
+            }
+          />
+        </Section>
+      ) : null}
       {showOctagons ? (
         <Section title={t('octagons.title')}>
           <OctagonPanel food={food} />
@@ -181,3 +265,14 @@ export function FoodScreen() {
     </Screen>
   );
 }
+
+const styles = StyleSheet.create({
+  ingredient: {
+    flexDirection: 'row',
+    gap: space[3],
+    paddingVertical: space[2],
+  },
+  flex: {
+    flex: 1,
+  },
+});

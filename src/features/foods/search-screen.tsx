@@ -27,7 +27,7 @@ import { layout, space, useTheme } from '@/theme';
 import { searchCatalog } from './catalog-repository';
 import { FoodRow } from './food-row';
 import { toFtsQuery } from './fts-query';
-import { loadCustomFoods, loadFood, searchItemFromDetail } from './load-food';
+import { loadCustomFoods, loadFood, loadRecipes, searchItemFromDetail } from './load-food';
 import { OffAttribution } from './off-attribution';
 import { searchProducts } from './off-repository';
 
@@ -68,6 +68,16 @@ export function SearchScreen() {
 
   // Without text: favorites, recent and frequent. Read once, when the screen opens.
   const [history] = useState(() => foodHistory(userDb, { limit: 8 }));
+  const [recipes, setRecipes] = useState<SearchItem[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    loadRecipes(dbs).then((found) => {
+      if (!cancelled) setRecipes(found.map(searchItemFromDetail));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [dbs]);
   const favoriteRows = useLiveQuery(favoritesQuery(userDb));
   const [favorites, setFavorites] = useState<SearchItem[]>([]);
   useEffect(() => {
@@ -97,12 +107,14 @@ export function SearchScreen() {
       searchCatalog(catalog, ftsQuery),
       searchProducts(off, ftsQuery),
       loadCustomFoods(dbs),
+      loadRecipes(dbs),
     ]).then(
-      ([catalogItems, offItems, customFoods]) => {
+      ([catalogItems, offItems, customFoods, recipes]) => {
         if (requestId !== latestRequest.current) return;
         const sections = combineResults(
           {
-            custom: customFoods.map(searchItemFromDetail),
+            // Own foods and own recipes share the first block.
+            custom: [...recipes, ...customFoods].map(searchItemFromDetail),
             history: foodHistory(userDb, { limit: 200 }).recent,
             catalog: catalogItems,
             // off.db, then the products found earlier through the API (off_cache).
@@ -132,6 +144,7 @@ export function SearchScreen() {
       : results.status === 'idle'
         ? [
             { key: 'favorites', title: t('search.favorites'), data: favorites },
+            { key: 'recipes', title: t('search.recipes'), data: recipes },
             { key: 'recent', title: t('search.recent'), data: history.recent },
             {
               key: 'frequent',
@@ -209,6 +222,11 @@ export function SearchScreen() {
                 onPress={() => router.push({ pathname: '/quick-entry', params: { date, meal } })}
               />
               {createFood}
+              <Button
+                variant="secondary"
+                label={t('search.createRecipe')}
+                onPress={() => router.push({ pathname: '/recipe', params: { date, meal } })}
+              />
             </View>
           ) : null
         }

@@ -264,7 +264,9 @@
     "emptyText": "Escribe el nombre de un alimento, un plato o un producto. Tus favoritos y recientes aparecerán aquí.",
     "menuEstimate": "Estimado de menú",
     "error": "No se pudo completar la búsqueda: {{message}}",
-    "scan": "Escanear código"
+    "scan": "Escanear código",
+    "recipes": "Tus recetas",
+    "createRecipe": "Crear receta"
   },
   "food": {
     "per100g": "Por 100 g",
@@ -596,5 +598,53 @@
     "origin_custom": "Alimento propio",
     "origin_quick": "Ingreso rápido",
     "origin_recipe": "Receta propia"
+  },
+  "recipe": {
+    "newTitle": "Nueva receta",
+    "editTitle": "Editar receta",
+    "subtitle": "Los valores se calculan sobre el peso de la preparación ya cocida.",
+    "name": "Nombre",
+    "servings": "Porciones",
+    "cooked": "Peso final cocido",
+    "cookedHint": "Pesa la olla con la preparación lista y réstale lo que pesa vacía.",
+    "ingredients": "Ingredientes en crudo",
+    "rawAmount": "Cantidad en crudo",
+    "addIngredient": "Agregar ingrediente",
+    "removeIngredient": "Quitar",
+    "removeIngredientLabel": "Quitar {{name}} de la receta",
+    "missingIngredient": "Ingrediente que ya no está en el catálogo",
+    "preview": "Valores calculados",
+    "previewPending": "Completa el peso cocido y las cantidades para ver los valores.",
+    "previewKcal": "{{per100}} kcal por 100 g · {{serving}} kcal por porción de {{grams}} g",
+    "previewNoKcal": "Sin dato de energía: algún ingrediente no la trae.",
+    "previewNoData": "Algún ingrediente no trae todos los nutrientes: la receta los mostrará como «Sin dato».",
+    "save": "Guardar receta",
+    "remove": "Eliminar receta",
+    "removed": "Se eliminó la receta {{name}}.",
+    "edit": "Editar receta",
+    "oneServing": "1 porción",
+    "detailIngredients": "Ingredientes",
+    "detailCooked": "{{servings}} porciones de {{grams}} g, con {{cooked}} g cocidos.",
+    "nameError": "Escribe un nombre.",
+    "servingsError": "Escribe un número entero de porciones, entre 1 y 100.",
+    "weightError": "Escribe el peso de la preparación cocida, en gramos.",
+    "noIngredients": "Agrega al menos un ingrediente.",
+    "amountError": "Escribe la cantidad en crudo, mayor que 0."
+  },
+  "ingredient": {
+    "title": "Agregar ingrediente",
+    "placeholder": "Busca un alimento o producto",
+    "noResults": "Sin resultados para «{{query}}». Prueba con otra palabra."
+  },
+  "servings": {
+    "title": "Tus porciones",
+    "saveAmount": "Guardar {{amount}} como porción",
+    "name": "Nombre de la porción",
+    "save": "Guardar porción",
+    "nameError": "Ponle un nombre, por ejemplo «Mi plato de almuerzo».",
+    "remove": "Quitar",
+    "removeLabel": "Quitar la porción {{name}}",
+    "removed": "Se quitó la porción {{name}}.",
+    "saved": "Se guardó la porción {{name}}."
   }
 }
