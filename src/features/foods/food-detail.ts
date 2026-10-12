@@ -8,7 +8,7 @@ export type Serving = { label: string; grams: number; isDefault: boolean };
 /** Everything the food detail shows, from catalog.db, off.db or the own foods. */
 export type FoodDetail = FoodSnapshot & {
   /** Where the values come from, for the confidence label. */
-  source: 'tpca' | 'curated' | 'off' | 'custom';
+  source: 'tpca' | 'curated' | 'off' | 'custom' | 'recipe';
   kind: 'generic' | 'dish' | 'branded' | null;
   /** Sold to be prepared (powder, concentrate): its octagons would apply once prepared. */
   needsPreparation: boolean;
@@ -25,6 +25,19 @@ export type FoodDetail = FoodSnapshot & {
    * food. `name` is null when the food is no longer in the catalog.
    */
   linked: { foodKey: string; name: string | null; quality: string | null } | null;
+  /** An own recipe (phase 6): its servings, cooked weight and ingredients as they are now. */
+  recipe: {
+    servings: number;
+    finalCookedGrams: number;
+    ingredients: {
+      origin: 'catalog' | 'off' | 'custom';
+      foodKey: string;
+      /** null when the food is no longer in its database. */
+      name: string | null;
+      amount: number;
+      basis: '100g' | '100ml' | null;
+    }[];
+  } | null;
 };
 
 type NutritionRow = {
@@ -85,5 +98,6 @@ export function offProductDetail(product: OffProduct): FoodDetail {
     servings: [],
     servingAmount: null,
     linked: null,
+    recipe: null,
   };
 }

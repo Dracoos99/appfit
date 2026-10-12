@@ -36,7 +36,7 @@ type Loaded = { status: 'loading' } | { status: 'missing' } | { status: 'ready';
 
 function refParam(origin: string | undefined, key: string | undefined): FoodRef | null {
   if (key === undefined || key === '') return null;
-  return origin === 'catalog' || origin === 'off' || origin === 'custom'
+  return origin === 'catalog' || origin === 'off' || origin === 'custom' || origin === 'recipe'
     ? { origin, foodKey: key }
     : null;
 }

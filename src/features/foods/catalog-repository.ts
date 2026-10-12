@@ -113,6 +113,7 @@ export async function getCatalogFood(
     })),
     servingAmount: null,
     linked: null,
+    recipe: null,
   };
 }
 

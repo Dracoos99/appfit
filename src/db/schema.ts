@@ -88,7 +88,8 @@ export const settings = sqliteTable(
 // --- Diary (phase 3) ---
 
 const MEAL = ['breakfast', 'lunch', 'dinner', 'snacks'] as const;
-const ORIGIN = ['catalog', 'off', 'custom', 'quick'] as const;
+/** 'recipe' (phase 6) is an own recipe; 'quick' a quick entry without a food. */
+const ORIGIN = ['catalog', 'off', 'custom', 'quick', 'recipe'] as const;
 /** '100g' and '100ml' copy the food's basis; 'entry' means the values are for the whole entry. */
 const ENTRY_BASIS = ['100g', '100ml', 'entry'] as const;
 const FOOD_BASIS = ['100g', '100ml'] as const;
@@ -210,4 +211,49 @@ export const waterLog = sqliteTable(
     amountMl: real('amount_ml').notNull(),
   },
   (table) => [index('water_log_date').on(table.date)],
+);
+
+// --- Recipes and personal servings (phase 6) ---
+
+/**
+ * An own recipe. Its values per 100 g are calculated from the ingredients over the final
+ * cooked weight, each time it is read; a diary entry keeps its own copy, as always.
+ */
+export const recipes = sqliteTable('recipes', {
+  ...syncColumns,
+  name: text('name').notNull(),
+  servings: integer('servings').notNull(),
+  finalCookedGrams: real('final_cooked_grams').notNull(),
+});
+
+/**
+ * One ingredient of a recipe, by its stable reference only: no copy of its name or values,
+ * so no Open Food Facts data is copied outside the diary and off_cache.
+ */
+export const recipeItems = sqliteTable(
+  'recipe_items',
+  {
+    ...syncColumns,
+    recipeId: text('recipe_id').notNull(),
+    origin: text('origin', { enum: ['catalog', 'off', 'custom'] }).notNull(),
+    foodKey: text('food_key').notNull(),
+    /** Raw grams, or milliliters for a food per 100 ml. */
+    amount: real('amount').notNull(),
+    position: integer('position').notNull(),
+  },
+  (table) => [index('recipe_items_recipe').on(table.recipeId)],
+);
+
+/** "Mi plato de almuerzo": an amount of a food saved with a name. */
+export const savedServings = sqliteTable(
+  'saved_servings',
+  {
+    ...syncColumns,
+    origin: text('origin', { enum: ORIGIN }).notNull(),
+    foodKey: text('food_key').notNull(),
+    label: text('label').notNull(),
+    /** Grams, or milliliters for a food per 100 ml. */
+    amount: real('amount').notNull(),
+  },
+  (table) => [index('saved_servings_food').on(table.origin, table.foodKey)],
 );

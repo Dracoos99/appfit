@@ -299,7 +299,8 @@
     "copiedValues": "Valores guardados al registrarlo; no cambian si se corrige el catálogo.",
     "labelServing": "Porción de la etiqueta",
     "linkedValues": "Valores de «{{name}}» ({{quality}}): el envase no trae tabla nutricional.",
-    "linkedMissing": "El alimento enlazado ya no está en el catálogo, así que este producto no tiene valores."
+    "linkedMissing": "El alimento enlazado ya no está en el catálogo, así que este producto no tiene valores.",
+    "source_recipe": "Receta propia"
   },
   "nutrients": {
     "energyKcal": "Energía",
@@ -593,6 +594,7 @@
     "origin_catalog": "Tablas del INS",
     "origin_off": "Open Food Facts",
     "origin_custom": "Alimento propio",
-    "origin_quick": "Ingreso rápido"
+    "origin_quick": "Ingreso rápido",
+    "origin_recipe": "Receta propia"
   }
 }

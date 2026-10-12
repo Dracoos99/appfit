@@ -6,6 +6,7 @@ import {
   setFavorite,
 } from '../diary-repository';
 import { saveOffCache } from '../off-cache-repository';
+import { addSavedServing, saveRecipe } from '../recipe-repository';
 import { addWater, removeWater } from '../water-repository';
 import {
   addWeight,
@@ -112,6 +113,16 @@ export function fillUserDb(db: UserDb, env: RecordEnv): void {
   });
   setFavorite(db, env, { origin: 'catalog', foodKey: 'tpca:SS155' }, true);
   setDayComplete(db, env, '2026-10-11', true);
+  saveRecipe(db, env, {
+    name: 'Arroz con pollo',
+    servings: 4,
+    finalCookedGrams: 1800,
+    items: [
+      { origin: 'catalog', foodKey: 'tpca:A12', amount: 400 },
+      { origin: 'off', foodKey: '7750000000017', amount: 250.5 },
+    ],
+  });
+  addSavedServing(db, env, { origin: 'catalog', foodKey: 'tpca:SS155' }, 'Mi plato', 380);
   saveOffCache(db, env, '7750000000017', {
     status: 'found',
     product: {

@@ -1,9 +1,10 @@
 import { createCustomFood, type CustomFoodData } from '@/db/diary-repository';
 import { saveOffCache } from '@/db/off-cache-repository';
+import { saveRecipe } from '@/db/recipe-repository';
 import { asyncSqlite, copyOfBundledDb } from '@/db/testing/async-sqlite';
 import { createTestUserDb, testEnv } from '@/db/testing/test-user-db';
 
-import { loadCustomFoods, loadFood, type FoodDatabases } from './load-food';
+import { loadCustomFoods, loadFood, loadRecipes, type FoodDatabases } from './load-food';
 
 const catalog = asyncSqlite(copyOfBundledDb('catalog.db'));
 const off = asyncSqlite(copyOfBundledDb('off.db'));
@@ -133,5 +134,47 @@ describe('loadCustomFoods', () => {
     const foods = await loadCustomFoods(dbs);
     expect(foods.map((f) => f.name)).toEqual(['A enlazado', 'B propio']);
     expect(foods[0].values.energyKcal).not.toBeNull();
+  });
+});
+
+describe('loadFood with a recipe', () => {
+  it('reads the ingredients now and calculates the values over the cooked weight', async () => {
+    const dbs = databases();
+    const rice = await loadFood(dbs, { origin: 'catalog', foodKey: 'tpca:A12' });
+    const id = saveRecipe(dbs.user, testEnv(), {
+      name: 'Mazamorra de cebada',
+      servings: 2,
+      finalCookedGrams: 600,
+      items: [{ origin: 'catalog', foodKey: 'tpca:A12', amount: 150 }],
+    });
+
+    const recipe = await loadFood(dbs, { origin: 'recipe', foodKey: id });
+    expect(recipe).toMatchObject({
+      origin: 'recipe',
+      source: 'recipe',
+      name: 'Mazamorra de cebada',
+      basis: '100g',
+      servingAmount: 300,
+      recipe: {
+        servings: 2,
+        finalCookedGrams: 600,
+        ingredients: [{ foodKey: 'tpca:A12', name: rice?.name, amount: 150, basis: '100g' }],
+      },
+    });
+    expect(recipe?.values.energyKcal).toBeCloseTo(
+      ((rice?.values.energyKcal as number) * 150) / 600,
+      10,
+    );
+  });
+
+  it('lists the recipes for the search', async () => {
+    const dbs = databases();
+    saveRecipe(dbs.user, testEnv(), {
+      name: 'Sopa',
+      servings: 1,
+      finalCookedGrams: 300,
+      items: [{ origin: 'catalog', foodKey: 'tpca:A12', amount: 50 }],
+    });
+    expect((await loadRecipes(dbs)).map((r) => r.name)).toEqual(['Sopa']);
   });
 });

@@ -19,6 +19,8 @@ export function confidenceKey(food: { origin: Origin; quality: string | null }) 
       return 'food.source_off';
     case 'custom':
       return 'food.source_custom';
+    case 'recipe':
+      return 'food.source_recipe';
     case 'quick':
       return 'diary.quickEntry';
     case 'catalog':
