@@ -2,12 +2,12 @@
 
 Este archivo existe para continuar el trabajo en una sesión de Claude Code en la nube, que no ve la conversación ni la memoria local de la sesión anterior. Contiene el plan aprobado por el dueño, el avance y el contexto que no está en otros documentos. **Se borra al cerrar la fase 5.**
 
-## Avance al 11 de octubre de 2026
+## Avance al 12 de octubre de 2026
 
-- Fases 0 a 3 cerradas con etiqueta. La fase 3 se cerró sin las pruebas en el teléfono, por decisión del dueño.
-- Fase 4: paso 1 hecho (pipeline de bebidas, `off.db` v2, `needsPreparation` en `FoodDetail`). Paso 3 empezado: `src/features/scanner/barcode.ts` y `rate-limit.ts`.
-- Siguiente: paso 2 (instalar `expo-camera`) y el resto del paso 3.
-- Las decisiones F4-1 a F4-4 y F5-1 a F5-3 ya están en `docs/01-decisiones.md`; la regla de bebidas y los octógonos verificados, en `docs/02-datos-alimentos.md` §4.
+- Fases 0 a 4 cerradas con etiqueta. Las fases 3 y 4 se cerraron sin las pruebas en el teléfono, por decisión del dueño; sus pasos están en `desarrollo.md`.
+- Fase 4: decisiones F4-1 a F4-11 en `docs/01-decisiones.md`.
+- Siguiente: paso 9 (paquetes de la fase 5).
+- Las decisiones F5-1 a F5-3 ya están en `docs/01-decisiones.md`.
 
 ## Contexto que no está en el repo
 
@@ -240,7 +240,7 @@ En `src/features/progress/`:
 5. ✅ Escáner, búsqueda en la caché y carga de los enlazados.
 6. ✅ Formulario de etiqueta, enlace, octógonos y porción en el detalle.
 7. ✅ Ajustes y Acerca de.
-8. Documentos y etiqueta `fase-4`, con las pruebas en el teléfono anotadas como pendientes por decisión del dueño.
+8. ✅ Documentos y etiqueta `fase-4`, con las pruebas en el teléfono anotadas como pendientes por decisión del dueño.
 
 **Fase 5**
 

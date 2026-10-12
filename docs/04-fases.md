@@ -164,6 +164,17 @@ Criterios de aceptación:
 - Un producto creado se encuentra después por código y por nombre.
 - Las pruebas de octógonos pasan para valores justo por debajo, en el umbral y por encima.
 
+Notas de la implementación (12 de octubre de 2026): decisiones F4-1 a F4-11 en `01-decisiones.md`. `off.db` pasó a `schema_version` 2 con la regla de bebidas y `needs_preparation`. La migración `0002_products` agregó `off_cache` y las columnas de etiqueta de `custom_foods`. Hace falta una development build nueva por `expo-camera`; se compilará una sola, al terminar la fase 5.
+
+Cómo se cubren los criterios:
+
+- Diez productos de la despensa: cada código se busca en propios, catálogo, `off.db`, `off_cache` y la API (`src/features/scanner/lookup.test.ts` y `lookup-sources.test.ts`), y sin resultado la pantalla ofrece "Crear producto desde la etiqueta" con el código ya escrito. Se comprueba en el teléfono.
+- Sin conexión: `lookup-sources.test.ts` encuentra un producto de `off.db` con la API caída, y un código desconocido devuelve "sin conexión" sin bloquear.
+- Un producto creado se encuentra por código (`findCustomFoodByBarcode`, en `diary-repository.test.ts` y `lookup-sources.test.ts`) y por nombre (bloque "Tus alimentos" de la búsqueda).
+- Octógonos: `src/features/foods/octagons.test.ts` prueba justo por debajo, en el umbral y por encima, para sólidos y bebidas, y `octagon-panel.test.tsx` lo que se muestra.
+
+**Estado**: cerrada el 12 de octubre de 2026, etiqueta `fase-4`, por decisión del dueño sin las pruebas en el teléfono. Se harán junto con las de las fases 3 y 5, con los pasos de `desarrollo.md`. Las pruebas automáticas, el linter, los tipos y `expo export` pasaron. `expo-doctor` pasó 19 de 21 comprobaciones; las otras dos necesitan conexión a `exp.host` y a React Native Directory, que el entorno en la nube no tenía.
+
 ## Fase 5 · Seguimiento
 
 **Objetivo**: ver el progreso y no perder los datos.
@@ -244,6 +255,7 @@ Ayuno intermitente, plan de comidas con lista de compras, importar recetas desde
 - Editar las comidas del día (decisión A6) desde la pantalla Ajustes, que aún no tiene fase. En la fase 3 son cuatro fijas (F3-6).
 - Copiar una comida a otra comida distinta (el almuerzo de ayer como cena de hoy). En la fase 3 se copia a la misma comida (F3-13).
 - Probar la `TabBar` con vidrio en Android; en la fase 3 se usa la versión sólida (F3-4).
+- Editar y borrar los alimentos y productos propios. En la fase 4 solo se crean; un código mal escrito no se puede corregir.
 
 Las ideas nuevas que surjan durante el desarrollo se anotan aquí.
 

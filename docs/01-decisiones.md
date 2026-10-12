@@ -217,6 +217,20 @@ Tomadas con el dueño el 11 de octubre de 2026. El dueño pidió hacer las dos f
 | F5-2 | Recordatorios | Inexactos, sin el permiso `SCHEDULE_EXACT_ALARM` | Android puede dispararlos hasta una hora después de la hora elegida, nunca antes. La alarma exacta exige que la persona la active a mano en los ajustes del sistema, y la app no podría comprobarlo sin código nativo propio. `expo-notifications` los reprograma después de un reinicio |
 | F5-3 | Hora de los recordatorios | Selector nativo `@react-native-community/datetimepicker` | Es el reloj de Android de siempre. Entra en la misma development build que los demás paquetes nativos |
 
+## Decisiones de la fase 4 (al implementarla)
+
+Tomadas el 12 de octubre de 2026, al implementar la fase.
+
+| # | Decisión | Resultado | Motivo o consecuencia |
+|---|---|---|---|
+| F4-5 | Formas de un código | Cada fuente local se consulta con todas las formas del código (`barcodeCandidates`): UPC-A con y sin el `0` inicial, UPC-E expandido y un GTIN-14 sin su `0`. A la API se le pregunta por la forma que guarda Open Food Facts (8 o 13 dígitos; un UPC-E, expandido) | Open Food Facts guarda un UPC-A como EAN-13 con un cero delante, y un producto propio guarda los dígitos tal como se escribieron o leyeron |
+| F4-6 | Respuestas de la API que no son un producto | Un producto con un valor imposible (las mismas reglas que el pipeline) cuenta como no encontrado y se guarda como `not_found`. Sin conexión, con el límite o con un error del servidor no se guarda nada, y la pantalla ofrece crear el producto desde la etiqueta | Un error de un colaborador de Open Food Facts no entra a la app, y un fallo de red nunca bloquea el registro |
+| F4-7 | Producto sin tabla nutricional | Se enlaza solo a un alimento del catálogo (`linked_origin` = `catalog`). Sus columnas nutricionales quedan en `NULL` y, al cargarlo, toma los valores y la base del alimento enlazado; el registro del diario copia esos valores, como cualquier otro. Si el alimento enlazado sale del catálogo, el producto queda sin valores y lo dice | Los valores tienen una fuente identificable y no se copian a `user.db` fuera del registro. La elección vuelve de `/link-food` al formulario con un store de Zustand, porque los parámetros de `expo-router` solo van hacia adelante |
+| F4-8 | Valores por porción | Se convierten a 100 g o 100 ml con `perServingTo100`, sin redondear. El límite de 100 g por 100 g se aplica después de convertir. La porción se guarda en `serving_amount` y es un atajo y la cantidad inicial, después de la última cantidad usada y de la porción por defecto del catálogo | Se cumple la regla de guardar por 100 sin perder la porción de la etiqueta |
+| F4-9 | Octógonos en el detalle | Solo para Open Food Facts y para los productos propios con valores propios. Se dibujan con SVG en `color-chrome` con borde y texto en `color-on-dark`, con la leyenda oficial en mayúsculas, la nota "Calculado por AppFit con los datos de la etiqueta" y la lista de los datos que faltan | La leyenda en mayúsculas es una excepción a la regla de la guía, porque reproduce un símbolo legal. Un dato faltante se dice; nunca se lee como "sin advertencia" |
+| F4-10 | Búsqueda por nombre en `off_cache` | En TypeScript con `matchesQuery`, como F3-7, después de los resultados de `off.db` y sin repetir códigos | Son pocas filas y viven en `user.db` |
+| F4-11 | Ajustes | `/settings` se abre desde un botón con ícono en Perfil. Apariencia se mudó allí, y "Acerca de" (`/about`) lee las atribuciones de las tablas `meta` de `catalog.db` y `off.db` | La lista de pantallas de la versión 1.0 ubica la apariencia y las atribuciones en Ajustes. El texto mostrado siempre coincide con los datos instalados |
+
 ## Fuentes
 
 - [Expo SDK: versiones y requisitos](https://docs.expo.dev/versions/latest/)

@@ -98,7 +98,7 @@ Mientras el archivo tenga menos de 30 filas, `build_catalog` falla sin copiar na
 
 ## Datos del usuario (`user.db`)
 
-`user.db` es la base de lectura y escritura del teléfono: perfil, objetivos, pesos, ajustes y, desde la fase 3, el diario, los alimentos propios, los favoritos y la marca de día completo. Se maneja con Drizzle (`src/db/schema.ts`) y sus migraciones viven en `src/db/migrations/`, generadas por drizzle-kit y aplicadas al arrancar la app.
+`user.db` es la base de lectura y escritura del teléfono: perfil, objetivos, pesos, ajustes y, desde la fase 3, el diario, los alimentos propios, los favoritos y la marca de día completo. La fase 4 agregó `off_cache` (respuestas de la API de Open Food Facts) y las columnas de etiqueta de los productos propios. Se maneja con Drizzle (`src/db/schema.ts`) y sus migraciones viven en `src/db/migrations/`, generadas por drizzle-kit y aplicadas al arrancar la app.
 
 Para cambiar el esquema:
 
@@ -125,6 +125,7 @@ Cuándo hay que compilar de nuevo la development build:
 
 - Al agregar o quitar un paquete con código nativo (por ejemplo `expo-camera`).
 - Ejemplo: en la fase 2 se agregaron `react-native-svg` y `expo-crypto`, y la development build se volvió a compilar (11 de octubre de 2026). Una build anterior a eso falla al abrir.
+- La fase 4 agregó `expo-camera` y la fase 5 agrega sus propios paquetes nativos: después de la fase 5 hace falta **una** development build nueva para las dos. Una build anterior puede fallar al abrir, porque le faltan esos módulos nativos.
 - Al cambiar configuración nativa: identificador, nombre, esquema, ícono, splash, plugins o permisos en `app.json` o `app.config.ts`.
 
 No hace falta compilar al cambiar TypeScript, textos, estilos ni los archivos de `assets/db/` (`catalog.db`, `off.db`, `manifest.json`): Metro los sirve, y la app vuelve a copiar una base cuando cambia su versión.
@@ -198,4 +199,22 @@ Con la development build de la fase 2 (no hace falta compilar otra) y `npm start
 7. **Navegar y copiar.** Toca la flecha **‹** para ir a ayer (vacío): aparece **Ir a hoy**. Vuelve a hoy, ve a mañana con **›** y toca **Copiar el día anterior**: se copian los cuatro registros; **Deshacer** los quita. En mañana, en Cena, **Copiar de otro día** → elige **Hoy**: se copian el lomo saltado y el ingreso rápido.
 8. **Favoritos y alimento propio.** En el detalle de un alimento toca la estrella; al abrir Buscar sin escribir aparece en **Favoritos**, y lo que registraste aparece en **Recientes**. Toca **Crear alimento propio**, ponle nombre y 250 en Proteína: dice que no puede pasar de 100 g. Corrígelo, guarda y agrégalo desde el detalle que se abre.
 9. **Día completo.** Activa **Día completo** al final de Hoy, cambia de día y vuelve: sigue activado.
-10. **Temas.** Repite una pantalla en tema oscuro (Perfil → Apariencia) y revisa que la barra y los textos se lean bien.
+10. **Temas.** Repite una pantalla en tema oscuro (Perfil → ícono de Ajustes → Apariencia; desde la fase 4 la apariencia está en Ajustes) y revisa que la barra y los textos se lean bien.
+
+## Pruebas de la fase 4 en el teléfono
+
+Con la development build nueva (ver "Compilaciones con EAS") y `npm start`. Ten a mano diez productos envasados de la despensa.
+
+1. **Permiso.** Hoy → **Agregar** en Snacks → **Escanear código**. Android pide el permiso de la cámara, sin micrófono. Niégalo: la pantalla explica para qué es y ofrece **Permitir la cámara**. Niégalo otra vez (o elige "No volver a preguntar"): aparece **Abrir ajustes**, que lleva a los permisos de AppFit Dev. Concédelo allí y vuelve.
+2. **Escanear.** Apunta a un código de barras: se lee una sola vez y abre el detalle. Vuelve a Buscar y repite con los diez productos. Cada uno se encuentra o lleva a "Crear producto desde la etiqueta" con el código ya escrito. Anota cuáles vinieron de Open Food Facts por internet: la segunda vez abren al instante, desde la caché.
+3. **Escribir el código.** En Escanear, toca **Escribir el código** y prueba:
+   - `7750236173896` (Inca Kola 500 ml, menos calorías): Advertencias dice "No supera ningún límite de la ley de octógonos".
+   - `04998606` (Inca Kola, EAN-8): octógono **ALTO EN AZÚCAR** (11 g por 100 ml) y "Sin datos para calcular: grasas saturadas".
+   - `0041789002984` (ramen Maruchan): sin octógonos, porque es un producto para preparar.
+   - `7750182002364` (último dígito mal): "Revisa el código".
+4. **Sin conexión.** Activa el modo avión (Metro sigue abierto si ya cargó; no recargues). Escanea un producto de `off.db` o de la caché: se abre igual. Escanea uno nuevo: dice "Sin conexión" y ofrece crearlo. Desactiva el modo avión.
+5. **Producto desde la etiqueta, por porción.** Con un código que no se encontró, toca **Crear producto desde la etiqueta**. Elige **Valores por → Porción**, **Gramos**, tamaño `30`, y copia la tabla por porción de la etiqueta. Guarda: el detalle muestra los valores por 100 g (el triple de los de 30 g, más o menos), el atajo **Porción de la etiqueta · 30 g** y la cantidad empieza en 30 g. Si la etiqueta trae sodio, azúcar y grasas saturadas, revisa los octógonos.
+6. **Encontrarlo de nuevo.** Vuelve a escanear ese mismo producto: abre tu producto ("Alimento propio"). Busca su nombre en Buscar: aparece en **Tus alimentos**. Crea otro producto con el mismo código: dice "Ya tienes otro producto con este código".
+7. **Sin tabla nutricional.** Crea un producto, activa **El envase no trae la tabla nutricional**, toca **Elegir alimento parecido**, busca `pan` y elige uno. Guarda: el detalle dice "Valores de «…» (Tabla del INS): el envase no trae tabla nutricional." y no muestra octógonos.
+8. **Ajustes y Acerca de.** Perfil → ícono de **Ajustes** (arriba a la derecha): Apariencia funciona como antes. **Acerca de AppFit** muestra la versión, el aviso de estimaciones, la cita completa de las TPCA con autores e ISBN, la atribución de Open Food Facts con la fecha de los datos y los enlaces, que abren el navegador.
+9. **Temas.** Revisa el escáner, el formulario y los octógonos en tema oscuro.
