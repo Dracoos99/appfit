@@ -1,0 +1,1 @@
+ALTER TABLE `goals` ADD `tdee_source` text DEFAULT 'formula' NOT NULL;

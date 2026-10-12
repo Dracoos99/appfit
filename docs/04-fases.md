@@ -251,6 +251,12 @@ Criterios de aceptación (acordados con el dueño el 12 de octubre de 2026, con 
 - La app propone el objetivo nuevo con el cálculo explicado; nunca lo cambia sin que la persona lo acepte. Rechazarlo no vuelve a proponerlo durante una semana.
 - El objetivo nuevo conserva el tipo, el ritmo y el modo de macros, y pasa por los mismos límites de seguridad de 03 §6.
 
+Notas de la implementación (12 de octubre de 2026): decisiones F7-1 a F7-5 en `01-decisiones.md`. Migración `0005_adaptive` (`goals.tdee_source`). Progreso tiene la sección "Ajuste con tus datos", que lleva a `/adaptive`: el cálculo paso a paso, lo que falta cuando no hay datos suficientes y la propuesta con "Aceptar el nuevo objetivo" o "Mantener mi objetivo".
+
+Cómo se cubren los criterios: `src/calc/adaptive.test.ts` reproduce las 2 630 kcal a través de la ventana, prueba el suavizado, el tope y cada falta de datos; `goal.test.ts`, los límites de seguridad sobre el gasto observado; `adaptive-proposal.test.ts`, la propuesta, la espera de una semana y que no se proponga nada sin datos; `adaptive-parts.test.tsx`, lo que se muestra.
+
+**Estado**: implementada; faltan las pruebas en el teléfono (pasos en `desarrollo.md`). No se crea la etiqueta `fase-7` hasta cerrar la fase 6, que espera las fuentes de datos.
+
 ### Fase 8 · Cuentas y sincronización
 
 Supabase con autenticación, sincronización de `user.db`, catálogo compartido con productos aportados por los usuarios y un proceso de revisión, política de privacidad y consentimiento. Antes de empezar hay que revisar las obligaciones de la Ley 29733 y definir cómo se moderan los aportes.

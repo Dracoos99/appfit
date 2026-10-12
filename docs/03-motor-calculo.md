@@ -224,6 +224,8 @@ Diseño inicial, que habrá que afinar con datos reales:
 
 Requisito para las fases anteriores: el diario necesita la opción "día completo", porque un día registrado a medias arruina la estimación.
 
+Cómo quedó en la fase 7 (decisiones F7-1 a F7-5): la ventana termina ayer; un día cuenta si está completo y su energía no es parcial; los pesajes se cuentan en promedio (`ceil(2 × días transcurridos / 7)`); el gasto anterior es el del objetivo vigente; y el objetivo nuevo pasa por los límites de la sección 6 con `computeGoal(…, { tdee })`. El código está en `src/calc/adaptive.ts` y `src/features/progress/adaptive-proposal.ts`.
+
 ## Fuentes
 
 - [Mifflin MD, St Jeor ST y otros. A new predictive equation for resting energy expenditure in healthy individuals (1990)](https://pubmed.ncbi.nlm.nih.gov/2305711/)

@@ -28,6 +28,8 @@ const SETTING_DEFAULTS = {
   water_goal_ml: DEFAULT_WATER_GOAL_ML,
   /** Phase 5: by meal and for the weight, { on, time: 'HH:MM' }; all off by default. */
   reminders: DEFAULT_REMINDERS as Reminders,
+  /** Phase 7: the day the person rejected an adaptive proposal; none for a week after. */
+  adaptive_rejected_on: null as LocalDate | null,
 };
 export type SettingKey = keyof typeof SETTING_DEFAULTS;
 
@@ -164,10 +166,21 @@ export function restoreWeight(db: UserDb, env: RecordEnv, id: string): void {
 }
 
 /** A new goal is a new row: the history keeps every previous goal. */
-export function addGoal(db: UserDb, env: RecordEnv, goal: GoalData): void {
+export function addGoal(db: UserDb, env: RecordEnv, goal: GoalData): string {
+  const record = newRecord(env);
   db.insert(goals)
-    .values({ ...newRecord(env), ...goal })
+    .values({ ...record, ...goal })
     .run();
+  return record.id;
+}
+
+/**
+ * Soft delete of a goal just added («Deshacer» after accepting an adaptive proposal): the
+ * previous goal is the current one again.
+ */
+export function removeGoal(db: UserDb, env: RecordEnv, id: string): void {
+  const now = utcTimestamp(env.now());
+  db.update(goals).set({ deletedAt: now, updatedAt: now }).where(eq(goals.id, id)).run();
 }
 
 /** One setting's row, to watch it with useLiveQuery; read the value with settingValue. */

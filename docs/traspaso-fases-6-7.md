@@ -40,4 +40,6 @@ Plan y avance de las fases 6 y 7, para continuar en otra sesión. **Se borra al 
 ## Avance
 
 - Fase 6, parte 1: hecha (migración `0004_recipes`, cálculo, pantallas de receta e ingredientes, porciones personales).
+- Fase 7: implementada (motor, migración `0005_adaptive`, propuesta, `/adaptive` y sección en Progreso). Sin etiqueta hasta cerrar la fase 6.
+- Siguiente: maquinaria del pipeline para la parte 2 y 3 (cargas y validaciones de `curated/`, cálculo de recetas estándar, completado con USDA, orden en la búsqueda), probada con datos de prueba. Después, la extracción real cuando haya red.
 - Red: hasta ahora el entorno sigue rechazando `www.ins.gob.pe`, `repositorio.ins.gob.pe` y `fdc.nal.usda.gov` (403 del proxy). Comprobar con `curl -sS -o /dev/null -w '%{http_code}' https://fdc.nal.usda.gov` antes de la parte 2.

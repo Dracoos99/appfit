@@ -10,6 +10,7 @@ import {
   getSetting,
   listGoals,
   listWeights,
+  removeGoal,
   removeWeight,
   restoreWeight,
   saveOnboarding,
@@ -210,5 +211,19 @@ describe('reminders setting', () => {
     const changed = { ...DEFAULT_REMINDERS, lunch: { on: true, time: '12:45' } };
     setSetting(db, testEnv(), 'reminders', changed);
     expect(getSetting(db, 'reminders')).toEqual(changed);
+  });
+});
+
+describe('removing a goal', () => {
+  it('brings back the previous goal as the current one («Deshacer»)', () => {
+    const db = createTestUserDb();
+    const env = testEnv();
+    addGoal(db, env, goalData({ targetKcal: 1800 }));
+    const id = addGoal(db, env, goalData({ targetKcal: 1950 }));
+    expect(getCurrentGoal(db)?.targetKcal).toBe(1950);
+
+    removeGoal(db, env, id);
+    expect(getCurrentGoal(db)?.targetKcal).toBe(1800);
+    expect(listGoals(db)).toHaveLength(1);
   });
 });

@@ -35,14 +35,22 @@ export type AdaptiveInput = {
 
 export type InsufficientReason = 'few_days' | 'few_complete_days' | 'few_weighings';
 
+/** What the window has and what it needs, so the screen can say how much is missing. */
+export type AdaptiveCounts = {
+  windowStart: LocalDate;
+  windowEnd: LocalDate;
+  elapsedDays: number;
+  /** Complete days with an energy total that is not partial. */
+  usableDays: number;
+  requiredUsableDays: number;
+  weighings: number;
+  requiredWeighings: number;
+};
+
 export type AdaptiveResult =
-  | { status: 'insufficient'; reasons: InsufficientReason[] }
-  | {
+  | ({ status: 'insufficient'; reasons: InsufficientReason[] } & AdaptiveCounts)
+  | ({
       status: 'ok';
-      windowStart: LocalDate;
-      windowEnd: LocalDate;
-      elapsedDays: number;
-      usableDays: number;
       meanIntakeKcal: number;
       trendStartKg: number;
       trendEndKg: number;
@@ -53,7 +61,7 @@ export type AdaptiveResult =
       /** The smoothed expenditure, within 10 % of the previous one. */
       newTdee: number;
       capped: boolean;
-    };
+    } & AdaptiveCounts);
 
 export function addDaysTo(date: LocalDate, days: number): LocalDate {
   const [year, month, day] = date.split('-').map(Number);
@@ -98,6 +106,17 @@ export function adaptiveTdee(input: AdaptiveInput): AdaptiveResult {
   );
   const weighings = new Set(input.weighingDates.filter(span)).size;
 
+  // With fewer than 21 elapsed days, what is needed is counted over 21.
+  const neededDays = Math.max(elapsedDays, ADAPTIVE.minDays);
+  const counts: AdaptiveCounts = {
+    windowStart,
+    windowEnd,
+    elapsedDays,
+    usableDays: usable.length,
+    requiredUsableDays: Math.ceil(ADAPTIVE.minCompleteShare * (neededDays + 1)),
+    weighings,
+    requiredWeighings: Math.ceil((ADAPTIVE.minWeighingsPerWeek * neededDays) / 7),
+  };
   const reasons: InsufficientReason[] = [];
   if (elapsedDays < ADAPTIVE.minDays) reasons.push('few_days');
   if (elapsedDays === 0 || usable.length < ADAPTIVE.minCompleteShare * (elapsedDays + 1)) {
@@ -109,7 +128,9 @@ export function adaptiveTdee(input: AdaptiveInput): AdaptiveResult {
   ) {
     reasons.push('few_weighings');
   }
-  if (reasons.length > 0 || !first || !last) return { status: 'insufficient', reasons };
+  if (reasons.length > 0 || !first || !last) {
+    return { status: 'insufficient', reasons, ...counts };
+  }
 
   const meanIntakeKcal =
     usable.reduce((sum, day) => sum + (day.energy.value as number), 0) / usable.length;
@@ -123,10 +144,7 @@ export function adaptiveTdee(input: AdaptiveInput): AdaptiveResult {
 
   return {
     status: 'ok',
-    windowStart,
-    windowEnd,
-    elapsedDays,
-    usableDays: usable.length,
+    ...counts,
     meanIntakeKcal,
     trendStartKg: first.trendKg,
     trendEndKg: last.trendKg,

@@ -240,3 +240,17 @@ Los valores salen del catálogo real. Ten a mano diez productos envasados de la 
 28. **Restaurar en una instalación limpia.** Desinstala AppFit Dev, vuelve a instalar la development build y completa el onboarding con cualquier dato. En Ajustes → **Restaurar respaldo**, elige el archivo del paso anterior: la página muestra la fecha del respaldo y cuántos registros trae de cada cosa. **Reemplazar mis datos con este respaldo** termina en "Listo: se restauró el respaldo". Revisa Hoy, Progreso, tus alimentos propios, favoritos, la apariencia y los recordatorios: todo vuelve. En Ajustes aparece **Compartir la copia anterior a la última restauración**.
 29. **Archivo equivocado.** **Restaurar respaldo** con una foto o un PDF dice "Ese archivo no es un respaldo de AppFit" y no cambia nada.
 30. **Temas.** Revisa Progreso, los gráficos, el panel de agua, Ajustes y la página de restaurar en tema oscuro.
+
+## Pruebas en el teléfono de las fases 6 y 7
+
+Con la development build de las fases 4 y 5 (las fases 6 y 7 no agregan paquetes nativos) y `npm start`. La parte de datos de la fase 6 (TAFERA, USDA y recetas estándar) tendrá sus propios pasos cuando esté.
+
+1. **Receta propia.** Buscar → **Crear receta**. Nombre `Arroz con pollo de prueba`, 4 porciones, peso final cocido `1800`. **Agregar ingrediente** → busca `arroz` → elige uno y escribe `400` g; agrega otro ingrediente y escribe su cantidad. "Valores calculados" muestra las kcal por 100 g y por porción de 450 g. **Guardar receta** abre su detalle con la etiqueta **Receta propia**, los ingredientes y el atajo **1 porción · 450 g**.
+2. **Comprobar el cálculo.** Con las kcal por 100 g de cada ingrediente (ábrelos desde Buscar), suma `kcal × gramos / 100` de todos y divide entre 18 (1,800 g / 100): debe dar lo mismo que la receta.
+3. **Registrar y editar.** Agrega la receta al almuerzo con **1 porción**. Vuelve a abrirla, **Editar receta**, cambia el peso cocido a `2000` y guarda: los valores bajan, y el registro del almuerzo no cambia.
+4. **Sin dato.** Agrega a una receta un ingrediente sin fibra (por ejemplo un producto propio sin ese campo): la fibra de la receta dice "Sin dato".
+5. **Buscar la receta.** Sin escribir nada, Buscar muestra **Tus recetas**; al escribir su nombre aparece en **Tus alimentos**.
+6. **Porción personal.** En el detalle de un alimento escribe `380` y toca **Guardar 380 g como porción**, ponle `Mi plato` y guarda: aparece como atajo y en **Tus porciones**. **Quitar** y **Deshacer** funcionan.
+7. **Eliminar receta.** **Editar receta** → **Eliminar receta** vuelve a Hoy con "Deshacer".
+8. **Gasto adaptativo sin datos.** En Progreso, la sección **Ajuste con tus datos** dice qué falta; **Ver el cálculo** muestra cuántos días con tendencia, días completos y pesajes hay y cuántos hacen falta.
+9. **Propuesta.** Después de 3 o 4 semanas de uso real, con casi todos los días marcados como completos y 2 pesajes por semana, Progreso dice "Hay un ajuste propuesto". **Ver la propuesta** explica cada paso; **Aceptar el nuevo objetivo** lo guarda (Perfil explica el GET "estimado con lo que registraste") y **Deshacer** lo revierte. **Mantener mi objetivo** no vuelve a proponer nada durante una semana.

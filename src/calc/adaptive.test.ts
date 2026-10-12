@@ -85,6 +85,8 @@ describe('adaptiveTdee', () => {
     expect(adaptiveTdee({ ...base, days })).toMatchObject({
       status: 'insufficient',
       reasons: ['few_complete_days'],
+      usableDays: 23,
+      requiredUsableDays: 24,
     });
   });
 
@@ -105,6 +107,8 @@ describe('adaptiveTdee', () => {
     expect(adaptiveTdee({ ...base, weighingDates: base.weighingDates.slice(0, 7) })).toMatchObject({
       status: 'insufficient',
       reasons: ['few_weighings'],
+      weighings: 7,
+      requiredWeighings: 8,
     });
   });
 

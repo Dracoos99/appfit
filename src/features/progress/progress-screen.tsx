@@ -20,11 +20,19 @@ import { useUndo } from '@/components/undo-bar';
 import { completeDaysQuery, entriesBetweenQuery } from '@/db/diary-repository';
 import { localDate } from '@/db/time';
 import { appEnv, userDb } from '@/db/user-db';
-import { goalsQuery, removeWeight, restoreWeight, weightsQuery } from '@/db/user-repository';
+import {
+  goalsQuery,
+  removeWeight,
+  restoreWeight,
+  settingQuery,
+  settingValue,
+  weightsQuery,
+} from '@/db/user-repository';
 import { addDays } from '@/features/diary/dates';
 import { formatKcal, formatLocalDate, formatNumber } from '@/i18n/format';
 import { space, useTheme } from '@/theme';
 
+import { adaptiveProposal, proposalInputFrom } from './adaptive-proposal';
 import { adherence, energyByDay } from './adherence';
 import { recalcSuggestion } from './recalc';
 import { latestTrend, trendInRange } from './weight-trend';
@@ -52,6 +60,7 @@ export function ProgressScreen() {
   const weekEntries = useLiveQuery(entriesBetweenQuery(userDb, week, weekEnd), [week]);
   const monthEntries = useLiveQuery(entriesBetweenQuery(userDb, since30, today), [since30]);
   const completeDays = useLiveQuery(completeDaysQuery(userDb, since30, today), [since30]);
+  const rejected = useLiveQuery(settingQuery(userDb, 'adaptive_rejected_on'));
 
   if (goals.updatedAt === undefined || weights.updatedAt === undefined) {
     return null;
@@ -104,6 +113,11 @@ export function ProgressScreen() {
       />
     );
   };
+
+  // --- Adaptive expenditure (phase 7) ---
+  const proposal = adaptiveProposal(
+    proposalInputFrom(userDb, today, settingValue('adaptive_rejected_on', rejected.data[0])),
+  );
 
   // --- Adherence ---
   const energy = energyByDay(monthEntries.data);
@@ -304,6 +318,27 @@ export function ProgressScreen() {
           {adherenceStat(t('progress.last7'), 7)}
           {adherenceStat(t('progress.last30'), 30)}
         </View>
+      </Section>
+
+      <Section title={t('adaptive.section')}>
+        {proposal.status === 'proposal' ? (
+          <Callout tone="info">{t('adaptive.proposalReady')}</Callout>
+        ) : (
+          <AppText variant="footnote" tone="secondary">
+            {proposal.status === 'waiting'
+              ? t('adaptive.waiting', { date: formatLocalDate(proposal.until) })
+              : proposal.status === 'insufficient'
+                ? t('adaptive.insufficient')
+                : proposal.status === 'blocked'
+                  ? t('adaptive.blocked')
+                  : t('adaptive.unchanged')}
+          </AppText>
+        )}
+        <Button
+          variant="secondary"
+          label={t(proposal.status === 'proposal' ? 'adaptive.seeProposal' : 'adaptive.see')}
+          onPress={() => router.push('/adaptive')}
+        />
       </Section>
     </Screen>
   );

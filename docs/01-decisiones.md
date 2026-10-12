@@ -248,6 +248,24 @@ Tomadas el 12 de octubre de 2026, al implementar la fase.
 | F5-13 | Quitar pesajes | Se puede quitar cualquier pesaje con "Deshacer", menos el único que quede | El perfil, el objetivo y los macros necesitan un peso actual; sin ninguno, sus pantallas no tendrían con qué calcular |
 | F5-12 | Navegación | Pestañas Hoy · Progreso · Perfil. `/weight` y `/restore` se abren encima. La confirmación de la restauración es una página con un botón `dangerSolid`, nunca un diálogo | Regla de la guía: lo que no se puede deshacer se confirma en la página |
 
+## Decisiones de las fases 6 y 7
+
+Tomadas el 12 de octubre de 2026. F6-1 y F7-1 las aprobó el dueño al planificar; el resto se tomó al implementar.
+
+| # | Decisión | Resultado | Motivo o consecuencia |
+|---|---|---|---|
+| F6-1 | Nutriente faltante en una receta propia | Si a algún ingrediente le falta un nutriente, la receta lo muestra como "Sin dato" | Nunca se subestima, y no hace falta guardar una marca de parcial en la receta ni en el diario |
+| F6-2 | Recetas propias en `user.db` | `recipes` (nombre, porciones, peso final cocido) y `recipe_items` (referencia `origin` + `food_key` y cantidad en crudo en g o ml, sin copiar nombres ni valores). Los valores por 100 g se calculan al leer la receta, sobre el peso final cocido; el registro del diario guarda su copia, como siempre | No se copian datos de Open Food Facts fuera del diario y de `off_cache`. Una corrección del catálogo actualiza las recetas, pero no los registros ya guardados |
+| F6-3 | Ingredientes | Del catálogo, de los alimentos propios y de Open Food Facts. Una receta no es ingrediente de otra. Un ingrediente que ya no existe deja la receta sin valores y lo dice | Evita ciclos y cálculos en cadena |
+| F6-4 | Peso final cocido | Obligatorio en la parte 1. Con los factores de cocido de TAFERA (parte 2) se podrá estimar cuando no se conozca | No se estima nada sin una fuente |
+| F6-5 | Recetas en la app | En la búsqueda van con los alimentos propios, en el bloque "Tus alimentos", y sin texto tienen su sección "Tus recetas". El detalle muestra los ingredientes, "1 porción" (peso cocido entre porciones) como atajo y "Editar receta" | Registrar una receta cuesta lo mismo que un alimento |
+| F6-6 | Porciones personales | `saved_servings` para cualquier alimento, producto o receta: nombre y cantidad, guardados desde el detalle y quitados con "Deshacer" | Es la "porción personal" de la fase 6 ("mi plato de almuerzo") |
+| F7-1 | Parámetros del gasto adaptativo | Los de `03-motor-calculo.md` §10 tal cual | Aprobado por el dueño |
+| F7-2 | Ventana | Termina ayer, porque hoy todavía se está registrando. Abarca 28 días transcurridos, o menos si la tendencia empieza después; los días transcurridos separan la primera y la última tendencia de la ventana | Con menos de 21 no se calcula |
+| F7-3 | Días y pesajes suficientes | Un día cuenta si está marcado completo y su energía no es parcial ni falta. Hacen falta el 80 % de los días de la ventana y, en promedio, 2 días con pesaje por semana: `ceil(2 × transcurridos / 7)`. La pantalla dice qué falta y cuánto | Un día a medias arruina la estimación (03 §10). El promedio evita depender de cómo caen las semanas del calendario |
+| F7-4 | Gasto anterior y objetivo nuevo | El gasto anterior es el del objetivo vigente. El objetivo nuevo conserva tipo, ritmo y modo de macros, usa el último pesaje y pasa por los límites de seguridad de 03 §6 sobre el gasto observado. `goals.tdee_source` (migración `0005_adaptive`) guarda si el gasto salió de la fórmula o de los datos, y Perfil lo explica | El motor sigue siendo el único que calcula objetivos |
+| F7-5 | Cuándo se propone | Como máximo una vez por semana: 7 días después del inicio del objetivo vigente o del último rechazo (`settings.adaptive_rejected_on`). No se propone si el objetivo redondeado no cambia. Aceptar y rechazar se pueden deshacer | 03 §10: "Un cambio semanal no supera el 10 %"; la app nunca cambia el objetivo sin avisar |
+
 ## Fuentes
 
 - [Expo SDK: versiones y requisitos](https://docs.expo.dev/versions/latest/)

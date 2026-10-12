@@ -94,7 +94,11 @@ export function GoalExplanation({ view }: { view: GoalView }) {
         <Row
           title={t('result.tdee')}
           value={kcal(view.tdee)}
-          explain={t('result.tdeeExplain', { factor: formatNumber(view.activityFactor, 3) })}
+          explain={
+            view.tdeeSource === 'adaptive'
+              ? t('result.tdeeAdaptiveExplain')
+              : t('result.tdeeExplain', { factor: formatNumber(view.activityFactor, 3) })
+          }
         />
         <Row
           title={t(`result.${view.goalType}`)}

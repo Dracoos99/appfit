@@ -65,6 +65,10 @@ export const goals = sqliteTable(
     formula: text('formula', { enum: FORMULA }).notNull(),
     bmr: real('bmr').notNull(),
     tdee: real('tdee').notNull(),
+    /** 'adaptive' when the TDEE was observed from intake and trend (phase 7, docs/03 §10). */
+    tdeeSource: text('tdee_source', { enum: ['formula', 'adaptive'] })
+      .notNull()
+      .default('formula'),
     requestedAdjustment: real('requested_adjustment').notNull(),
     /** JSON arrays of the engine's adjustment and note codes. */
     adjustments: text('adjustments').notNull(),

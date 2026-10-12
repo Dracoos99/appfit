@@ -33,8 +33,10 @@ export function buildGoal(
   goal: GoalInput,
   config: MacroConfig,
   on: LocalDate,
+  /** An observed expenditure (phase 7) instead of the activity factor. */
+  options: { tdee?: number } = {},
 ): BuiltGoal {
-  const result = computeGoal(profile, goal, on);
+  const result = computeGoal(profile, goal, on, options);
   if (result.status === 'blocked') {
     return { status: 'blocked', result };
   }
@@ -80,6 +82,7 @@ export function buildGoal(
     formula: energy.formula,
     bmr: energy.bmr,
     tdee: energy.tdee,
+    tdeeSource: energy.tdeeSource,
     requestedAdjustment: result.requestedAdjustment,
     adjustments: JSON.stringify(result.adjustments),
     notes: JSON.stringify(result.notes),

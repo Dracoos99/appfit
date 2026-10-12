@@ -145,7 +145,8 @@
     "blocked": {
       "under_18": "Para menores de 18 años solo se calcula el mantenimiento. Consulta a un profesional de salud.",
       "underweight": "Tu índice de masa corporal es {{bmi}}, menor que 18.5, así que no se calcula un déficit ni una recomposición. Puedes mantener tu peso o ganar músculo."
-    }
+    },
+    "tdeeAdaptiveExplain": "Estimado con lo que registraste en tus días completos y cómo cambió la tendencia de tu peso, en lugar del factor de actividad."
   },
   "onboarding": {
     "step": "Paso {{current}} de {{total}}",
@@ -646,5 +647,42 @@
     "removeLabel": "Quitar la porción {{name}}",
     "removed": "Se quitó la porción {{name}}.",
     "saved": "Se guardó la porción {{name}}."
+  },
+  "adaptive": {
+    "title": "Gasto adaptativo",
+    "subtitle": "Tu gasto real, estimado con lo que registras y cómo cambia la tendencia de tu peso.",
+    "section": "Ajuste con tus datos",
+    "proposalReady": "Hay un ajuste propuesto para tu objetivo, calculado con tus últimas semanas.",
+    "see": "Ver el cálculo",
+    "seeProposal": "Ver la propuesta",
+    "waiting": "La próxima revisión será el {{date}}. Mientras tanto, sigue marcando tus días completos y pesándote.",
+    "unchanged": "Tu gasto observado coincide con tu objetivo actual: no hace falta cambiarlo.",
+    "blocked": "Con el gasto observado, el objetivo no pasa los límites de seguridad. Revisa tu objetivo en Perfil.",
+    "insufficient": "Para estimar tu gasto real faltan datos de las últimas 4 semanas.",
+    "need": "Lo que hace falta",
+    "needDays": "Días con tendencia de peso: {{have}} de {{need}}",
+    "needComplete": "Días completos con calorías: {{have}} de {{need}}",
+    "needWeighings": "Pesajes: {{have}} de {{need}} (2 por semana)",
+    "howTitle": "Cómo se calculó",
+    "window": "Del {{from}} al {{to}}",
+    "intake": "Comiste en promedio",
+    "intakeExplain": "En {{days}} días completos de la ventana.",
+    "trend": "Tu tendencia",
+    "trendExplain": "De {{from}} kg a {{to}} kg en {{days}} días.",
+    "observed": "Gasto observado",
+    "observedExplain": "Lo que comiste menos el cambio de peso (7,700 kcal por kg) repartido en los días.",
+    "previous": "Gasto anterior",
+    "previousExplain": "El de tu objetivo actual.",
+    "newTdee": "Gasto nuevo",
+    "newTdeeExplain": "70 % del anterior y 30 % del observado, para no reaccionar de golpe.",
+    "capped": "Recortado al 10 % del gasto anterior: el cambio por semana no lo supera.",
+    "target": "Objetivo diario",
+    "targetExplain": "De {{from}} kcal a {{to}} kcal, con el mismo tipo de objetivo, ritmo y macros.",
+    "accept": "Aceptar el nuevo objetivo",
+    "reject": "Mantener mi objetivo",
+    "accepted": "Se guardó tu nuevo objetivo de {{kcal}} kcal.",
+    "rejected": "Se mantuvo tu objetivo. La próxima propuesta llegará en una semana como mínimo.",
+    "missing": "Falta",
+    "done": "Listo"
   }
 }

@@ -17,6 +17,7 @@ export type GoalView = {
   targetKcal: number;
   bmr: number;
   tdee: number;
+  tdeeSource: 'formula' | 'adaptive';
   formula: Formula;
   activityFactor: number;
   requestedAdjustment: number;
@@ -44,6 +45,7 @@ export function viewFromBuilt(
     targetKcal: result.targetKcal,
     bmr: result.energy.bmr,
     tdee: result.energy.tdee,
+    tdeeSource: result.energy.tdeeSource,
     formula: result.energy.formula,
     activityFactor: result.energy.activityFactor,
     requestedAdjustment: result.requestedAdjustment,
@@ -67,6 +69,7 @@ export function viewFromGoal(goal: Goal): GoalView {
     targetKcal: goal.targetKcal,
     bmr: goal.bmr,
     tdee: goal.tdee,
+    tdeeSource: goal.tdeeSource,
     formula: goal.formula,
     activityFactor: ACTIVITY_FACTORS[goal.inputActivityLevel],
     requestedAdjustment: goal.requestedAdjustment,
