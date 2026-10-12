@@ -98,7 +98,7 @@ Mientras el archivo tenga menos de 30 filas, `build_catalog` falla sin copiar na
 
 ## Datos del usuario (`user.db`)
 
-`user.db` es la base de lectura y escritura del teléfono: perfil, objetivos, pesos, ajustes y, desde la fase 3, el diario, los alimentos propios, los favoritos y la marca de día completo. La fase 4 agregó `off_cache` (respuestas de la API de Open Food Facts) y las columnas de etiqueta de los productos propios. Se maneja con Drizzle (`src/db/schema.ts`) y sus migraciones viven en `src/db/migrations/`, generadas por drizzle-kit y aplicadas al arrancar la app.
+`user.db` es la base de lectura y escritura del teléfono: perfil, objetivos, pesos, ajustes y, desde la fase 3, el diario, los alimentos propios, los favoritos y la marca de día completo. La fase 4 agregó `off_cache` (respuestas de la API de Open Food Facts) y las columnas de etiqueta de los productos propios, y la fase 5, `water_log`. Se maneja con Drizzle (`src/db/schema.ts`) y sus migraciones viven en `src/db/migrations/`, generadas por drizzle-kit y aplicadas al arrancar la app.
 
 Para cambiar el esquema:
 
@@ -177,14 +177,24 @@ Hugging Face limita las solicitudes a su URL `/resolve/` (3 000 cada 5 minutos).
 **`tsc` dice que una ruta nueva (`'/today'`, `'/food'`) no es asignable.**
 Las rutas tipadas salen de `.expo/types/router.d.ts`, que Expo genera al iniciar Metro. Después de crear un archivo en `src/app/`, ejecuta `npm start` una vez (puedes cerrarlo apenas arranque) y vuelve a correr `npx tsc --noEmit`.
 
+**`npx expo install` falla con "HTTP Proxy Network Error: Forbidden".**
+Pasa en entornos sin acceso a `expo.dev`, como las sesiones de Claude Code en la nube. `EXPO_OFFLINE=1 npx expo install <paquete>` (en PowerShell, `$env:EXPO_OFFLINE=1` antes) toma la versión de `node_modules/expo/bundledNativeModules.json`, la misma tabla del SDK, y no consulta la red.
+
 **Modo avión y "Metro desconectado".**
 Con la development build, el JavaScript llega desde Metro. Si se corta la red, la app ya cargada sigue funcionando y la búsqueda responde, porque la base está en el teléfono. El aviso de que Metro se desconectó es normal. No recargues la app sin conexión: la development build necesita Metro para volver a cargar. El APK `preview` no tiene esa limitación.
 
-## Pruebas de la fase 3 en el teléfono
+## Pruebas en el teléfono de las fases 3, 4 y 5
 
-Con la development build de la fase 2 (no hace falta compilar otra) y `npm start`. Los valores salen del catálogo real.
+El dueño decidió hacerlas juntas, al terminar la fase 5. Antes:
 
-1. **Arranque.** Abre AppFit Dev. Debe abrir en **Hoy**, con la barra oscura flotante abajo (Hoy y Perfil). Toca **Perfil** y vuelve a **Hoy**.
+- Compila la development build nueva, que trae los paquetes nativos de las fases 4 y 5: `eas build -p android --profile development` (gasta 1 de las 15 compilaciones del mes). Instálala con los pasos de "Instalar la development build en el teléfono".
+- Inicia Metro con `npm start` y abre AppFit Dev.
+
+Los valores salen del catálogo real. Ten a mano diez productos envasados de la despensa.
+
+### Fase 3 · Diario
+
+1. **Arranque.** Abre AppFit Dev. Debe abrir en **Hoy**, con la barra oscura flotante abajo (Hoy, Progreso y Perfil). Toca **Perfil** y vuelve a **Hoy**.
 2. **Cuatro toques.** En Almuerzo toca **Agregar** (1), escribe `lomo saltado`, toca **Lomo saltado con arroz** (2), toca el atajo **150 g** (3) y **Agregar a Almuerzo** (4). Vuelves a Hoy con la barra "Se agregó… · Deshacer".
 3. **Grupo S.** Abre de nuevo Lomo saltado con arroz desde la búsqueda: etiqueta **Estimado de menú** y "Entre 147 y 189 kcal por 100 g según el local donde se midió". Busca `caldo de mote`: además, "Varía mucho entre locales".
 4. **Día de prueba sumado a mano.** Borra lo del paso 2 (tócalo en Hoy → **Quitar del diario**) y registra:
@@ -201,20 +211,32 @@ Con la development build de la fase 2 (no hace falta compilar otra) y `npm start
 9. **Día completo.** Activa **Día completo** al final de Hoy, cambia de día y vuelve: sigue activado.
 10. **Temas.** Repite una pantalla en tema oscuro (Perfil → ícono de Ajustes → Apariencia; desde la fase 4 la apariencia está en Ajustes) y revisa que la barra y los textos se lean bien.
 
-## Pruebas de la fase 4 en el teléfono
+### Fase 4 · Código de barras y productos
 
-Con la development build nueva (ver "Compilaciones con EAS") y `npm start`. Ten a mano diez productos envasados de la despensa.
-
-1. **Permiso.** Hoy → **Agregar** en Snacks → **Escanear código**. Android pide el permiso de la cámara, sin micrófono. Niégalo: la pantalla explica para qué es y ofrece **Permitir la cámara**. Niégalo otra vez (o elige "No volver a preguntar"): aparece **Abrir ajustes**, que lleva a los permisos de AppFit Dev. Concédelo allí y vuelve.
-2. **Escanear.** Apunta a un código de barras: se lee una sola vez y abre el detalle. Vuelve a Buscar y repite con los diez productos. Cada uno se encuentra o lleva a "Crear producto desde la etiqueta" con el código ya escrito. Anota cuáles vinieron de Open Food Facts por internet: la segunda vez abren al instante, desde la caché.
-3. **Escribir el código.** En Escanear, toca **Escribir el código** y prueba:
+11. **Permiso.** Hoy → **Agregar** en Snacks → **Escanear código**. Android pide el permiso de la cámara, sin micrófono. Niégalo: la pantalla explica para qué es y ofrece **Permitir la cámara**. Niégalo otra vez (o elige "No volver a preguntar"): aparece **Abrir ajustes**, que lleva a los permisos de AppFit Dev. Concédelo allí y vuelve.
+12. **Escanear.** Apunta a un código de barras: se lee una sola vez y abre el detalle. Vuelve a Buscar y repite con los diez productos. Cada uno se encuentra o lleva a "Crear producto desde la etiqueta" con el código ya escrito. Anota cuáles vinieron de Open Food Facts por internet: la segunda vez abren al instante, desde la caché.
+13. **Escribir el código.** En Escanear, toca **Escribir el código** y prueba:
    - `7750236173896` (Inca Kola 500 ml, menos calorías): Advertencias dice "No supera ningún límite de la ley de octógonos".
    - `04998606` (Inca Kola, EAN-8): octógono **ALTO EN AZÚCAR** (11 g por 100 ml) y "Sin datos para calcular: grasas saturadas".
    - `0041789002984` (ramen Maruchan): sin octógonos, porque es un producto para preparar.
    - `7750182002364` (último dígito mal): "Revisa el código".
-4. **Sin conexión.** Activa el modo avión (Metro sigue abierto si ya cargó; no recargues). Escanea un producto de `off.db` o de la caché: se abre igual. Escanea uno nuevo: dice "Sin conexión" y ofrece crearlo. Desactiva el modo avión.
-5. **Producto desde la etiqueta, por porción.** Con un código que no se encontró, toca **Crear producto desde la etiqueta**. Elige **Valores por → Porción**, **Gramos**, tamaño `30`, y copia la tabla por porción de la etiqueta. Guarda: el detalle muestra los valores por 100 g (el triple de los de 30 g, más o menos), el atajo **Porción de la etiqueta · 30 g** y la cantidad empieza en 30 g. Si la etiqueta trae sodio, azúcar y grasas saturadas, revisa los octógonos.
-6. **Encontrarlo de nuevo.** Vuelve a escanear ese mismo producto: abre tu producto ("Alimento propio"). Busca su nombre en Buscar: aparece en **Tus alimentos**. Crea otro producto con el mismo código: dice "Ya tienes otro producto con este código".
-7. **Sin tabla nutricional.** Crea un producto, activa **El envase no trae la tabla nutricional**, toca **Elegir alimento parecido**, busca `pan` y elige uno. Guarda: el detalle dice "Valores de «…» (Tabla del INS): el envase no trae tabla nutricional." y no muestra octógonos.
-8. **Ajustes y Acerca de.** Perfil → ícono de **Ajustes** (arriba a la derecha): Apariencia funciona como antes. **Acerca de AppFit** muestra la versión, el aviso de estimaciones, la cita completa de las TPCA con autores e ISBN, la atribución de Open Food Facts con la fecha de los datos y los enlaces, que abren el navegador.
-9. **Temas.** Revisa el escáner, el formulario y los octógonos en tema oscuro.
+14. **Sin conexión.** Activa el modo avión (Metro sigue abierto si ya cargó; no recargues). Escanea un producto de `off.db` o de la caché: se abre igual. Escanea uno nuevo: dice "Sin conexión" y ofrece crearlo. Desactiva el modo avión.
+15. **Producto desde la etiqueta, por porción.** Con un código que no se encontró, toca **Crear producto desde la etiqueta**. Elige **Valores por → Porción**, **Gramos**, tamaño `30`, y copia la tabla por porción de la etiqueta. Guarda: el detalle muestra los valores por 100 g (el triple de los de 30 g, más o menos), el atajo **Porción de la etiqueta · 30 g** y la cantidad empieza en 30 g. Si la etiqueta trae sodio, azúcar y grasas saturadas, revisa los octógonos.
+16. **Encontrarlo de nuevo.** Vuelve a escanear ese mismo producto: abre tu producto ("Alimento propio"). Busca su nombre en Buscar: aparece en **Tus alimentos**. Crea otro producto con el mismo código: dice "Ya tienes otro producto con este código".
+17. **Sin tabla nutricional.** Crea un producto, activa **El envase no trae la tabla nutricional**, toca **Elegir alimento parecido**, busca `pan` y elige uno. Guarda: el detalle dice "Valores de «…» (Tabla del INS): el envase no trae tabla nutricional." y no muestra octógonos.
+18. **Ajustes y Acerca de.** Perfil → ícono de **Ajustes** (arriba a la derecha): Apariencia funciona como antes. **Acerca de AppFit** muestra la versión, el aviso de estimaciones, la cita completa de las TPCA con autores e ISBN, la atribución de Open Food Facts con la fecha de los datos y los enlaces, que abren el navegador.
+19. **Temas.** Revisa el escáner, el formulario y los octógonos en tema oscuro.
+
+### Fase 5 · Seguimiento
+
+20. **Pestaña Progreso.** La barra de abajo muestra Hoy, Progreso y Perfil. En **Progreso**, el gráfico de peso muestra la tendencia (línea) y tus pesajes (puntos), con la tendencia grande a la derecha del título, la unidad `kg` sobre el eje, como mucho tres líneas de cuadrícula y tres fechas abajo. Cambia **Mes · 3 meses · Año**.
+21. **Registrar peso.** Toca **Registrar peso**, **Cambiar fecha**, elige ayer en el calendario de Android y escribe `79,5`. **Guardar peso** vuelve a Progreso con "Se guardó 79.5 kg · Deshacer". El día de mañana no se puede elegir.
+22. **Quitar y deshacer.** En **Últimos pesajes**, toca **Quitar** en el que acabas de agregar y luego **Deshacer**: vuelve.
+23. **Sugerencia de recalcular.** Registra `60` kg (o un 10 % menos que tu peso del objetivo) en tres días pasados distintos. Aparece "Tu peso cambió: …" con **Recalcular objetivo**, que abre la pantalla del objetivo. Quita esos pesajes después.
+24. **Semana y adherencia.** Con registros en varios días de esta semana, la sección **Semana** muestra una barra por día y la línea punteada del objetivo con su etiqueta; un día con un alimento sin kcal se ve con contorno. Los promedios dicen "Objetivo …" y "Parcial" cuando corresponde. Usa **‹** para ir a la semana anterior. Marca dos días como completos en Hoy: **Adherencia** muestra el porcentaje y "2 de 2 días completos" (o los que estén dentro del ±10 %).
+25. **Agua.** En Hoy, el panel **Agua** dice "0 de 2,000 ml". Toca **+250 ml** y **+500 ml**: "750 de 2,000 ml". **Deshacer** quita la última toma. En Perfil → Ajustes → **Meta de agua** guarda `2500` y vuelve a Hoy: dice "de 2,500 ml".
+26. **Recordatorios (Android 13 o superior).** En Ajustes, enciende **Almuerzo**: Android pide permiso para las notificaciones; concédelo. Toca **Cambiar hora** y pon una hora dos o tres minutos más tarde. Cierra la app y espera: el recordatorio puede tardar hasta una hora, nunca llega antes. Reinicia el teléfono y comprueba que al día siguiente vuelve a llegar. Si niegas el permiso, el interruptor queda apagado y aparece **Abrir ajustes del teléfono**.
+27. **Respaldo.** En Ajustes → **Guardar respaldo**, compártelo a tu correo o a Drive. **Exportar diario (CSV)** y ábrelo en Excel o en Hojas de cálculo: los acentos se leen bien, los datos que faltan son celdas vacías y los decimales usan punto.
+28. **Restaurar en una instalación limpia.** Desinstala AppFit Dev, vuelve a instalar la development build y completa el onboarding con cualquier dato. En Ajustes → **Restaurar respaldo**, elige el archivo del paso anterior: la página muestra la fecha del respaldo y cuántos registros trae de cada cosa. **Reemplazar mis datos con este respaldo** termina en "Listo: se restauró el respaldo". Revisa Hoy, Progreso, tus alimentos propios, favoritos, la apariencia y los recordatorios: todo vuelve. En Ajustes aparece **Compartir la copia anterior a la última restauración**.
+29. **Archivo equivocado.** **Restaurar respaldo** con una foto o un PDF dice "Ese archivo no es un respaldo de AppFit" y no cambia nada.
+30. **Temas.** Revisa Progreso, los gráficos, el panel de agua, Ajustes y la página de restaurar en tema oscuro.

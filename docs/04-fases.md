@@ -196,6 +196,17 @@ Criterios de aceptación:
 - Un respaldo restaurado en una instalación limpia recupera todas las tablas.
 - Los recordatorios llegan en Android 13 o superior después de conceder el permiso.
 
+Notas de la implementación (12 de octubre de 2026): decisiones F5-1 a F5-12 en `01-decisiones.md`. Recordatorios inexactos (F5-2). La migración `0003_tracking` agregó `water_log`; `settings.reminders` no necesitó migración. Paquetes nativos nuevos: `expo-notifications`, `@react-native-community/datetimepicker`, `expo-document-picker` y `expo-sharing`; con `expo-camera` de la fase 4, hace falta una development build nueva.
+
+Cómo se cubren los criterios:
+
+- El ejemplo de tendencia se reproduce en `src/features/progress/weight-trend.test.ts` (80.000 … 79.928, ±0.001).
+- Respaldo restaurado: `src/db/backup.test.ts` llena todas las tablas, exporta, restaura sobre otra base con datos distintos y compara; falla si alguna tabla queda vacía. En el teléfono se prueba con una instalación limpia.
+- Recordatorios en Android 13 o superior: se comprueba en el teléfono. `reminders.test.ts` y `reminders-native.test.ts` prueban el canal antes del permiso, la reprogramación y el disparador diario.
+- Gráficos con una semana y un año: `chart-scale.test.ts` y `charts.test.tsx`. Adherencia según su definición: `adherence.test.ts`.
+
+**Estado**: cerrada el 12 de octubre de 2026, etiqueta `fase-5`, por decisión del dueño sin las pruebas en el teléfono. Se harán junto con las de las fases 3 y 4, con la lista única de `desarrollo.md`, después de compilar la development build nueva. Las pruebas automáticas, el linter, los tipos y `expo export` pasaron. `expo-doctor` pasó 19 de 21 comprobaciones; las otras dos necesitan conexión a `exp.host` y a React Native Directory, que el entorno en la nube no tenía.
+
 ### Antes de compartir el APK con otras personas
 
 - El respaldo y la restauración funcionan.
@@ -256,6 +267,9 @@ Ayuno intermitente, plan de comidas con lista de compras, importar recetas desde
 - Copiar una comida a otra comida distinta (el almuerzo de ayer como cena de hoy). En la fase 3 se copia a la misma comida (F3-13).
 - Probar la `TabBar` con vidrio en Android; en la fase 3 se usa la versión sólida (F3-4).
 - Editar y borrar los alimentos y productos propios. En la fase 4 solo se crean; un código mal escrito no se puede corregir.
+- Ícono propio para las notificaciones de Android. En la fase 5 usan el de la app.
+- Restaurar un respaldo desde el onboarding. En la fase 5, en una instalación limpia hay que completar el onboarding para llegar a Ajustes; la restauración reemplaza esos datos.
+- Tocar un punto o una barra de los gráficos para ver su valor (la guía lo pide en la web).
 
 Las ideas nuevas que surjan durante el desarrollo se anotan aquí.
 

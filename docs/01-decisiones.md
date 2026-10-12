@@ -231,6 +231,22 @@ Tomadas el 12 de octubre de 2026, al implementar la fase.
 | F4-10 | Búsqueda por nombre en `off_cache` | En TypeScript con `matchesQuery`, como F3-7, después de los resultados de `off.db` y sin repetir códigos | Son pocas filas y viven en `user.db` |
 | F4-11 | Ajustes | `/settings` se abre desde un botón con ícono en Perfil. Apariencia se mudó allí, y "Acerca de" (`/about`) lee las atribuciones de las tablas `meta` de `catalog.db` y `off.db` | La lista de pantallas de la versión 1.0 ubica la apariencia y las atribuciones en Ajustes. El texto mostrado siempre coincide con los datos instalados |
 
+## Decisiones de la fase 5 (al implementarla)
+
+Tomadas el 12 de octubre de 2026, al implementar la fase.
+
+| # | Decisión | Resultado | Motivo o consecuencia |
+|---|---|---|---|
+| F5-4 | Tendencia de peso | Una tendencia por día de calendario, calculada sobre todo el historial y recortada al rango del gráfico (mes, 3 meses o año). Con varios pesajes en un día cuenta el último | El rango no cambia la tendencia: el punto de hoy vale lo mismo en el gráfico de un mes que en el de un año |
+| F5-5 | Semana | De lunes a domingo. Cada día se compara con su objetivo (`goalForDay`); los promedios de energía y macros son por día con registros, frente al promedio de los objetivos de esos días. La línea del gráfico es el objetivo del domingo | Un día sin registros no baja el promedio. Un promedio con algún día parcial se marca como parcial |
+| F5-6 | Adherencia | La ventana de 7 o 30 días termina hoy, incluido. Un día completo sin registros, sin kcal o con kcal parciales cuenta fuera del rango. Sin días completos se muestra "Sin días completos", no 0 % | Un total parcial no permite afirmar que el día quedó dentro del ±10 % |
+| F5-7 | Sugerencia de recalcular | Tendencia actual frente a `input_weight_kg` del objetivo vigente; aparece con un cambio estrictamente mayor que 2 % y lleva a `/goal` | La tendencia no reacciona al agua de un día. El objetivo guarda el peso con que se calculó desde la fase 2 |
+| F5-8 | CSV del diario | Una fila por registro no borrado con fecha, comida, nombre, marca, origen, cantidad, unidad y los nueve nutrientes del registro para su cantidad. Encabezados, comidas y orígenes salen de `es-PE.json`. Hasta 4 decimales con punto, celdas vacías para `NULL`, comillas RFC 4180, líneas CRLF y BOM UTF-8 | Excel abre los acentos y no confunde el punto decimal. Un dato faltante nunca aparece como 0 |
+| F5-9 | Respaldo | JSON con `format`, `schemaVersion` (número de migraciones), `exportedAt` y todas las filas de todas las tablas con los nombres de columna de SQLite, incluidas las borradas. La validación usa esquemas zod armados desde las columnas de Drizzle, sin `drizzle-zod`. Se restaura solo la misma versión del esquema, en una transacción. Antes se guarda una copia de los datos actuales en la carpeta de documentos de la app, que se puede compartir desde Ajustes | Una tabla o columna nueva queda cubierta sin tocar `backup.ts`, y la prueba de ida y vuelta falla si una tabla queda vacía. No hizo falta otra dependencia. `backup.ts` vive en `src/db/`; `diary-csv.ts` y `reminders.ts`, en `src/features/settings/` |
+| F5-10 | Recordatorios | Desayuno 8:00, almuerzo 13:00, snacks 16:30, cena 19:30 y peso 7:30, todos apagados. El permiso se pide al encender uno, después de crear el canal `reminders`. Cada cambio cancela todo y vuelve a programar con el disparador `DAILY`; tras una restauración se aplican los del respaldo | En Android 13 el diálogo del permiso solo aparece si existe un canal. Programar todo de nuevo deja el teléfono igual a lo guardado |
+| F5-11 | Agua | Una fila por toma, atajos de +250 ml y +500 ml en Hoy, y la meta entre 500 y 6 000 ml en Ajustes | "Deshacer" es el borrado lógico de esa toma |
+| F5-12 | Navegación | Pestañas Hoy · Progreso · Perfil. `/weight` y `/restore` se abren encima. La confirmación de la restauración es una página con un botón `dangerSolid`, nunca un diálogo | Regla de la guía: lo que no se puede deshacer se confirma en la página |
+
 ## Fuentes
 
 - [Expo SDK: versiones y requisitos](https://docs.expo.dev/versions/latest/)
