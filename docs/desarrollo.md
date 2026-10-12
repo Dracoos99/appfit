@@ -98,13 +98,15 @@ Mientras el archivo tenga menos de 30 filas, `build_catalog` falla sin copiar na
 
 ## Datos del usuario (`user.db`)
 
-`user.db` es la base de lectura y escritura del teléfono: perfil, objetivos, pesos y ajustes. Se maneja con Drizzle (`src/db/schema.ts`) y sus migraciones viven en `src/db/migrations/`, generadas por drizzle-kit y aplicadas al arrancar la app.
+`user.db` es la base de lectura y escritura del teléfono: perfil, objetivos, pesos, ajustes y, desde la fase 3, el diario, los alimentos propios, los favoritos y la marca de día completo. Se maneja con Drizzle (`src/db/schema.ts`) y sus migraciones viven en `src/db/migrations/`, generadas por drizzle-kit y aplicadas al arrancar la app.
 
 Para cambiar el esquema:
 
 1. Edita `src/db/schema.ts`. Toda tabla lleva `id` UUID, `created_at`, `updated_at` y `deleted_at`, y los borrados son lógicos.
 2. Ejecuta `npx drizzle-kit generate --name <cambio>`. Revisa el `.sql` generado: una migración vacía hace caer la app.
-3. Las pruebas del repositorio (`src/db/user-repository.test.ts`) aplican las mismas migraciones a una base en memoria con `better-sqlite3`.
+3. Las pruebas de los repositorios (`src/db/user-repository.test.ts` y `src/db/diary-repository.test.ts`) aplican las mismas migraciones a una base en memoria con `better-sqlite3`.
+
+Las pruebas que leen `catalog.db` u `off.db` usan una copia temporal del archivo de `assets/db/` (`copyOfBundledDb` en `src/db/testing/async-sqlite.ts`), así que pueden modificarla sin tocar el original.
 
 ## Tema y tokens
 
@@ -171,5 +173,29 @@ Hugging Face limita las solicitudes a su URL `/resolve/` (3 000 cada 5 minutos).
 **`npm install` falla con `ERESOLVE` y `react-dom`.**
 `react-dom` debe seguir en `package.json` con la misma versión que `react` (decisión F0-6). Si se borró, reinstálalo con `npx expo install react-dom`.
 
+**`tsc` dice que una ruta nueva (`'/today'`, `'/food'`) no es asignable.**
+Las rutas tipadas salen de `.expo/types/router.d.ts`, que Expo genera al iniciar Metro. Después de crear un archivo en `src/app/`, ejecuta `npm start` una vez (puedes cerrarlo apenas arranque) y vuelve a correr `npx tsc --noEmit`.
+
 **Modo avión y "Metro desconectado".**
 Con la development build, el JavaScript llega desde Metro. Si se corta la red, la app ya cargada sigue funcionando y la búsqueda responde, porque la base está en el teléfono. El aviso de que Metro se desconectó es normal. No recargues la app sin conexión: la development build necesita Metro para volver a cargar. El APK `preview` no tiene esa limitación.
+
+## Pruebas de la fase 3 en el teléfono
+
+Con la development build de la fase 2 (no hace falta compilar otra) y `npm start`. Los valores salen del catálogo real.
+
+1. **Arranque.** Abre AppFit Dev. Debe abrir en **Hoy**, con la barra oscura flotante abajo (Hoy y Perfil). Toca **Perfil** y vuelve a **Hoy**.
+2. **Cuatro toques.** En Almuerzo toca **Agregar** (1), escribe `lomo saltado`, toca **Lomo saltado con arroz** (2), toca el atajo **150 g** (3) y **Agregar a Almuerzo** (4). Vuelves a Hoy con la barra "Se agregó… · Deshacer".
+3. **Grupo S.** Abre de nuevo Lomo saltado con arroz desde la búsqueda: etiqueta **Estimado de menú** y "Entre 147 y 189 kcal por 100 g según el local donde se midió". Busca `caldo de mote`: además, "Varía mucho entre locales".
+4. **Día de prueba sumado a mano.** Borra lo del paso 2 (tócalo en Hoy → **Quitar del diario**) y registra:
+   - Desayuno: **Avena, hojuela cocida**, 250 g (escríbelo en Cantidad) → 135 kcal.
+   - Almuerzo: **Lomo saltado con arroz**, 350 g → 564 kcal.
+   - Snacks: busca `inca kola` y elige **Inca Kola** (Continental Food & Beverage, bloque "Productos envasados"), 500 ml → 197 kcal. En la lista y en el detalle se ve la atribución de Open Food Facts con "Ver la licencia".
+   - Cena: **Agregar** → **Ingreso rápido** → 300 kcal, sin macros.
+
+   Hoy debe mostrar **1,196** kcal consumidas, y proteína 21 g, grasa 26 g y carbohidratos 157 g, los tres con la nota **Parcial** (el ingreso rápido no trae macros), más la explicación debajo.
+5. **Sin dato.** Abre **Arroz blanco corriente**: Fibra dice "Sin dato", no 0.
+6. **Editar y deshacer.** Toca el lomo saltado en Hoy, cambia a 200 g y la comida a Cena, **Guardar cambios**: se mueve y el total baja. Ábrelo otra vez, **Quitar del diario** y toca **Deshacer** antes de 6 segundos: vuelve.
+7. **Navegar y copiar.** Toca la flecha **‹** para ir a ayer (vacío): aparece **Ir a hoy**. Vuelve a hoy, ve a mañana con **›** y toca **Copiar el día anterior**: se copian los cuatro registros; **Deshacer** los quita. En mañana, en Cena, **Copiar de otro día** → elige **Hoy**: se copian el lomo saltado y el ingreso rápido.
+8. **Favoritos y alimento propio.** En el detalle de un alimento toca la estrella; al abrir Buscar sin escribir aparece en **Favoritos**, y lo que registraste aparece en **Recientes**. Toca **Crear alimento propio**, ponle nombre y 250 en Proteína: dice que no puede pasar de 100 g. Corrígelo, guarda y agrégalo desde el detalle que se abre.
+9. **Día completo.** Activa **Día completo** al final de Hoy, cambia de día y vuelve: sigue activado.
+10. **Temas.** Repite una pantalla en tema oscuro (Perfil → Apariencia) y revisa que la barra y los textos se lean bien.

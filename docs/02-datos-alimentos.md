@@ -191,17 +191,24 @@ Todas las tablas llevan `id` UUID, `created_at`, `updated_at` y `deleted_at`. Es
 | `profile` | Sexo para la fórmula, fecha de nacimiento, estatura, porcentaje de grasa opcional, nivel de actividad |
 | `goals` | Historial de objetivos: tipo, ritmo, calorías, macros, modo de macros, fecha de inicio. Cada fila guarda además una copia de los datos con que se calculó (peso, edad, estatura, porcentaje de grasa, nivel de actividad y fórmula), para poder explicar el resultado y comparar después contra el peso actual. Desde la fase 2 guarda también la TMB, el GET, el ajuste pedido, los códigos de ajuste y de nota del motor (JSON) y el ritmo real estimado. Cada cambio es una fila nueva; la más reciente es el objetivo actual |
 | `weight_log` | Fecha y peso. Se crea en la fase 2, con el peso del onboarding como primer registro |
-| `diary_entries` | Fecha, comida del día, origen del alimento, clave del alimento, nombre, gramos y copia de los valores nutricionales por 100 g |
-| `day_status` | Fecha y marca de "día completo" |
-| `custom_foods` | Alimentos y productos propios, con `barcode` opcional y las mismas columnas nutricionales |
-| `favorites` | Origen y clave del alimento |
+| `diary_entries` | Fase 3. Fecha local, comida del día (`breakfast`, `lunch`, `dinner` o `snacks`), `origin` y `food_key` del alimento, copia de su nombre, marca, grupo y `quality`, `basis` (`100g`, `100ml` o `entry`), `amount` (gramos o mililitros; nulo con `entry`) y copia de las nueve columnas nutricionales en la base copiada. Índice por fecha |
+| `day_status` | Fase 3. Fecha local (única) y `complete`, la marca de "día completo". Cambiarla actualiza la misma fila |
+| `custom_foods` | Fase 3. Alimentos y productos propios: nombre, marca, `barcode` opcional (para la fase 4), `basis` (`100g` o `100ml`) y las nueve columnas nutricionales. Un campo vacío es `NULL`; `carbs_avail_g` queda en `NULL` porque las etiquetas peruanas declaran los carbohidratos totales |
+| `favorites` | Fase 3. `origin` y `food_key` del alimento, con índice único sobre los dos. Quitar un favorito es un borrado lógico y volver a marcarlo recupera la fila |
 | `saved_servings` | Porciones personales: origen y clave del alimento, etiqueta y gramos |
 | `recipes` y `recipe_items` | Recetas propias: ingredientes, gramos en crudo, peso final cocido y número de porciones |
 | `water_log` | Fecha y mililitros |
 | `off_cache` | Respuestas de la API de Open Food Facts por código de barras |
 | `settings` | Una fila por clave, con el valor en JSON. Fase 2: `appearance` (`automatic`, `light` o `dark`) y `water_goal_ml` (2 000 por defecto). Después: comidas del día y recordatorios |
 
-Un registro del diario referencia su alimento con dos campos: el origen (`catalog`, `off`, `custom`, `recipe` o `quick` para el ingreso rápido sin alimento) y la clave estable dentro de ese origen. Como además guarda el nombre y la copia de valores, sigue siendo válido aunque el alimento desaparezca del catálogo.
+Un registro del diario referencia su alimento con dos campos: el origen (`catalog`, `off`, `custom` o `quick` para el ingreso rápido sin alimento; `recipe` llega con las recetas propias) y la clave estable dentro de ese origen: `tpca:SS155` (`source:source_id`) en el catálogo, el código de barras en Open Food Facts y el UUID en los alimentos propios. El ingreso rápido no tiene clave. Como además guarda el nombre y la copia de valores, sigue siendo válido aunque el alimento desaparezca del catálogo.
+
+Cómo se valora un registro (fase 3, decisión F3-1):
+
+- Con `basis` igual a `100g` o `100ml`, cada valor copiado se multiplica por `amount` / 100. Un registro por 100 ml guarda mililitros y nunca se convierte a gramos, porque eso exigiría una densidad que ninguna fuente da.
+- Con `entry` (ingreso rápido), los valores son del registro entero y se usan tal cual. Solo las calorías son obligatorias; los macros que no se escriben quedan en `NULL`.
+- El total del día suma los valores presentes. Si a algún registro le falta un nutriente, el total de ese nutriente se muestra como parcial; si a todos les falta, como "Sin dato".
+- Los carbohidratos del diario son `carbs_total_g` (decisión F3-5).
 
 ### Actualización del catálogo
 
@@ -219,7 +226,8 @@ Lo que esto implica con `expo-sqlite` en el SDK 57, verificado en su documentaci
 
 - Índice FTS5 con `tokenize = "unicode61 remove_diacritics 2"`, de modo que "aji" encuentra "ají" y "platano" encuentra "plátano". Efecto secundario conocido: la `ñ` se trata como `n`, así que "ano" coincide con "año". La opción `remove_diacritics 2` existe desde SQLite 3.27, y `expo-sqlite` del SDK 57 trae la 3.50.3 con FTS5 activado.
 - Consulta por prefijo: cada palabra escrita se convierte en `"palabra"*` y se combinan con Y lógico. La entrada del usuario se limpia antes de pasarla a `MATCH`. Esa conversión es una función pura con sus propias pruebas.
-- La búsqueda consulta cada origen por separado y combina los resultados en TypeScript en este orden: alimentos propios, recientes y frecuentes del usuario; recetas estándar; resto del catálogo; productos de Open Food Facts. Dentro de cada bloque se ordena por la relevancia de FTS5.
+- Los alimentos propios y el historial viven en `user.db`, sin índice FTS5. Desde la fase 3, `matchesQuery` (`src/features/diary/search.ts`) aplica en TypeScript la misma regla: cada palabra escrita debe ser el comienzo de una palabra del nombre o de la marca, sin tildes ni mayúsculas, y la `ñ` cuenta como `n`. Un reciente que el índice encontró por un alias también se muestra en su bloque (decisión F3-7).
+- La búsqueda consulta cada origen por separado y combina los resultados en TypeScript en este orden: alimentos propios, recientes y frecuentes del usuario; recetas estándar; resto del catálogo; productos de Open Food Facts. Dentro de cada bloque se ordena por la relevancia de FTS5. Un alimento aparece una sola vez. Las recetas estándar todavía no existen, así que en la fase 3 ese bloque no aparece.
 - Alias iniciales para nombres regionales: palta y aguacate, camote y batata, choclo y maíz, betarraga y remolacha, cebiche y ceviche, culantro y cilantro, kion y jengibre, vainita y judía verde, arveja y guisante, maní y cacahuate, frejol y frijol.
 - Cómo se generaron en la fase 1 (143 filas en `curated/aliases.csv`): para cada alimento cuyo nombre contiene el término peruano, el alias es el nombre con el otro término ("Palta Hass" → "Aguacate Hass"), así funcionan los plurales. No se aplica al revés, porque "Maíz morado" no es "choclo morado"; solo los pares de grafía (cebiche y ceviche, frejol y frijol) van en los dos sentidos. Se omite el alias si el nombre ya contiene el otro término. Desde ahora el archivo se edita a mano.
 

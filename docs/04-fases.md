@@ -132,6 +132,18 @@ Criterios de aceptación:
 - Corregir un valor en el catálogo no altera los registros ya guardados.
 - Las preparaciones del grupo S muestran su etiqueta "Estimado de menú" y su rango de energía.
 
+Notas de la implementación (11 de octubre de 2026): decisiones F3-1 a F3-14 en `01-decisiones.md`. Las dos preguntas de la fase se respondieron con la columna `basis` (F3-1). Se adelantó la búsqueda por nombre en `off.db`, con la atribución de la ODbL (F3-3). No hay módulos nativos nuevos: la development build de la fase 2 sirve. Las porciones del detalle aparecen cuando `food_servings` tenga filas; hoy está vacía (F3-14).
+
+Cómo se cubren los criterios:
+
+- Cuatro toques: Hoy → "Agregar" en la comida → resultado → "Agregar a Almuerzo" son tres; cambiar la cantidad con un atajo suma el cuarto. Se comprueba en el teléfono.
+- Totales de diez registros: prueba de `src/features/diary/nutrition.test.ts`, con un registro en ml, un ingreso rápido y nutrientes en `NULL`. En el teléfono se suma a mano un día de prueba.
+- "Sin dato" y parcial: pruebas de `day-summary.test.tsx` y `food-parts.test.tsx`.
+- Corregir el catálogo: `src/features/diary/catalog-correction.test.ts` cambia la fila de una copia real de `catalog.db` y el registro guardado no cambia.
+- Grupo S: `food-parts.test.tsx` y `food-row.test.tsx` comprueban la etiqueta y el rango.
+
+**Estado**: implementada, pendiente de las pruebas en el teléfono.
+
 ## Fase 4 · Código de barras y productos
 
 **Objetivo**: registrar productos envasados peruanos.
@@ -228,6 +240,10 @@ Health Connect (peso, nutrición, hidratación y calorías activas), widget de c
 ## Ideas sin fase asignada
 
 Ayuno intermitente, plan de comidas con lista de compras, importar recetas desde una URL, fotos de progreso y medidas corporales, micronutrientes, rachas, modo familiar y precios de productos por supermercado.
+
+- Editar las comidas del día (decisión A6) desde la pantalla Ajustes, que aún no tiene fase. En la fase 3 son cuatro fijas (F3-6).
+- Copiar una comida a otra comida distinta (el almuerzo de ayer como cena de hoy). En la fase 3 se copia a la misma comida (F3-13).
+- Probar la `TabBar` con vidrio en Android; en la fase 3 se usa la versión sólida (F3-4).
 
 Las ideas nuevas que surjan durante el desarrollo se anotan aquí.
 
