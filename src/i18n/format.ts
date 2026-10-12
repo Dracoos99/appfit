@@ -30,3 +30,16 @@ export function formatLocalDate(date: LocalDate): string {
   const [year, month, day] = date.split('-').map(Number);
   return dateFormat.format(new Date(Date.UTC(year, month - 1, day)));
 }
+
+const dayNameFormat = new Intl.DateTimeFormat('es-PE', {
+  weekday: 'long',
+  day: 'numeric',
+  month: 'long',
+  timeZone: 'UTC',
+});
+
+/** "2026-10-10" → "sábado, 10 de octubre" (for the day header of the diary). */
+export function formatDayName(date: LocalDate): string {
+  const [year, month, day] = date.split('-').map(Number);
+  return dayNameFormat.format(new Date(Date.UTC(year, month - 1, day)));
+}

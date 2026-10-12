@@ -1,4 +1,4 @@
-import { formatKcal, formatLocalDate, formatNumber } from './format';
+import { formatDayName, formatKcal, formatLocalDate, formatNumber } from './format';
 
 // Jest uses Node's ICU; the phone uses Android's. The phone check is manual (docs/04, phase 2).
 describe('formatKcal', () => {
@@ -31,5 +31,11 @@ describe('formatLocalDate', () => {
   it('writes the date in Spanish without shifting the day', () => {
     expect(formatLocalDate('2026-10-11')).toBe('11 de octubre de 2026');
     expect(formatLocalDate('2026-01-01')).toBe('1 de enero de 2026');
+  });
+});
+
+describe('formatDayName', () => {
+  it('writes the weekday and the date in Spanish', () => {
+    expect(formatDayName('2026-10-10')).toBe('sábado, 10 de octubre');
   });
 });
