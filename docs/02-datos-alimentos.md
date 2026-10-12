@@ -133,6 +133,7 @@ La app puede calcular las advertencias de la Ley 30021 cuando el producto tiene 
 - Uso en este proyecto: completar azúcares, grasa saturada y fibra cuando las TPCA no los traen. Nunca reemplaza las calorías ni los macronutrientes de un alimento que sí está en las TPCA, y no aporta alimentos nuevos al catálogo.
 - El emparejamiento entre un alimento peruano y uno de USDA se hace con una tabla revisada a mano (`curated/usda_map.csv`), no de forma automática por nombre. Cada valor completado así queda anotado en `provenance`.
 - Se hace en la fase 6 (decisión F6-10): `pipeline/usda.py` elige los nutrientes por su nombre en `nutrient.csv` ("Sugars, Total", "Fatty acids, total saturated", "Fiber, total dietary", tal como los nombra la descarga de abril de 2018) y `fetch_usda.py` descarga SR Legacy a `raw/usda/` solo si el mapa tiene filas.
+- Criterios del emparejamiento (propuesta del 12 de octubre de 2026): el mismo alimento (misma especie, o una variedad de la misma especie) en el mismo estado (crudo, cocido en agua, frito, seco, harina, en conserva, con o sin cáscara), con proteína, grasa y carbohidratos parecidos. No se comparan las kcal, porque las TPCA las calculan con los carbohidratos disponibles y USDA con los totales: en menestras y verduras las de USDA salen más altas aunque los macros coincidan. Un valor de USDA que supera aquello de lo que forma parte en las TPCA no se completa (F6-10). Las especies nativas sin equivalente, las preparaciones regionales y los productos de marca quedan fuera. `curated/usda_review.csv` guarda la decisión y el motivo de cada uno de los 1 125 alimentos; el pipeline no lo lee.
 
 ## 6. Fuentes descartadas
 
@@ -295,7 +296,8 @@ Archivos de `curated/`. Todos llevan una columna `source` obligatoria, y el pipe
 | `dishes.csv` | `dish_id`, `name`, `servings`, `final_cooked_grams`, `related_source_id`, `missing_nutrients`, `variant_of`, `variant_label`, `source` | 6 |
 | `dish_items.csv` | `dish_id`, `ingredient_source_id`, `grams_raw`, `source` | 6 |
 | `cooking_factors.csv` | `source_id`, `method`, `cooked_to_raw_factor`, `source` | 6 |
-| `usda_map.csv` | `source_id`, `fdc_id`, `nutrients`, `source` | 6 |
+| `usda_map.csv` | `source_id`, `fdc_id`, `nutrients`, `source`, `note` (alimento de USDA y motivo) | 6 |
+| `usda_review.csv` | Revisión de los 1 125 alimentos de las TPCA frente a SR Legacy, con la propuesta y su motivo (registro; el pipeline no lo lee) | 6 |
 | `dish_recipes.csv` | `dish_id`, `name`, `servings`, `related_source_id`, `missing_nutrients`, `variant_of`, `variant_label`, `source` | 6 |
 | `dish_measures.csv` | `dish_id`, `line`, `amount`, `measure` (`tafera`, `grams` o `gross_grams`), `tafera_code`, `source_id`, `method`, `note`, `source` | 6 |
 | `tafera_table1.csv`, `tafera_table2.csv` | Filas extraídas de TAFERA con su página (las escribe `extract_tafera`) | 6 |

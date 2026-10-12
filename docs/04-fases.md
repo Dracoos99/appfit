@@ -239,7 +239,7 @@ Notas de la implementación (12 de octubre de 2026): recetas propias y porciones
 
 Cómo se cubren los criterios: `recipe-calc.test.ts` y `test_standard_recipes.py` comparan con el cálculo manual; `test_curated.py`, `test_tafera_curate.py` y `test_dish_measures.py` fallan sin fuente; `catalog-repository.test.ts` y `test_catalog_db.py` ponen la receta antes de su estimado.
 
-**Estado**: falta el completado desde USDA (`fdc.nal.usda.gov` no respondió desde la nube el 12 de octubre) y las pruebas en el teléfono. Las diez recetas estándar están completas. No se crea la etiqueta `fase-6` todavía.
+**Estado**: falta que el dueño apruebe `curated/usda_map.csv` (289 alimentos propuestos; pendiente de aprobación, el pipeline no regenera el catálogo hasta entonces) y las pruebas en el teléfono. Las diez recetas estándar están completas. No se crea la etiqueta `fase-6` todavía.
 
 ## Fases 7 a 10
 

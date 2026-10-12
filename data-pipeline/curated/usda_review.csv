@@ -1,0 +1,1126 @@
+source_id,grupo,alimento TPCA,propuesta,fdc_id,alimento USDA,nutrientes,no se completa,motivo
+A1,A,"Kiwicha, achita o achis o amaranto",sí,170682,"Amaranth grain, uncooked",sugars_g;sat_fat_g,,Kiwicha es amaranto; grano crudo; macros similares.
+A2,A,Arroz pilado o pulido cocido,sí,169757,"Rice, white, long-grain, regular, unenriched, cooked without salt",sugars_g;sat_fat_g;fiber_g,,"Arroz blanco cocido sin sal; grano largo, el habitual en Perú; macros cercanos."
+A3,A,Arroz blanco corriente,sí,169756,"Rice, white, long-grain, regular, raw, unenriched",sugars_g;sat_fat_g;fiber_g,,"Arroz blanco pulido crudo, sin enriquecer; macros casi iguales."
+A4,A,Arroz con cáscara,no,,,,,Arroz con cáscara (paddy); USDA solo trae arroz descascarado.
+A5,A,Avena envasada,sí,173904,"Cereals, oats, regular and quick, not fortified, dry",sugars_g;sat_fat_g;fiber_g,,"Avena en hojuelas seca, sin fortificar; macros cercanos."
+A6,A,"Avena, hojuela cocida",no,,,,,"dudoso: Avena cocida en agua sin sal, pero USDA más concentrada (71 vs 54 kcal; grasa 1.5 vs 0.5)."
+A7,A,"Avena, hojuela cruda",sí,173904,"Cereals, oats, regular and quick, not fortified, dry",sugars_g;sat_fat_g,,"Avena en hojuelas cruda; kcal dentro de 14 %, grasa algo mayor en USDA."
+A8,A,"Cañihua, variedad amarilla",no,,,,,"Cañihua (Chenopodium pallidicaule), especie nativa sin equivalente en USDA."
+A9,A,Cañihua gris,no,,,,,"Cañihua, especie nativa sin equivalente en USDA."
+A10,A,"Cañihua, hojuela de",no,,,,,"Hojuela de cañihua, especie nativa sin equivalente en USDA."
+A11,A,Cañihua parda,no,,,,,"Cañihua, especie nativa sin equivalente en USDA."
+A12,A,Cebada con cáscara,no,,,,,"dudoso: ¿""Con cáscara"" equivale a hulled (cáscara externa retirada)? kcal 284 vs 354, proteína 8.4 vs 12.5."
+A13,A,"Cebada, llunka de (morón americano)",no,,,,,"Llunka: cebada procesada de forma regional, sin equivalente en USDA."
+A14,A,"Cebada, mashka o machica",no,,,,,dudoso: Machica es harina de cebada tostada; la harina de cebada USDA no está tostada.
+A15,A,"Cebada para mote, pelada",no,,,,,dudoso: Cebada pelada cruda vs perlada cruda; dudoso que el pelado equivalga al perlado.
+A16,A,"Cebada tostada, harina integral",no,,,,,"Harina integral tostada; USDA difiere mucho (kcal -21 %, grasa doble, fibra 25 vs 10)."
+A17,A,Cebada perlada o resbalada cocida,no,,,,,"Cebada perlada cocida, pero USDA tiene el doble de kcal (123 vs 59): otra hidratación."
+A18,A,Cebada perlada o resbalada cruda,no,,,,,macros distintos o nada que completar: prot 5.3→9.91
+A19,A,Cebada tostada y molida (chaquepa),no,,,,,dudoso: Cebada tostada y molida equivale a harina de cebada; la de USDA no está tostada.
+A20,A,Chancay (bizcocho),no,,,,,"Bizcocho típico peruano (chancay), sin equivalente genérico en USDA."
+A21,A,Fideo crudo fortificado con hierro,no,,,,,dudoso: Pasta seca enriquecida; grasa 0.2 vs 1.5: la saturada USDA superaría la grasa total.
+A22,A,Fideo tallarín crudo fortificado con hierro,no,,,,,dudoso: Tallarín seco enriquecido; kcal 305 vs 371 y grasa 0.1 vs 1.5 (saturada incompatible).
+A23,A,Fideo tallarín sancochado fortiticado con hierro,no,,,,,"Pasta cocida, pero USDA tiene 158 vs 90 kcal: hidratación muy distinta."
+A24,A,Galleta de soda (salada),sí,175057,"Crackers, saltines, unsalted tops (includes oyster, soda, soup)",sat_fat_g,,Galleta de soda = soda cracker (saltine); entrada con grasa más cercana (11.8 vs 14.7).
+A25,A,Galleta de vainilla (dulce),no,,,,,"dudoso: Galleta dulce de vainilla vs animal crackers/tea biscuits; macros cercanos, tipo de galleta no seguro."
+A26,A,Maíz alazán,sí,170288,"Corn grain, yellow",sugars_g;sat_fat_g;fiber_g,,"variedad de maíz seco; misma especie y estado, macros que coinciden"
+A27,A,"Maíz alazán, jora fresca de",no,,,,,Jora fresca: maíz germinado (malteado); sin equivalente en USDA.
+A28,A,"Maíz alazán, jora seca de",no,,,,,Jora seca: maíz germinado; la germinación cambia los azúcares; sin equivalente.
+A29,A,Maíz amarillo,sí,170288,"Corn grain, yellow",sugars_g;sat_fat_g;fiber_g,,Maíz amarillo en grano seco; macros casi iguales.
+A30,A,Maíz blanco crudo,sí,168920,"Corn grain, white",sat_fat_g,,Maíz blanco en grano seco crudo; macros cercanos.
+A31,A,Maíz blanco tostado,no,,,,,"dudoso: Maíz blanco tostado sin grasa añadida; USDA es grano crudo, no tostado."
+A32,A,Maíz cancha tostada de,no,,,,,dudoso: Cancha tostada sin grasa añadida vs grano crudo; variedad cancha; grasa 2.7 vs 4.7.
+A33,A,"Maíz, chochoca de, sin moler",no,,,,,"Chochoca: maíz precocido y secado, preparación regional sin equivalente."
+A34,A,"Maíz, grano fresco (choclo)",no,,,,,"dudoso: Choclo es maíz amiláceo, no dulce; USDA solo tiene maíz dulce crudo (azúcares pueden diferir)."
+A35,A,"Maíz, germinado seco",no,,,,,Maíz germinado seco; la germinación cambia los azúcares; sin equivalente.
+A36,A,"Maíz, harina de",no,,,,,dudoso: Harina de maíz integral; tipo de maíz no indicado y grasa 6.5 vs 3.9.
+A37,A,"Maíz, maicena",sí,169698,Cornstarch,sugars_g;sat_fat_g,,Maicena = almidón de maíz; macros casi idénticos.
+A38,A,"Maíz, morado sin coronta",no,,,,,"dudoso: Misma variedad (maíz morado), pero USDA es harina integral y TPCA grano entero."
+A39,A,"Maíz, mote de, sancochado",no,,,,,Mote sancochado vs hominy enlatado: proceso distinto y kcal 103 vs 72.
+A40,A,"Maíz, pachuco de",no,,,,,Pachuco: preparación o variedad regional de maíz sin equivalente en USDA.
+A41,A,"Maíz, para mote pelado",no,,,,,Maíz pelado seco para mote; USDA solo tiene hominy enlatado.
+A42,A,"Maíz, para mote sin pelar",no,,,,,macros distintos o nada que completar: grasa 1.5→4.74; prot 5.7→9.42
+A43,A,"Maíz, polenta cruda de",sí,171670,"Cereals, corn grits, yellow, regular and quick, unenriched, dry",sugars_g;sat_fat_g,,Polenta = maíz amarillo desgerminado molido grueso (grits) seco; macros casi iguales.
+A44,A,"Maíz, tocosh crudo",no,,,,,"Tocosh: maíz fermentado tradicional, sin equivalente en USDA."
+A45,A,Pan de cebada (serrano),no,,,,,"Pan típico regional (serrano), sin equivalente genérico."
+A46,A,Pan de labranza,no,,,,,"Pan típico regional (labranza), sin equivalente genérico."
+A47,A,Pan de molde,no,,,,,dudoso: Pan de molde blanco comercial; TPCA mucho más seco (carbohidratos 69 vs 49).
+A48,A,Pan bollo o bollitos de queso de Huancavelica,no,,,,,Pan típico regional de Huancavelica.
+A49,A,Pan francés fortificado con hierro,no,,,,,Pan francés peruano (pan típico); grasa 0.2 vs 2.4 o más en panes USDA.
+A50,A,"Quinua, afrecho de",no,,,,,Afrecho de quinua; USDA no tiene salvado de quinua.
+A51,A,"Quinua blanca, (Junín)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua en grano cruda; misma especie, macros similares."
+A52,A,Quinua blanca (Puno),sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua en grano cruda; misma especie, macros similares."
+A53,A,Quinua cocida,no,,,,,"dudoso: Quinua cocida, pero USDA más concentrada (120 vs 89 kcal)."
+A54,A,Quinua,sí,168874,"Quinoa, uncooked",sat_fat_g,,Quinua en grano cruda; macros similares.
+A55,A,"Quinua dulce, blanca (Junín)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua dulce (baja en saponina) en grano crudo; misma especie, macros similares."
+A56,A,"Quinua dulce, blanca (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua dulce en grano crudo; misma especie, macros similares."
+A57,A,"Quinua dulce, rosada (Junín)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua rosada en grano crudo; misma especie, macros similares."
+A58,A,"Quinua, harina de",sí,168874,"Quinoa, uncooked",sat_fat_g,,harina de grano entero: misma composición que el grano crudo
+A59,A,"Quinua, hojuela de",no,,,,,dudoso: Hojuela de quinua; USDA solo grano crudo; el laminado podría incluir precocción.
+A60,A,Quinua rosada (Puno),sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua rosada en grano crudo; misma especie, macros similares."
+A61,A,"Quinua, sémola de",no,,,,,Sémola de quinua con proteína y grasa muy superiores al grano; sin equivalente.
+A62,A,Sorgo,sí,169716,Sorghum grain,sugars_g;sat_fat_g,,Sorgo en grano; macros cercanos.
+A63,A,"Trigo, harina fortificada con hierro de",no,,,,,macros distintos o nada que completar: grasa 2→0.98
+A64,A,"Trigo, llunka de",no,,,,,Llunka de trigo: procesamiento regional sin equivalente.
+A65,A,"Trigo, harina tostada de (machica)",no,,,,,dudoso: Machica de trigo = harina tostada; USDA es harina blanca sin tostar.
+A66,A,"Trigo, mote de, sancochado",no,,,,,Mote de trigo sancochado; USDA no tiene trigo entero cocido equivalente.
+A67,A,Trigo para mote pelado cocido,no,,,,,Trigo pelado cocido; USDA no tiene equivalente.
+A68,A,Trigo para mote pelado crudo,no,,,,,Trigo pelado crudo; USDA no tiene trigo pelado.
+A69,A,"Trigo, pelado",no,,,,,Trigo pelado; USDA no tiene trigo pelado.
+A70,A,Trigo resbalado cocido,no,,,,,"dudoso: Trigo resbalado cocido vs bulgur cocido: macros casi iguales, pero el bulgur es precocido y partido."
+A71,A,Trigo resbalado crudo,no,,,,,dudoso: Trigo resbalado crudo vs bulgur seco: macros similares; proceso posiblemente distinto.
+A72,A,"Trigo, sémola de",no,,,,,macros distintos o nada que completar: prot 7.8→12.68
+A73,A,Trigo,sí,169720,"Wheat, soft white",sugars_g;sat_fat_g,,"Trigo en grano; clase no indicada, se elige la de macros más cercanos."
+A74,A,Barra de cereales (avena y arrocillo) con maní y pasas,no,,,,,Barra de cereales compuesta; sin equivalente genérico con macros similares.
+A75,A,Barra de cereales con sabor a chocolate y chocochips,no,,,,,Barra de cereales compuesta; sin equivalente genérico con macros similares.
+A76,A,"Barra de cereales (avena, arroz) con aguaymanto",no,,,,,Barra de cereales con aguaymanto; sin equivalente genérico.
+A77,A,"Barra de cereales (maíz, trigo, arroz) sabor a miel con leche, vitaminas y minerales",no,,,,,Barra de cereales compuesta y fortificada; sin equivalente genérico.
+A78,A,Bollito de maíz de Huánuco,no,,,,,"Bollito típico de Huánuco, sin equivalente."
+A79,A,Bollito de yema de Huánuco,no,,,,,"Bollito típico de Huánuco, sin equivalente."
+A80,A,"Cañihua, harina de",no,,,,,"Harina de cañihua, especie nativa sin equivalente en USDA."
+A81,A,"Cañihua, variedad roja",no,,,,,"Cañihua, especie nativa sin equivalente en USDA."
+A82,A,"Cañihua, variedad blanca",no,,,,,"Cañihua, especie nativa sin equivalente en USDA."
+A83,A,Galleta de soda (San Jorge),sí,175057,"Crackers, saltines, unsalted tops (includes oyster, soda, soup)",sat_fat_g;fiber_g,,Galleta de soda (marca) = soda cracker genérico; macros cercanos.
+A84,A,Galleta de vainilla (Field),no,,,,,dudoso: Galleta de vainilla (marca) vs animal crackers/tea biscuits; tipo de galleta no seguro.
+A85,A,Galleta dulce con avena y base sabor a chocolate (con fibra),no,,,,,Galleta de avena sabor chocolate con fibra añadida; sin equivalente.
+A86,A,Galleta dulce con avena y base sabor a frutos rojos,no,,,,,Galleta de avena sabor frutos rojos con fibra añadida; sin equivalente.
+A87,A,Galleta dulce con avena y granola (con fibra),no,,,,,Galleta de avena con granola y fibra añadida; sin equivalente claro.
+A88,A,"Galleta dulce con avena, manzana y canela (con fibra)",no,,,,,Galleta de avena con manzana y canela y fibra añadida; sin equivalente.
+A89,A,Galleta dulce con avena y uvas pasas (con fibra),no,,,,,dudoso: Galleta de avena con pasas; TPCA con fibra añadida (5.4 vs 3.3).
+A90,A,Galleta dulce con relleno (Casino),no,,,,,dudoso: Galleta rellena con crema (marca); sabor del relleno no indicado.
+A91,A,"Galleta dulce con relleno ""chocolate"" (Coronita)",no,,,,,dudoso: Galleta rellena (marca) con crema de chocolate; USDA con relleno de vainilla.
+A92,A,Galletas nutritivas de maca,no,,,,,"Galleta con maca, especie nativa; producto compuesto."
+A93,A,Hiwicto marfil oscuro,no,,,,,Grano andino nativo (hiwicto) no identificable en USDA.
+A94,A,Hiwicto negro,no,,,,,Grano andino nativo (hiwicto) no identificable en USDA.
+A95,A,Kara ceniza o kala,no,,,,,Grano andino nativo (kara) no identificable en USDA.
+A96,A,Kara color pajizo,no,,,,,Grano andino nativo (kara) no identificable en USDA.
+A97,A,"Kiwicha, harina de",sí,170682,"Amaranth grain, uncooked",sugars_g;sat_fat_g,,harina de grano entero: misma composición que el grano crudo
+A98,A,Kiwicha pop de Huánuco (listo para consumo),no,,,,,"dudoso: Kiwicha reventada (pop); USDA es grano crudo, no tostado."
+A99,A,"Kiwicha, precocida, hojuela de",no,,,,,dudoso: Hojuela precocida de kiwicha; USDA es grano crudo.
+A100,A,"Kiwicha, precocida, hojuela de (orgánica)",no,,,,,dudoso: Hojuela precocida de kiwicha; USDA es grano crudo.
+A101,A,"Llipta sara, variedad de maíz",sí,170288,"Corn grain, yellow",sugars_g;sat_fat_g;fiber_g,,"variedad de maíz seco; misma especie y estado, macros que coinciden"
+A102,A,"Maíz blanco, harina",sí,169748,"Corn flour, whole-grain, white",sugars_g;sat_fat_g,,Harina integral de maíz blanco; macros cercanos.
+A103,A,"Maíz blanco precocido, harina de (chochoca)",no,,,,,"Chochoca: harina de maíz precocido, preparación regional sin equivalente."
+A104,A,"Maíz morado, harina de (api)",no,,,,,macros distintos o nada que completar: nada que completar
+A105,A,Pan árabe,no,,,,,macros distintos o nada que completar: grasa 3.5→1.2
+A106,A,Pan cachanga,no,,,,,"Pan cachanga, pan típico frito, sin equivalente."
+A107,A,Pan campesino de Lima,no,,,,,"Pan típico regional de Lima, sin equivalente genérico."
+A108,A,Pan ciabatta,sí,174913,"Bread, Italian",sugars_g;sat_fat_g,,"pan italiano de la misma clase, macros que coinciden"
+A109,A,Pan chapla,no,,,,,"Pan típico regional (chapla), sin equivalente."
+A110,A,Pan chuta,no,,,,,"Pan típico regional (chuta), sin equivalente."
+A111,A,Pan cortadillo de Cajamarca,no,,,,,"Pan típico regional de Cajamarca, sin equivalente."
+A112,A,Pan cuay de trigo de Carhuaz,no,,,,,"Pan típico regional de Carhuaz, sin equivalente."
+A113,A,Pan cuay de trigo de Huaraz,no,,,,,"Pan típico regional de Huaraz, sin equivalente."
+A114,A,Pan de calabaza de Huancavelica,no,,,,,"Pan de calabaza regional, sin equivalente."
+A115,A,Pan de chicharrón de Chiclayo,no,,,,,"Pan de chicharrón regional, sin equivalente."
+A116,A,Pan de girasol de Lima,no,,,,,"Pan de girasol regional, sin equivalente."
+A117,A,Pan de hamburguesa de Iquitos,sí,172796,"Rolls, hamburger or hotdog, plain",sugars_g;sat_fat_g;fiber_g,,"pan de hamburguesa, macros que coinciden"
+A118,A,Pan de huevo,no,,,,,dudoso: Pan de huevo vs egg bread de USDA; receta y dulzor peruanos pueden diferir.
+A119,A,Pan de maíz,no,,,,,Pan de maíz peruano; el cornbread de USDA es otra preparación.
+A120,A,Pan de maíz de Carhuaz,no,,,,,"Pan de maíz regional de Carhuaz, sin equivalente."
+A121,A,Pan de maíz de Huaraz,no,,,,,"Pan de maíz regional de Huaraz, sin equivalente."
+A122,A,Pan de quinua de Lima,no,,,,,"Pan de quinua regional, sin equivalente."
+A123,A,Pan de trigo artesanal de Carhuaz,no,,,,,"Pan artesanal regional de Carhuaz, sin equivalente."
+A124,A,Pan de yema,no,,,,,dudoso: Pan de yema vs egg bread de USDA; receta y dulzor pueden diferir.
+A125,A,Pan de yema de Cajamarca,no,,,,,"Pan de yema regional de Cajamarca, sin equivalente."
+A126,A,Pan dulce de Lima,no,,,,,Pan dulce peruano; el pan dulce USDA difiere (grasa 11.6 vs 5).
+A127,A,Pan huaro,no,,,,,"Pan típico regional (huaro), sin equivalente."
+A128,A,Pan Huascarán de Lima,no,,,,,"Pan típico regional de Lima, sin equivalente."
+A129,A,Pan integral,no,,,,,dudoso: Pan integral de panadería; kcal 339 vs 278 y grasa 9 vs 5.4.
+A130,A,Pan marraqueta de Chiclayo,no,,,,,"Pan típico regional de Chiclayo, sin equivalente."
+A131,A,Pan mestizo de Huánuco,no,,,,,"Pan típico regional de Huánuco, sin equivalente."
+A132,A,Pan mishtishongo de Huánuco,no,,,,,"Pan típico regional de Huánuco, sin equivalente."
+A133,A,Pan mollete de Chiclayo,no,,,,,"Pan típico regional de Chiclayo, sin equivalente."
+A134,A,"Pan mollete, ""chico""de Huaraz",no,,,,,"Pan típico regional de Huaraz, sin equivalente."
+A135,A,Pan torta de Cajamarca,no,,,,,"Pan típico regional de Cajamarca, sin equivalente."
+A136,A,"Pan 3 granos (quinua, cañihua y kiwicha) de Lima",no,,,,,"Pan con quinua, cañihua y kiwicha; sin equivalente."
+A137,A,Pan vico,no,,,,,"Pan típico (vico), sin equivalente."
+A138,A,Pan vico de Iquitos,no,,,,,"Pan típico de Iquitos, sin equivalente."
+A139,A,"Pasta con huevo sin fortificar, cruda",sí,169755,"Noodles, egg, dry, unenriched",sugars_g;sat_fat_g,,Fideo al huevo seco sin enriquecer; macros idénticos.
+A140,A,"Pasta con huevo fortificada, cruda",sí,169731,"Noodles, egg, dry, enriched",sugars_g;sat_fat_g,,Fideo al huevo seco enriquecido; macros idénticos.
+A141,A,"Pasta fortificada, cruda",sí,169736,"Pasta, dry, enriched",sugars_g;sat_fat_g,,Pasta seca enriquecida; macros casi idénticos.
+A142,A,"Pasta sin fortificar, cruda",sí,168927,"Pasta, dry, unenriched",sugars_g;sat_fat_g,,Pasta seca sin enriquecer; macros casi idénticos.
+A143,A,"Quinua, variedad real",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua en grano cruda; misma especie, macros similares."
+A144,A,"Quinua, variedad Ayara (Puno)",no,,,,,"dudoso: Quinua en grano, pero kcal 276 vs 368 por fibra muy alta (21.5)."
+A145,A,"Quinua, variedad blanca de Juli (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua en grano cruda; misma especie, macros similares."
+A146,A,"Quinua, variedad CICA-18 (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua en grano cruda; misma especie, macros similares."
+A147,A,"Quinua, variedad CICA-127 (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua en grano cruda; misma especie, macros similares."
+A148,A,"Quinua, variedad Cuchiwilla (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua en grano cruda; misma especie, macros similares."
+A149,A,"Quinua, variedad Choclito (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua en grano cruda; misma especie, macros similares."
+A150,A,"Quinua, variedad Chullpi- roja (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua roja en grano cruda; misma especie, macros similares."
+A151,A,"Quinua, variedad Misa Jiura (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua en grano cruda; misma especie, macros similares."
+A152,A,"Quinua, variedad Pasankalla-roja (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua roja en grano cruda; misma especie, macros similares."
+A153,A,"Quinua, variedad Q' OITU-negra (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua negra en grano cruda; misma especie, kcal dentro de 20 %."
+A154,A,"Quinua, variedad Wariponcho (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua en grano cruda; misma especie, macros similares."
+A155,A,"Quinua, variedad Witulla (Puno)",sí,168874,"Quinoa, uncooked",sat_fat_g,,"Quinua en grano cruda; misma especie, macros similares."
+A156,A,Rosquita de almidón de Iquitos,no,,,,,"Rosquita típica de Iquitos, sin equivalente."
+A157,A,"Siete harinas (trigo, habas, arvejas, kiwicha, cañihua, cebada, quinua)",no,,,,,Mezcla de siete harinas; sin equivalente.
+A158,A,"Trigo, hojuela de (chaque)",no,,,,,Hojuela de trigo (chaque); USDA no tiene trigo laminado equivalente.
+A159,A,Trigo sin tostar (chaquepa),no,,,,,Chaquepa de trigo; proteína 7 vs 10 o más en trigos USDA; sin equivalente.
+A160,A,Trigo tostado (chaquepa),no,,,,,Trigo tostado (chaquepa); proteína muy baja frente a trigos USDA; sin equivalente.
+A161,A,"Alfajor con relleno de leche y maní cubierto con chocolate, envasado",no,,,,,"Alfajor envasado, dulce compuesto sin equivalente."
+A162,A,"Avena cañihua, hojuela de",no,,,,,Hojuela de avena con cañihua; mezcla sin equivalente.
+A163,A,"Avena con chía, hojuela precocida de",no,,,,,Hojuela de avena con chía; mezcla sin equivalente.
+A164,A,"Avena con kiwicha, canela y clavo en polvo, hojuela precocida de",no,,,,,Hojuela de avena con kiwicha y especias; mezcla sin equivalente.
+A165,A,"Avena con maca, hojuela precocida de",no,,,,,Hojuela de avena con maca; mezcla sin equivalente.
+A166,A,"Avena con cereales andinos (cañihua, kiwicha y quinua), hojuela precocida de",no,,,,,Hojuela de avena con cereales andinos; mezcla sin equivalente.
+A167,A,"Avena con quinua, hojuela precocida de",no,,,,,Hojuela de avena con quinua; mezcla sin equivalente.
+A168,A,"Avena con quinua, canela y clavo en polvo, hojuela precocida de",no,,,,,Hojuela de avena con quinua y especias; mezcla sin equivalente.
+A169,A,Croissant de mantequilla o cachito de mantequilla,sí,174987,"Croissants, butter",sugars_g;sat_fat_g,,Croissant de mantequilla; macros cercanos.
+A170,A,Galletas con salvado de trigo con sabor a miel,no,,,,,Galleta con salvado sabor miel; sin equivalente con macros similares.
+A171,A,"Galleta cubierta con higo,confites, grageas y miel (Turrón de Doña Pepa). envasado",no,,,,,"Turrón de Doña Pepa, dulce típico, sin equivalente."
+A172,A,Galleta de agua,no,,,,,dudoso: Galleta de agua = water biscuit; USDA da azúcares y saturada 0 (dato de etiqueta dudoso).
+A173,A,"Granola de avena con cebada, pasas, maní y almendras",no,,,,,"Granola con cebada, pasas, maní y almendras; mezcla sin equivalente."
+A174,A,Galleta de soda con cobertura sabor a chocolate,no,,,,,Galleta de soda con cobertura de chocolate; sin equivalente.
+A175,A,"Galleta dulce, rellena con crema sabor coco",no,,,,,dudoso: Galleta rellena con crema sabor coco; USDA con relleno de vainilla.
+A176,A,"Galleta sabor chocolate, rellena con crema sabor vainilla",sí,172718,"Cookies, chocolate sandwich, with creme filling, regular",sugars_g;sat_fat_g;fiber_g,,Galleta de chocolate rellena de crema de vainilla (tipo sándwich); macros cercanos.
+A177,A,Kiwicha pop de Lima (listo para consumo),no,,,,,dudoso: Kiwicha reventada; USDA es grano crudo; kcal 410 vs 371.
+A178,A,"Kiwicha tostada, harina de",no,,,,,dudoso: Harina de kiwicha tostada; USDA es grano crudo sin tostar.
+A179,A,"Maíz, extruído con cocoa, sabor chocolate (listo para consumo)",no,,,,,macros distintos o nada que completar: grasa 1.8→3.5; prot 7→3.34
+A180,A,"Maíz, hojuela azucarada (listo para consumo)",no,,,,,dudoso: Hojuelas de maíz azucaradas; USDA es de marca (Malt-O-Meal Frosted Flakes).
+A181,A,"Maíz, hojuela para desayuno (listo para consumo)",no,,,,,dudoso: Hojuelas de maíz (corn flakes); USDA solo tiene la marca Ralston.
+A182,A,"Maíz pop corn, para cancha, crudo",no,,,,,"dudoso: Maíz reventón crudo vs palomitas sin aceite: mismo grano, distinto estado."
+A183,A,"Masa para wantán, cruda",sí,172802,Wonton wrappers (includes egg roll wrappers),sat_fat_g;fiber_g,,Masa para wantán = wonton wrappers; macros casi iguales.
+A184,A,"Palitos de harina de trigo con ajonjolí, envasado",no,,,,,Palitos con ajonjolí; grasa 16 vs 9.5 en palitos USDA sin ajonjolí.
+A185,A,"Palomitas de maíz, sabor natural con sal y aceite vegetal, para microondas (Pop corn)",no,,,,,Palomitas de microondas: ninguna USDA tiene grasa similar (9.5 o 30+ vs 18.6).
+A186,A,Pan de molde integral,sí,172688,"Bread, whole-wheat, commercially prepared",sugars_g;sat_fat_g,,Pan de molde integral comercial; macros cercanos.
+A187,A,"Pan pita, envasado",no,,,,,macros distintos o nada que completar: prot 16.1→9.1
+A188,A,"Pastel sabor chocolate, relleno con crema sabor vainilla y decorado con glase, envasado",no,,,,,Pastel industrial relleno; los de USDA tienen el doble de grasa.
+A189,A,Panetón relleno con chispas de chocolate,no,,,,,"Panetón, producto típico sin equivalente en USDA."
+A190,A,Panetón relleno de pasas y frutas confitadas,no,,,,,"Panetón, producto típico sin equivalente en USDA."
+A191,A,"Queque marmoleado con sabor chocolate y vainilla, envasado",no,,,,,Queque industrial peruano; USDA solo pastel casero o pound cake con grasa distinta.
+A192,A,"Queque sabor naranja, envasado",no,,,,,Queque industrial peruano; USDA solo pastel casero o pound cake con grasa distinta.
+A193,A,"Queque sabor vainilla, mezcla en polvo para preparar, envasado",no,,,,,Mezcla para queque con fibra 10 g; las mezclas USDA tienen otra formulación.
+A194,A,"Queque sabor vainilla, sin relleno, envasado",no,,,,,Queque industrial peruano; USDA solo pastel casero o pound cake con grasa distinta.
+A195,A,"Tostada de pan blanco, envasada",no,,,,,dudoso: Tostada de pan blanco envasada similar a melba toast; grasa 4.9 vs 3.2.
+A196,A,"Trigo, inflado sin miel (listo para consumo)",sí,173913,"Cereals ready-to-eat, wheat, puffed, fortified",sat_fat_g;fiber_g,,Trigo inflado sin azúcar listo para consumo; macros casi iguales.
+A197,A,"Trigo, ""tortilla"" de harina de, precocida, envasada",no,,,,,dudoso: Tortilla de harina de trigo envasada; saturada USDA varía según tipo (anaquel vs refrigerada).
+A198,A,Wafer relleno con crema sabor vainilla,sí,172736,"Cookies, sugar wafers with creme filling, regular",sugars_g;sat_fat_g;fiber_g,,Wafer relleno de crema; macros casi idénticos.
+B1,B,"Acelga, hojas de, sin tallo",no,,,,,dudoso: Acelga cruda; USDA incluye pencas (TPCA solo hojas) y kcal TPCA mucho menor.
+B2,B,"Acelga, tallos de",no,,,,,USDA solo tiene acelga entera; no hay pencas por separado y la proteína difiere mucho.
+B3,B,Ají amarillo fresco,no,,,,,"Ají amarillo (Capsicum baccatum), especie nativa sin equivalente en USDA."
+B4,B,"Ají amarillo fresco, molido sin sal",no,,,,,Pasta de ají amarillo (C. baccatum); preparación sin equivalente en USDA.
+B5,B,Ají amarillo seco,no,,,,,Ají amarillo seco (C. baccatum); USDA no tiene esta especie.
+B6,B,Ají panca,no,,,,,"Ají panca, ají nativo seco sin equivalente en USDA."
+B7,B,"Ají colorado, no picante, molido con sal",no,,,,,Pasta de ají con sal; preparación sin equivalente en USDA.
+B8,B,"Ají colorado, picante molido con sal",no,,,,,Pasta de ají con sal; preparación sin equivalente en USDA.
+B9,B,Ají de mesa,no,,,,,Ají de mesa: variedad o preparación no identificable en USDA.
+B10,B,Ají de vaina,no,,,,,Variedad local de ají sin especie identificable en USDA.
+B11,B,Ají dulce,no,,,,,Variedad local de ají sin especie identificable en USDA.
+B12,B,Ají verde,no,,,,,Ají verde peruano sin especie definida; los chiles verdes USDA tienen otros macros.
+B13,B,Ajo sin cáscara,sí,169230,"Garlic, raw",sugars_g;sat_fat_g,,"Ajo crudo pelado; proteína, grasa y carbohidratos similares."
+B14,B,Albahaca sin tallo,no,,,,,macros distintos o nada que completar: carb 7.3→2.65
+B15,B,Alcachofa,no,,,,,macros distintos o nada que completar: carb 18.9→10.51
+B16,B,Alfalfa brotes tiernos,sí,168384,"Alfalfa seeds, sprouted, raw",sugars_g;sat_fat_g,,"Brotes de alfalfa crudos; kcal, proteína y grasa casi iguales."
+B17,B,"Apio, tallo sin hojas",sí,169988,"Celery, raw",sat_fat_g,azúcares 1.34 > carbohidratos disponibles 1.1,"Apio crudo, tallos (igual que USDA); macros cercanos, kcal difieren por método de cálculo."
+B18,B,Berenjena,no,,,,,dudoso: Berenjena cruda; azúcares USDA superan los carbohidratos disponibles de TPCA.
+B19,B,Berenjena Costeña o tomate de árbol,no,,,,,Tomate de árbol (tamarillo) no figura en USDA SR Legacy.
+B20,B,Berro,no,,,,,macros distintos o nada que completar: carb 5→1.29
+B21,B,Brocoli,no,,,,,dudoso: Brócoli crudo; grasa TPCA 3.5 veces la USDA y carbohidratos −40 %.
+B22,B,Caigua,no,,,,,"Caigua (Cyclanthera pedata), especie nativa sin equivalente en USDA."
+B23,B,Caigua serrana,no,,,,,"Caigua serrana, especie nativa sin equivalente en USDA."
+B24,B,Calabaza china,no,,,,,Calabaza china: especie no identificable con certeza en USDA.
+B25,B,Calabaza italiana,no,,,,,dudoso: Probable zucchini (Cucurbita pepo); nombre ambiguo y carbohidratos TPCA +58 %.
+B26,B,Cebolla blanca,sí,170000,"Onions, raw",sugars_g;sat_fat_g,,"Cebolla cruda (Allium cepa); proteína, grasa y carbohidratos cercanos, kcal difieren por método."
+B27,B,Cebolla chilena,no,,,,,dudoso: Cebolla cruda de variedad no identificada; carbohidratos TPCA −37 %.
+B28,B,Cebollita china,sí,170007,"Onions, welsh, raw",sugars_g;sat_fat_g;fiber_g,,Cebolla china (Allium fistulosum) = welsh onion cruda; macros casi iguales.
+B29,B,Cebolla de cabeza,sí,170000,"Onions, raw",sugars_g;sat_fat_g,,Cebolla de cabeza cruda; kcal iguales y macros cercanos.
+B30,B,Cebolla de cola,no,,,,,dudoso: Cebolla tierna con hojas ≈ cebolla de verdeo USDA; proteína TPCA la mitad.
+B31,B,Col blanca,no,,,,,dudoso: Repollo crudo; grasa TPCA 11 veces mayor y azúcares USDA superan disponibles.
+B32,B,"Col crespa o repollo, sin cogollo",no,,,,,dudoso: Col crespa ≈ col de Milán (savoy); nombre ambiguo (repollo) y kcal −44 %.
+B33,B,Col china sin tallo,no,,,,,"dudoso: Col china (pe-tsai) solo hojas; USDA planta entera, carbohidratos TPCA +64 %."
+B34,B,"Col de ""Bruselas""",sí,170383,"Brussels sprouts, raw",sugars_g;sat_fat_g,,"Coles de Bruselas crudas; kcal, grasa y fibra similares."
+B35,B,"Col, hojas de",no,,,,,Hojas de col (probablemente externas); USDA no las separa y collards es otra variedad.
+B36,B,Col negra,no,,,,,Col negra de identidad incierta; kale USDA con kcal y grasa muy distintas.
+B37,B,Col silvestre,no,,,,,"Col silvestre, especie no identificada."
+B38,B,Coliflor sin tallo y sin hojas,sí,169986,"Cauliflower, raw",sat_fat_g,azúcares 1.91 > carbohidratos disponibles 1.9,"Coliflor cruda, solo florete como USDA; macros cercanos, kcal difieren por método."
+B39,B,Culantro sin tallo,no,,,,,macros distintos o nada que completar: carb 7→3.67
+B40,B,"Chiclayo, calabaza",no,,,,,Calabaza chiclayo (Cucurbita ficifolia) sin equivalente en USDA.
+B41,B,Chonta,no,,,,,Palmito de chonta fresco; el palmito crudo USDA tiene macros muy distintos.
+B42,B,Escarola,sí,168412,"Endive, raw",sugars_g;sat_fat_g,,"Escarola (Cichorium endivia) = endive cruda; macros y fibra iguales, kcal difieren por método."
+B43,B,Esparragos,sí,168389,"Asparagus, raw",sugars_g;sat_fat_g,,Espárragos crudos; proteína y carbohidratos casi iguales.
+B44,B,Espinaca blanca,no,,,,,macros distintos o nada que completar: carb 6.3→3.63
+B45,B,Espinaca negra sin tronco,no,,,,,"dudoso: Espinaca cruda de variedad ""negra"" no definida; grasa y carbohidratos TPCA mayores."
+B46,B,Frejolito chino germinado,no,,,,,macros distintos o nada que completar: carb 1.8→5.94
+B47,B,Hierbabuena,sí,173475,"Spearmint, fresh",sat_fat_g,,Hierbabuena (Mentha spicata) fresca = spearmint; kcal y macros similares.
+B48,B,Huacatay sin tallo,no,,,,,"Huacatay (Tagetes minuta), hierba nativa sin equivalente en USDA."
+B49,B,"Janchoy, hojas de",no,,,,,Hortaliza china no identificable con certeza en USDA.
+B50,B,Jetka. hojas de,no,,,,,Planta local no identificada; sin equivalente en USDA.
+B51,B,"Kailán, hojas de",no,,,,,Solo hojas de kailán; USDA brócoli chino entero con kcal y carbohidratos muy distintos.
+B52,B,"Kailán, tallos de",no,,,,,"dudoso: Brócoli chino (kai-lan); TPCA solo tallos, USDA planta entera; macros cercanos."
+B53,B,Lechuga americana,sí,169248,"Lettuce, iceberg (includes crisphead types), raw",sat_fat_g,azúcares 1.97 > carbohidratos disponibles 1.2,lechuga americana = iceberg
+B54,B,Lechuga larga,sí,169247,"Lettuce, cos or romaine, raw",sugars_g;sat_fat_g,,Lechuga larga = romana (cos) cruda; macros cercanos.
+B55,B,Lechuga redonda,no,,,,,dudoso: Probable lechuga mantecosa (butterhead); tipo de lechuga no confirmado.
+B56,B,Manchay,no,,,,,Producto local no identificado; sin equivalente en USDA.
+B57,B,"Mastuerzo, hojas de",no,,,,,"Mastuerzo peruano es Tropaeolum majus; USDA solo berro de jardín (Lepidium), otra especie."
+B58,B,"Mostaza, hojas de",sí,169256,"Mustard greens, raw",sugars_g;sat_fat_g,,Hojas de mostaza crudas; macros y fibra cercanos.
+B59,B,"Muña, seca",no,,,,,"Muña (Minthostachys), hierba andina sin equivalente en USDA."
+B60,B,Nabo,no,,,,,dudoso: Nabo crudo; carbohidratos TPCA −44 % y azúcares USDA superan disponibles.
+B61,B,"Nabo, hojas de",sí,170061,"Turnip greens, raw",sugars_g;sat_fat_g,,"Hojas de nabo crudas; carbohidratos, grasa y fibra casi iguales."
+B62,B,Orégano fresco,no,,,,,"USDA solo tiene orégano seco, no fresco."
+B63,B,"Pacchoy, hojas de",no,,,,,Solo hojas de pak-choi; USDA planta entera con carbohidratos tres veces menores.
+B64,B,"Pacchoy, tallos de",no,,,,,Solo tallos de pak-choi; USDA planta entera con macros muy distintos.
+B65,B,Paico,no,,,,,macros distintos o nada que completar: prot 5→0.33; nada que completar
+B66,B,Pajuro,no,,,,,"Pajuro (Erythrina edulis), especie nativa sin equivalente en USDA."
+B67,B,Pepinillo sin cáscara,sí,169225,"Cucumber, peeled, raw",sugars_g;sat_fat_g,,Pepino pelado crudo; macros casi iguales.
+B68,B,Perejil sin tallo,sí,170416,"Parsley, fresh",sugars_g;sat_fat_g,,"Perejil fresco; kcal, grasa y fibra cercanas."
+B69,B,Pimiento rojo,no,,,,,dudoso: Pimiento rojo crudo; grasa TPCA 4 veces mayor y azúcares USDA superan disponibles.
+B70,B,Pirca,no,,,,,Planta local no identificada; sin equivalente en USDA.
+B71,B,Poro sin hojas,no,,,,,macros distintos o nada que completar: carb 7.6→14.15
+B72,B,"Quinua, hojas de",no,,,,,Hojas de quinua; USDA no las tiene (lambsquarters es otra especie).
+B73,B,Rabanitos,sí,169276,"Radishes, raw",sat_fat_g,azúcares 1.86 > carbohidratos disponibles 1.3,rabanito crudo
+B74,B,Rabicol,no,,,,,"dudoso: Rabicol = colinabo (kohlrabi) crudo; carbohidratos −32 %, fibra y azúcares USDA exceden total."
+B75,B,Radicheta o achicoria,sí,169992,"Chicory greens, raw",sugars_g;sat_fat_g,,"Radicheta = achicoria de hoja (Cichorium intybus) cruda; fibra igual, macros cercanos."
+B76,B,Rocoto fresco,no,,,,,"Rocoto (Capsicum pubescens), especie nativa sin equivalente en USDA."
+B77,B,Ruda,no,,,,,Ruda no figura en USDA.
+B78,B,Siuca culantro,no,,,,,"Siuca culantro (Eryngium foetidum), especie distinta del cilantro; no figura en USDA."
+B79,B,Tomate,sí,170457,"Tomatoes, red, ripe, raw, year round average",sugars_g;sat_fat_g,,Tomate rojo maduro crudo; macros casi iguales.
+B80,B,Tomate italiano,sí,170457,"Tomatoes, red, ripe, raw, year round average",sat_fat_g,azúcares 2.63 > carbohidratos disponibles 2.4,"Tomate rojo maduro crudo, tipo italiano; macros cercanos."
+B81,B,"Tomate, con carne salsa de",no,,,,,Preparación mixta (salsa de tomate con carne).
+B82,B,"Tomate, salsa de",no,,,,,Salsa de preparación no especificada; azúcares de la salsa enlatada USDA exceden disponibles.
+B83,B,"Tomate, salsa concentrada de",no,,,,,"dudoso: Concentrado de tomate ≈ pasta enlatada USDA; proteína TPCA menor, producto no confirmado."
+B84,B,Vainitas,sí,169961,"Beans, snap, green, raw",sugars_g;sat_fat_g,,Vainitas (judía verde) crudas; macros cercanos.
+B85,B,Zanahoria,no,,,,,dudoso: Zanahoria cruda; kcal TPCA −54 % y azúcares USDA superan disponibles.
+B86,B,"Zanahoria, harina de",no,,,,,dudoso: Harina de zanahoria ≈ zanahoria deshidratada USDA; humedad probablemente distinta.
+B87,B,Zapallo italiano,no,,,,,dudoso: Zapallo italiano = zucchini crudo; fibra más azúcares USDA superan carbohidratos TPCA.
+B88,B,Zapallo loche,no,,,,,"Zapallo loche, variedad nativa sin equivalente; zapallos USDA con macros distintos."
+B89,B,Zapallo macre,no,,,,,"Zapallo macre, variedad local; ningún zapallo USDA con macros similares."
+B90,B,"Ají charapita, con pepas y sin tronco",no,,,,,"Ají charapita, ají amazónico sin especie equivalente en USDA."
+B91,B,"Ají cerezo, sin pepas y sin tronco",no,,,,,"Ají cerezo, variedad local sin especie identificable en USDA."
+B92,B,"Ají colorado seco, sin pepas",no,,,,,Ají seco peruano de especie no identificada; ajíes secos USDA son otras variedades.
+B93,B,Ají uña de pava,no,,,,,"Ají uña de pava, variedad nativa sin equivalente en USDA."
+B94,B,Ajos variedad Barranquino,sí,169230,"Garlic, raw",sugars_g;sat_fat_g,,Ajo crudo (variedad local de Allium sativum); proteína y carbohidratos casi iguales.
+B95,B,Ajos variedad Napuri,sí,169230,"Garlic, raw",sugars_g;sat_fat_g,,Ajo crudo (variedad local de Allium sativum); proteína y carbohidratos cercanos.
+B96,B,"Ajos variedad Napuri fresco, molido en aceite sin sal",no,,,,,Ajo molido en aceite; preparación sin equivalente en USDA.
+B97,B,"Ajos variedad Napuri fresco, molido en aceite con sal",no,,,,,Ajo molido en aceite con sal; preparación sin equivalente en USDA.
+B98,B,"Ajos variedad Napuri fresco, molido en agua sin sal",no,,,,,Ajo molido en agua; preparación sin equivalente en USDA.
+B99,B,"Ajos variedad Napuri fresco, molido en agua con sal",no,,,,,Ajo molido en agua con sal; preparación sin equivalente en USDA.
+B100,B,Alcaparras,no,,,,,dudoso: Alcaparras; TPCA no indica si en salmuera (USDA enlatadas) y kcal +35 %.
+B101,B,Cebolla variedad americana,no,,,,,"dudoso: Cebolla cruda variedad americana; kcal −45 %, carbohidratos −26 %."
+B102,B,Cebolla variedad perilla,sí,170000,"Onions, raw",sugars_g;sat_fat_g,,Cebolla cruda (variedad local de Allium cepa); proteína y carbohidratos cercanos.
+B103,B,Chijchipa,no,,,,,Planta local no identificada; sin equivalente en USDA.
+B104,B,"Chullcos, ajos silvestres",no,,,,,"Ajo silvestre andino, especie distinta de Allium sativum."
+B105,B,Col china con hoja y tallo,no,,,,,dudoso: Col china (pe-tsai) cruda; grasa TPCA 5 veces mayor y azúcares USDA superan disponibles.
+B106,B,Coliflor con tallo y sin hojas,no,,,,,"dudoso: Coliflor cruda; TPCA incluye tallo, USDA solo florete."
+B107,B,"Culantro, con hojas y tallo",no,,,,,"dudoso: Cilantro crudo; TPCA incluye tallos, USDA solo hojas; kcal −35 %."
+B108,B,"Espinaca, hojas sin tallo",no,,,,,dudoso: Espinaca cruda; proteína y grasa TPCA bastante mayores (grasa ×3.6).
+B109,B,"Estragón, secos",sí,170937,"Spices, tarragon, dried",sat_fat_g,,"Estragón seco; proteína, grasa y carbohidratos idénticos."
+B110,B,"Hinojo, tallo, fresco, crudo",no,,,,,"Tallo de hinojo; USDA solo bulbo, con el doble de carbohidratos."
+B111,B,Kión sin cáscara,no,,,,,dudoso: Kión = jengibre crudo; proteína y kcal TPCA muy inferiores.
+B112,B,Lechuga de seda,sí,168429,"Lettuce, butterhead (includes boston and bibb types), raw",sugars_g;sat_fat_g,,Lechuga de seda = mantecosa (butterhead) cruda; macros casi iguales.
+B113,B,"Llampun Cjana ""Cjana-cjana""",no,,,,,Producto local no identificado; sin equivalente en USDA.
+B114,B,Pacchoy con hojas y tallo,no,,,,,dudoso: Pak-choi entero crudo; kcal TPCA −62 % y azúcares USDA superan disponibles.
+B115,B,"Paico, hojas de",no,,,,,macros distintos o nada que completar: prot 5.7→0.33; nada que completar
+B116,B,Pimiento verde,sí,170427,"Peppers, sweet, green, raw",sugars_g;sat_fat_g,,Pimiento verde crudo; macros casi iguales.
+B117,B,"Rocoto fresco, molido con cáscara, en agua sin sal",no,,,,,Rocoto (C. pubescens) molido; especie nativa sin equivalente en USDA.
+B118,B,Romero fresco,sí,173473,"Rosemary, fresh",sat_fat_g,,"Romero fresco; proteína, grasa, carbohidratos y fibra idénticos."
+B119,B,Tomate de palito,no,,,,,"Tomate de palito, variedad local no identificada."
+B120,B,"Tomate redondo, con cáscara",sí,170457,"Tomatoes, red, ripe, raw, year round average",sugars_g;sat_fat_g,,Tomate rojo crudo con cáscara; kcal iguales y macros cercanos.
+B121,B,Tomillo seco,sí,170938,"Spices, thyme, dried",sugars_g;sat_fat_g,,"Tomillo seco; proteína, grasa, carbohidratos y fibra idénticos."
+B122,B,Zapallito,no,,,,,Zapallito de tipo no identificado; kcal no corresponden a zapallos USDA.
+B123,B,Zapallo avinca,no,,,,,"Zapallo avinca, variedad local; zapallos USDA con macros muy distintos."
+B124,B,Zapallo criollo,no,,,,,"dudoso: Zapallo crudo; USDA pumpkin sin variedad precisa, macros cercanos."
+B125,B,Zapallo ombligo,no,,,,,"dudoso: Zapallo crudo de variedad local; USDA pumpkin genérico, carbohidratos −26 %."
+B126,B,"Atago, hojas sin tallo",no,,,,,dudoso: Atago probablemente Amaranthus (bledo); confirmar especie; macros cercanos.
+B127,B,"Col morada, hojas sin tallo",sí,169977,"Cabbage, red, raw",sugars_g;sat_fat_g,,Col morada cruda; macros cercanos.
+B128,B,"Lechuga morada, hojas sin tallo",sí,168431,"Lettuce, red leaf, raw",sugars_g;sat_fat_g,,Lechuga morada (hoja roja) cruda; macros casi iguales.
+B129,B,"Orégano, seco",no,,,,,macros distintos o nada que completar: grasa 10.3→4.28
+B130,B,Pepinillo japonés con cáscara y pepas,no,,,,,macros distintos o nada que completar: nada que completar
+B131,B,Pimiento amarillo,sí,169383,"Peppers, sweet, yellow, raw",sat_fat_g,,Pimiento amarillo crudo; macros casi iguales.
+B132,B,"Tomate italiano, sin pepas, sin cáscara",no,,,,,dudoso: Tomate sin piel ni semillas; USDA tomate entero.
+B133,B,"Vainita, sancochada, sin sal",no,,,,,dudoso: Vainita hervida sin sal; kcal TPCA la mitad y azúcares USDA superan disponibles.
+U1,U,Arracacha o racacha,no,,,,,"Arracacha (Arracacia xanthorrhiza), raíz andina sin equivalente en USDA."
+U2,U,Ashipa,no,,,,,"Ashipa (Pachyrhizus tuberosus); USDA solo jícama (P. erosus), otra especie."
+U3,U,Camote amarillo sin cáscara,sí,168482,"Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)",sugars_g,grasa saturada 0.018 > grasa 0,Camote crudo pelado; kcal y macros cercanos.
+U4,U,Camote blanco,no,,,,,dudoso: Camote de pulpa blanca crudo; kcal TPCA +33 % y carbohidratos +41 %.
+U5,U,Camote morado sin cáscara,no,,,,,dudoso: Camote morado crudo pelado; kcal TPCA +22 % y carbohidratos +28 %.
+U6,U,"Camote, harina de",no,,,,,USDA no tiene harina de camote.
+U7,U,Curao,no,,,,,Tubérculo local no identificado; sin equivalente en USDA.
+U8,U,Koshñipa,no,,,,,Tubérculo local no identificado; sin equivalente en USDA.
+U9,U,Kuros,no,,,,,Tubérculo local no identificado; sin equivalente en USDA.
+U10,U,Llacón,no,,,,,"Llacón (yacón), especie nativa sin equivalente en USDA."
+U11,U,Maca (tubérculo seco),no,,,,,"Maca, especie nativa sin equivalente en USDA."
+U12,U,Maca silvestre,no,,,,,"Maca silvestre, especie nativa sin equivalente en USDA."
+U13,U,"Maca, afrechillo",no,,,,,"Subproducto de maca, especie nativa sin equivalente en USDA."
+U14,U,"Maca, almidón",no,,,,,"Almidón de maca, especie nativa sin equivalente en USDA."
+U15,U,"Maca, pasta integral",no,,,,,"Pasta de maca, especie nativa sin equivalente en USDA."
+U16,U,Mashua o isaño,no,,,,,"Mashua, especie nativa sin equivalente en USDA."
+U17,U,Olluco sin cáscara,no,,,,,"Olluco, especie nativa sin equivalente en USDA."
+U18,U,Papa amarilla sin cáscara,no,,,,,Papa amarilla nativa; USDA solo papas comerciales y kcal TPCA +31 %.
+U19,U,Papa blanca,no,,,,,"dudoso: Papa cruda genérica; TPCA no indica cáscara (USDA con cáscara), carbohidratos +28 %."
+U20,U,Papa chuño negro,no,,,,,"Chuño negro, producto andino tradicional sin equivalente en USDA."
+U21,U,Papa color morado deshidratada,no,,,,,Papa nativa morada deshidratada; sin equivalente en USDA.
+U22,U,Papa helada amarga,no,,,,,"Papa amarga helada, producto andino sin equivalente en USDA."
+U23,U,Papa huayro con cáscara,no,,,,,"Papa huayro, variedad nativa; USDA solo papas comerciales."
+U24,U,Papa moraya chuño pelado,no,,,,,"Moraya (chuño blanco), producto andino sin equivalente en USDA."
+U25,U,Papa seca,no,,,,,Papa seca tradicional (cocida y secada en trozos); USDA solo hojuelas para puré.
+U26,U,"Papa, harina de",sí,168446,Potato flour,sugars_g;sat_fat_g,,Harina de papa = potato flour; macros y fibra cercanos.
+U27,U,Papas deshidratadas con lejía,no,,,,,"Papa deshidratada con lejía, proceso tradicional sin equivalente en USDA."
+U28,U,Pituca o taro,sí,169308,"Taro, raw",sugars_g;sat_fat_g,,"Pituca = taro (Colocasia esculenta) crudo; carbohidratos y fibra cercanos, kcal difieren por método."
+U29,U,"Pituca, harina de",no,,,,,USDA no tiene harina de taro.
+U30,U,Radiche,no,,,,,Raíz local no identificada; sin equivalente en USDA.
+U31,U,Betarraga,no,,,,,macros distintos o nada que completar: carb 5.4→9.56
+U32,U,Sachapapa,no,,,,,Sachapapa (Dioscorea trifida); USDA yam de especie no precisa y grasa TPCA ×9.
+U33,U,"Sachapapa blanca, bulbo",no,,,,,"dudoso: Sachapapa (Dioscorea) cruda; USDA yam sin especie precisa, macros cercanos."
+U34,U,Yuca amarilla fresca sin cáscara,sí,169985,"Cassava, raw",sugars_g;sat_fat_g,,Yuca cruda pelada (Manihot esculenta); kcal y carbohidratos cercanos.
+U35,U,Yuca asada,no,,,,,USDA no tiene yuca asada ni cocida.
+U36,U,Yuca blanca fresca sin cáscara,no,,,,,"dudoso: Yuca cruda pelada; kcal TPCA −28 %, probablemente más agua."
+U37,U,Yuca blanca sancochada,no,,,,,USDA no tiene yuca hervida.
+U38,U,"Yuca, harina de",no,,,,,"dudoso: Composición de almidón de yuca; USDA solo tapioca perlada, forma distinta."
+U39,U,"Achira blanca (rizoma, raíz)",no,,,,,"Achira (Canna edulis), rizoma andino; arrowroot USDA es otra especie."
+U40,U,"Achira morada (rizoma, raíz)",no,,,,,"Achira (Canna edulis), rizoma andino; arrowroot USDA es otra especie."
+U41,U,Camote de Huarayoc,no,,,,,dudoso: Camote de variedad local; kcal TPCA +23 % y carbohidratos +30 %.
+U42,U,Camote deshidratado,no,,,,,USDA no tiene camote deshidratado.
+U43,U,Camote deshidratado tratado con lejía,no,,,,,"Camote deshidratado con lejía, proceso tradicional sin equivalente."
+U44,U,Cushusho (tubérculo),no,,,,,Tubérculo nativo no identificado; sin equivalente en USDA.
+U45,U,Dale - Dale (tubérculo),no,,,,,"Dale dale (Calathea allouia), especie amazónica sin equivalente en USDA."
+U46,U,Iguana papa (tubérculo),no,,,,,Tubérculo nativo no identificado; sin equivalente en USDA.
+U47,U,"Maca, harina de",no,,,,,"Harina de maca, especie nativa sin equivalente en USDA."
+U48,U,Nopu - zumaca (tubérculo),no,,,,,Tubérculo nativo no identificado; sin equivalente en USDA.
+U49,U,Oca deshidratada (ccaya),no,,,,,"Oca deshidratada, especie nativa sin equivalente en USDA."
+U50,U,Oca sin cáscara,no,,,,,"Oca, especie nativa sin equivalente en USDA."
+U51,U,Oca variedad nativa ccaya oga con cáscara,no,,,,,"Oca, especie nativa sin equivalente en USDA."
+U52,U,Oca variedad nativa garwuaricra con cáscara,no,,,,,"Oca, especie nativa sin equivalente en USDA."
+U53,U,Papa canchan,no,,,,,"dudoso: Papa Canchan (mejorada, piel roja); TPCA no indica cáscara y fibra mayor."
+U54,U,"Papa, chuño negro, harina de",no,,,,,"Harina de chuño, producto andino sin equivalente en USDA."
+U55,U,"Papa moraya, harina de",no,,,,,"Harina de moraya, producto andino sin equivalente en USDA."
+U56,U,Papa negra andina,no,,,,,"Papa negra andina, variedad nativa sin equivalente en USDA."
+U57,U,"Papa sin cáscara, variedad amarilis",no,,,,,dudoso: Papa mejorada Amarilis pelada; USDA no tiene papa cruda sin cáscara.
+U58,U,"Papa sin cáscara, variedad huevo de indio",no,,,,,dudoso: Papa Huevo de indio pelada (posible variedad nativa); USDA solo con cáscara.
+U59,U,"Papa sin cáscara, variedad tumbay",no,,,,,"Papa amarilla tumbay, variedad nativa sin equivalente en USDA."
+U60,U,"Papa sin cáscara, variedad única",no,,,,,dudoso: Papa mejorada Única pelada; USDA no tiene papa cruda sin cáscara.
+U61,U,"Papa sin cáscara, variedad Yungay",no,,,,,dudoso: Papa mejorada Yungay pelada; USDA no tiene papa cruda sin cáscara.
+U62,U,Papa variedad nativa capulí con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U63,U,Papa variedad nativa caramarquina con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U64,U,Papa variedad nativa chimbina amarilla con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U65,U,Papa variedad nativa huagalina con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U66,U,Papa variedad nativa hualash con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U67,U,Papa variedad nativa huayro con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U68,U,Papa variedad nativa huevo de toro con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U69,U,Papa variedad nativa limeña con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U70,U,Papa variedad nativa maga blanca con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U71,U,Papa variedad nativa peruanita con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U72,U,Papa variedad nativa puca pampamachay con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U73,U,Papa variedad nativa puca pishgosh con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U74,U,Papa variedad nativa quinuapa tulum con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U75,U,Papa variedad nativa sapa negra con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U76,U,Papa variedad nativa yana shaque con cáscara,no,,,,,Variedad nativa de papa; USDA solo papas comerciales.
+U77,U,Quillu uncucha (tubérculo),no,,,,,Tubérculo nativo no identificado; sin equivalente en USDA.
+U78,U,"Sachapapa, bulbo aéreo",no,,,,,Bulbillo aéreo de sachapapa; parte sin equivalente en USDA.
+U79,U,Tallapaqui culli (tubérculo),no,,,,,Tubérculo nativo no identificado; sin equivalente en USDA.
+U80,U,Tallapaqui yurak (tubérculo),no,,,,,Tubérculo nativo no identificado; sin equivalente en USDA.
+U81,U,Yuca de moja,no,,,,,Yuca remojada/fermentada tradicional; sin equivalente en USDA.
+U82,U,"Papa ""cóctel"", con cáscara, cruda",no,,,,,Papa cóctel de variedad no definida; kcal TPCA −36 % frente a USDA.
+U83,U,"Papa, prefrita en aceite vegetal, congelada, envasada",no,,,,,Grasa TPCA (0.9) muy inferior a toda papa prefrita congelada USDA.
+U84,U,"Papa, chuño de, envasado (almidón de papa o fécula de papa)",no,,,,,USDA SR Legacy no tiene almidón (fécula) de papa.
+U85,U,Papa morada sin cáscara,no,,,,,Papa nativa de pulpa morada; sin equivalente en USDA.
+U86,U,"Papa, tocosh fresco",no,,,,,"Tocosh (papa fermentada), producto tradicional sin equivalente."
+U87,U,"Papa, tocosh harina",no,,,,,"Harina de tocosh, producto tradicional sin equivalente."
+C1,C,Abridores,no,,,,,macros distintos o nada que completar: carb 16.4→9.54
+C2,C,Aceituna de botija,no,,,,,"Aceituna de botija (curado natural, 32 % grasa) sin equivalente; USDA solo trae aceitunas en salmuera."
+C3,C,Aceitunas negras preparadas,no,,,,,Preparación con 22 % grasa y 30 % carb; ninguna aceituna USDA se le parece.
+C4,C,Airampo,no,,,,,Especie nativa (Opuntia soehrensii) sin equivalente en USDA.
+C5,C,"Aguaje, pulpa de",no,,,,,Especie nativa (Mauritia flexuosa) sin equivalente en USDA.
+C6,C,Anona,no,,,,,Especie de Annona no precisada; sugar-apple y custard-apple de USDA duplican las kcal.
+C7,C,Durazno-Melocotón,sí,169928,"Peaches, yellow, raw",sugars_g;sat_fat_g,,"Mismo fruto (durazno, Prunus persica) crudo; macros cercanos."
+C8,C,Caimito,no,,,,,Pouteria caimito sin equivalente en USDA (abiyuch es otra especie).
+C9,C,Camu-camu,no,,,,,Especie nativa (Myrciaria dubia) sin equivalente en USDA.
+C10,C,Capulí,no,,,,,Nombre ambiguo (Prunus serotina o Physalis); sin equivalente seguro en USDA.
+C11,C,Chambiro,no,,,,,Palmera nativa (Astrocaryum chambira) sin equivalente en USDA.
+C12,C,Chirimoya,sí,173953,"Cherimoya, raw",sugars_g;sat_fat_g,,Misma especie (Annona cherimola) cruda; macros cercanos.
+C13,C,Ciruela,no,,,,,Especie no precisada (¿Prunus o Spondias?); kcal 82 vs 46 de la ciruela USDA.
+C14,C,Coco,no,,,,,dudoso: Pulpa de coco cruda; grasa 28.1 vs 33.5: la saturada USDA (29.7) superaría la grasa TPCA.
+C15,C,"Coco, agua de",no,,,,,macros distintos o nada que completar: nada que completar
+C16,C,Cocona,no,,,,,Especie nativa (Solanum sessiliflorum) sin equivalente en USDA.
+C17,C,Dátiles,no,,,,,"dudoso: Dátil; USDA Deglet Noor seco tiene más kcal y carb (282 vs 195), TPCA quizá más húmedo."
+C18,C,Fresa,sí,167762,"Strawberries, raw",sugars_g;sat_fat_g,,Fresa cruda; macros casi iguales.
+C19,C,Granada,no,,,,,"dudoso: Granada cruda; grasa y fibra USDA mucho mayores (arilos con semilla), parte comestible quizá distinta."
+C20,C,Granadilla,no,,,,,"Passiflora ligularis; USDA solo trae maracuyá morado (P. edulis), otra especie."
+C21,C,"Granadilla, jugo enlatado de",no,,,,,Passiflora ligularis sin equivalente en USDA; además es jugo envasado.
+C22,C,Guanábana,sí,167761,"Soursop, raw",sat_fat_g,azúcares 13.54 > carbohidratos disponibles 11,"Misma especie (Annona muricata) cruda; carb y fibra cercanos, kcal TPCA algo menores."
+C23,C,Guayaba,sí,173044,"Guavas, common, raw",sugars_g,grasa saturada 0.272 > grasa 0.1,guayaba (Psidium guajava) cruda; carbohidratos y fibra iguales
+C24,C,Guayaba amarilla con cáscara,no,,,,,"Composición TPCA anómala (13 kcal, fibra 8 de 9.7 g de carb); no coincide con la guayaba USDA."
+C25,C,Guayaba rosada,sí,173044,"Guavas, common, raw",sugars_g,grasa saturada 0.272 > grasa 0.2,guayaba (Psidium guajava) cruda; carbohidratos y fibra iguales
+C26,C,Guayaba verde,no,,,,,dudoso: Psidium guajava; 'verde' puede indicar fruto inmaduro; grasa 0.1 vs 0.95.
+C27,C,Higo negro,sí,173021,"Figs, raw",sugars_g;sat_fat_g,,Higo fresco crudo; macros cercanos.
+C28,C,Higo seco,no,,,,,"dudoso: Higo seco; TPCA con menos kcal y carb (146 vs 249), quizá menos deshidratado."
+C29,C,Huito,no,,,,,Especie nativa (Genipa americana) sin equivalente en USDA.
+C30,C,"Humarí / Umari, sin pepa y sin cáscara",no,,,,,Especie nativa (Poraqueiba sericea) sin equivalente en USDA.
+C31,C,Kaki,sí,169941,"Persimmons, japanese, raw",sugars_g;sat_fat_g,,Caqui (Diospyros kaki) crudo; macros cercanos.
+C32,C,Kumuvi,no,,,,,Fruto nativo no identificable en USDA.
+C33,C,Lima,no,,,,,"Lima peruana (Citrus limetta, dulce) es otra especie que el lime de USDA."
+C34,C,"Limón, jugo de",sí,168156,"Lime juice, raw",sugars_g;sat_fat_g,,"jugo de limón sutil, un lime; macros muy parecidos"
+C35,C,Lúcuma,no,,,,,Especie nativa (Pouteria lucuma) sin equivalente en USDA.
+C36,C,"Lúcuma, harina de",no,,,,,Harina de especie nativa (Pouteria lucuma) sin equivalente en USDA.
+C37,C,"Macambo, pulpa y semilla",no,,,,,Theobroma bicolor sin equivalente en USDA.
+C38,C,"Macambo, pulpa de",no,,,,,Theobroma bicolor sin equivalente en USDA.
+C39,C,Mamey maduro,no,,,,,macros distintos o nada que completar: nada que completar
+C40,C,Mandarina,no,,,,,"dudoso: Mandarina cruda; carb TPCA 8.6 vs 13.3, los azúcares USDA superarían los carb."
+C41,C,Mango,sí,169910,"Mangos, raw",sugars_g;sat_fat_g,,Mango crudo; macros cercanos.
+C42,C,Manzana nacional,sí,171689,"Apples, raw, without skin",sugars_g;sat_fat_g,,manzana sin cáscara (la fibra de la TPCA es la de la manzana pelada)
+C43,C,"Maracuyá, jugo puro de",sí,169110,"Passion-fruit juice, yellow, raw",sugars_g;sat_fat_g,,Jugo de maracuyá amarillo crudo; macros casi iguales.
+C44,C,Marañón,no,,,,,Falso fruto del marañón (cashew apple) no está en USDA.
+C45,C,Melón,no,,,,,dudoso: Cucumis melo de variedad no indicada; casaba es el melón USDA de macros más cercanos.
+C46,C,Melón enano,no,,,,,Variedad local no identificable; carb 4.4 no encaja con ningún melón USDA.
+C47,C,Membrillo,no,,,,,"dudoso: Membrillo (Cydonia oblonga) crudo; grasa y fibra iguales, pero carb 11.5 vs 15.3 y kcal 36 vs 57."
+C48,C,Naranja,sí,169097,"Oranges, raw, all commercial varieties",sat_fat_g,azúcares 9.35 > carbohidratos disponibles 7.7,Naranja dulce cruda; carb y fibra casi iguales.
+C49,C,"Naranja agria, jugo de",no,,,,,Naranja agria (Citrus aurantium) no está en USDA.
+C50,C,Naranja de Guayaquil,sí,169097,"Oranges, raw, all commercial varieties",sat_fat_g,azúcares 9.35 > carbohidratos disponibles 7.8,naranja dulce de variedad local; macros de la naranja genérica
+C51,C,Naranja de Huando,sí,169917,"Oranges, raw, navels (Includes foods for USDA's Food Distribution Program)",sugars_g;sat_fat_g,,Naranja de Huando es naranja navel (sin pepa) cruda; carb y fibra cercanos.
+C52,C,Níspero,no,,,,,macros distintos o nada que completar: nada que completar
+C53,C,Nuzive,no,,,,,Fruto nativo no identificable en USDA.
+C54,C,Pacae o Guaba,no,,,,,Inga feuillei sin equivalente en USDA.
+C55,C,Palta,sí,171705,"Avocados, raw, all commercial varieties",sugars_g;sat_fat_g,fibra 6.7 > carbohidratos 5.6,Palta cruda genérica; 'all commercial varieties' es la de grasa más cercana.
+C56,C,Pan de árbol con semilla,no,,,,,Mezcla de pulpa y semilla; USDA trae pulpa y semillas de breadfruit por separado.
+C57,C,Pan de árbol sin semilla,no,,,,,"Macros muy distintos del breadfruit USDA (30 vs 103 kcal, carb 10.5 vs 27.1)."
+C58,C,Pan-Meo,no,,,,,Fruto local no identificable en USDA.
+C59,C,Papaya,no,,,,,"dudoso: Papaya cruda; carb 8.2 vs 10.8 y kcal 25 vs 43, azúcares USDA rozan los carb."
+C60,C,Pasa sin pepa,sí,168165,"Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)",sat_fat_g,azúcares 65.18 > carbohidratos disponibles 60.1,Pasa oscura sin semilla; macros cercanos.
+C61,C,Pepino dulce,no,,,,,Solanum muricatum no está en USDA.
+C62,C,Pera chilena,sí,169118,"Pears, raw",sugars_g;sat_fat_g,,Pera europea cruda; macros cercanos.
+C63,C,Pera de agua,no,,,,,dudoso: Pera de variedad local; grasa 0.6 vs 0.14.
+C64,C,Pera nacional,sí,169118,"Pears, raw",sugars_g;sat_fat_g;fiber_g,,Pera europea cruda; macros cercanos.
+C65,C,Pera perilla,no,,,,,dudoso: Pera pequeña de variedad local; grasa 0.5 vs 0.14.
+C66,C,Pero,no,,,,,dudoso: Manzana variedad 'pero'; TPCA no indica cáscara y grasa 0.7 vs 0.13.
+C67,C,Pijuayo,no,,,,,Especie nativa (Bactris gasipaes) sin equivalente en USDA.
+C68,C,"Pijuayo sancochado, sin cáscara y sin pepas",no,,,,,Especie nativa (Bactris gasipaes) sin equivalente en USDA.
+C69,C,Piña,sí,168193,"Pineapple, raw, traditional varieties",sugars_g,,Piña cruda; variedades tradicionales son las de carb más cercanos.
+C70,C,Plátano de isla,no,,,,,"dudoso: Plátano de isla, cultivar local de Musa; macros como banano USDA, pero cultivar distinto."
+C71,C,Plátano de seda,sí,173944,"Bananas, raw",sugars_g;sat_fat_g,,Plátano de seda = banano de postre (Cavendish/Gros Michel) crudo; macros cercanos.
+C72,C,Plátano guineo,no,,,,,Cultivar local no identificable; carb entre banano y plátano macho.
+C73,C,Plátano manzano,no,,,,,dudoso: Banano manzano (Silk) es otro cultivar de Musa; carb 26.4 vs 22.8.
+C74,C,"Plátano, harina de",no,,,,,"USDA solo tiene polvo de banano maduro, no harina de plátano."
+C75,C,Plátano maduro,no,,,,,dudoso: Probable plátano macho maduro crudo; TPCA no indica cultivar.
+C76,C,Plátano morado,no,,,,,"dudoso: Banano morado (rojo), otro cultivar de Musa; carb 28.1 vs 22.8."
+C77,C,Plátano seco (orejón),no,,,,,dudoso: Plátano deshidratado; USDA (banano) más seco: kcal 346 vs 232.
+C78,C,Plátano verde,sí,168215,"Plantains, green, raw",sugars_g;sat_fat_g,,Plátano macho verde crudo; macros cercanos.
+C79,C,Plátano verde asado,no,,,,,USDA no tiene plátano verde asado (solo amarillo horneado); kcal 243 vs 155.
+C80,C,Plátano verde sancochado,sí,168216,"Plantains, green, boiled",sugars_g;sat_fat_g,,Plátano macho verde hervido; macros cercanos.
+C81,C,Pomarosa,no,,,,,macros distintos o nada que completar: nada que completar
+C82,C,Purunkari,no,,,,,Fruto nativo no identificable en USDA.
+C83,C,Sandia,sí,167765,"Watermelon, raw",sat_fat_g,azúcares 6.2 > carbohidratos disponibles 5.5,Sandía cruda; macros cercanos.
+C84,C,"Shiwawaco, semilla",no,,,,,Semilla nativa sin equivalente en USDA.
+C85,C,Tamarindo,sí,167763,"Tamarinds, raw",sugars_g;sat_fat_g,,Tamarindo crudo; macros idénticos.
+C86,C,Mango ciruelo o taperibá,no,,,,,Spondias sp. sin equivalente en USDA.
+C87,C,Toronja,sí,173033,"Grapefruit, raw, pink and red and white, all areas",sugars_g;sat_fat_g,,Toronja cruda; macros cercanos.
+C88,C,Tumbo costeño,no,,,,,Passiflora quadrangularis sin equivalente en USDA.
+C89,C,Tumbo serrano sin cáscara o poro poro,no,,,,,Passiflora tripartita/mollissima sin equivalente en USDA.
+C90,C,Tuna,no,,,,,macros distintos o nada que completar: nada que completar
+C91,C,Tuna roja,sí,167750,"Prickly pears, raw",sat_fat_g,,"Tuna roja (Opuntia) cruda; kcal cercanas, carb algo mayores."
+C92,C,"Ungurauy, unguraui o ungurahui",no,,,,,Palmera nativa (Oenocarpus bataua) sin equivalente en USDA.
+C93,C,Uva blanca,no,,,,,macros distintos o nada que completar: carb 11.3→18.1
+C94,C,Uva borgoña,sí,174682,"Grapes, american type (slip skin), raw",sugars_g;sat_fat_g,,"Uva borgoña (Isabella, Vitis labrusca) = tipo americano; cruda, macros cercanos."
+C95,C,Uva italia,sí,174683,"Grapes, red or green (European type, such as Thompson seedless), raw",sugars_g;sat_fat_g,,Uva Italia (Vitis vinifera) cruda; macros casi iguales.
+C96,C,Uva negra,no,,,,,dudoso: Uva negra de especie no precisada (vinifera o labrusca); macros como uva europea.
+C97,C,Uva quebranta,sí,174683,"Grapes, red or green (European type, such as Thompson seedless), raw",sugars_g;sat_fat_g;fiber_g,,Uva quebranta (Vitis vinifera) cruda; macros casi iguales al tipo europeo.
+C98,C,Uvilla,no,,,,,Uvilla amazónica (Pourouma cecropiifolia) sin equivalente en USDA.
+C99,C,Zapote,no,,,,,Zapote peruano (Quararibea/Capparis) no es el mamey sapote de USDA.
+C100,C,Aguaymanto,no,,,,,macros distintos o nada que completar: nada que completar
+C101,C,Blanquillo,no,,,,,dudoso: Durazno blanquillo (pulpa blanca); USDA solo trae durazno amarillo.
+C102,C,Carambola,sí,171715,"Carambola, (starfruit), raw",sugars_g;sat_fat_g,,Carambola cruda; macros cercanos.
+C103,C,"Carambola, refresco natural, cocido, sin azúcar",no,,,,,Refresco casero de fruta con agua; preparación sin equivalente.
+C104,C,"Carambola, refresco natural, crudo, sin azúcar",no,,,,,Refresco casero de fruta con agua; preparación sin equivalente.
+C105,C,Coco rallado,sí,170170,"Nuts, coconut meat, dried (desiccated), not sweetened",sat_fat_g,azúcares 7.35 > carbohidratos disponibles 3.3,Coco rallado deshidratado sin azúcar; macros casi iguales.
+C106,C,"Cocona, jugo natural, cocido, sin azúcar",no,,,,,Jugo de especie nativa (cocona) sin equivalente en USDA.
+C107,C,"Durazno, néctar envasado",no,,,,,Néctar industrial de 6 kcal; no coincide con el néctar de durazno USDA (50 kcal).
+C108,C,"Granadilla, jugo natural, sin azúcar",no,,,,,Passiflora ligularis sin equivalente en USDA; jugo casero.
+C109,C,Guindón sin pepa,sí,168162,"Plums, dried (prunes), uncooked",sugars_g;sat_fat_g,,Guindón = ciruela seca (prune) sin pepa; macros cercanos.
+C110,C,"Kiwi, sin cáscara",no,,,,,"dudoso: Kiwi verde pelado crudo; carb 10.6 vs 14.7, kcal 39 vs 61 y proteína distinta."
+C111,C,"Limón dulce, sin cáscara",no,,,,,Limón dulce (Citrus limetta) no está en USDA.
+C112,C,"Limón, néctar envasado",no,,,,,Néctar industrial de limón; sin equivalente genérico claro en USDA.
+C113,C,"Mango, néctar envasado",no,,,,,macros distintos o nada que completar: nada que completar
+C114,C,Manzana chilena verde con cáscara,no,,,,,"dudoso: Manzana verde chilena con cáscara, probablemente Granny Smith; variedad no confirmada."
+C115,C,"Manzana delicia ""helada"" con cáscara",sí,168201,"Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)",sugars_g,,Manzana delicia = Red Delicious con cáscara; 'helada' es corazón acuoso. Macros cercanos.
+C116,C,Manzana delicia roja con cáscara,sí,168201,"Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)",sugars_g,,"Manzana delicia = Red Delicious con cáscara, cruda; macros cercanos."
+C117,C,Manzana israel con cáscara,sí,171688,"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",sugars_g;sat_fat_g,,"Manzana con cáscara cruda; la variedad Israel no está en USDA, se usa la genérica."
+C118,C,"Manzana, jugo natural, envasado",sí,173933,"Apple juice, canned or bottled, unsweetened, without added ascorbic acid",sugars_g;sat_fat_g,,Jugo de manzana envasado sin azúcar; macros cercanos.
+C119,C,"Manzana, néctar envasado",no,,,,,USDA no tiene néctar de manzana; las bebidas de manzana son de marca o light.
+C120,C,Manzana pero con cáscara (para agua),no,,,,,"dudoso: Variedad 'pero' con cáscara; carb iguales, pero fibra 5.5 vs 2.4 y kcal 31 vs 52."
+C121,C,"Manzana santa rosa, golden o caña con cáscara",sí,168202,"Apples, raw, golden delicious, with skin",sugars_g,,"Santa Rosa/golden = Golden Delicious con cáscara, cruda; macros cercanos."
+C122,C,Manzana winter con cáscara,sí,171688,"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)",sugars_g;sat_fat_g,,"Manzana con cáscara cruda; la variedad Winter no está en USDA, se usa la genérica."
+C123,C,"Maracuyá, jugo natural, envasado",no,,,,,"Jugo envasado de 35 kcal, más diluido que el jugo crudo USDA (60 kcal)."
+C124,C,"Maracuyá, néctar envasado",no,,,,,Néctar industrial de 9 kcal (con edulcorante); sin equivalente.
+C125,C,"Naranja, bebida envasada",no,,,,,Bebida industrial de composición desconocida; sin equivalente genérico claro.
+C126,C,"Naranja, jugo natural, envasado",no,,,,,Jugo envasado de 16 kcal; no coincide con jugo de naranja USDA (47 kcal).
+C127,C,"Naranja, néctar envasado",no,,,,,USDA no tiene néctar de naranja; bebidas de naranja de composición distinta.
+C128,C,Naranja tangelo,no,,,,,Tangelo (híbrido) no está en USDA SR Legacy.
+C129,C,"Naranja tangelo, jugo natural",no,,,,,Jugo de tangelo; no está en USDA SR Legacy.
+C130,C,Naranjilla,sí,167790,"Naranjilla (lulo) pulp, frozen, unsweetened",sugars_g;fiber_g,,"Naranjilla = lulo (Solanum quitoense); pulpa sin azúcar, macros casi iguales."
+C131,C,"Palta ""fuerte""",no,,,,,macros distintos o nada que completar: carb 17.1→7.82
+C132,C,Papaya arequipeña,no,,,,,Papaya arequipeña (Vasconcellea pubescens) es otra especie que Carica papaya.
+C133,C,"Pera, néctar envasado",no,,,,,macros distintos o nada que completar: nada que completar
+C134,C,"Piña, bebida envasada",no,,,,,Bebida industrial de composición desconocida; sin equivalente genérico claro.
+C135,C,"Plátano ""bellaco""",no,,,,,dudoso: Bellaco es plátano macho; TPCA no indica madurez; macros cercanos al amarillo crudo.
+C136,C,"Plátano ""moquicho""",no,,,,,Cultivar local no identificable en USDA.
+C137,C,Plátano palillo,no,,,,,Cultivar local no identificable en USDA.
+C138,C,"Plátano palillo maduro, harina de",no,,,,,"dudoso: Harina de plátano maduro ~ polvo de banano deshidratado; cultivar distinto (palillo), macros cercanos."
+C139,C,"Plátano palillo verde, harina de",no,,,,,USDA no tiene harina de plátano verde.
+C140,C,Sancayo,no,,,,,Cactus nativo (Corryocactus brevistylus) sin equivalente en USDA.
+C141,C,Warr'a,no,,,,,Fruto nativo no identificable en USDA.
+C142,C,Yak'u,no,,,,,Fruto nativo no identificable en USDA.
+C143,C,Aceituna verde,no,,,,,dudoso: Aceituna verde en salmuera; grasa 21.7 vs 15.3 y kcal 186 vs 145.
+C144,C,"Aguaje, néctar natural, sin azúcar",no,,,,,Bebida casera de especie nativa (aguaje).
+C145,C,Arándano,sí,171711,"Blueberries, raw",sugars_g;sat_fat_g,,Arándano azul (blueberry) crudo; macros cercanos.
+C146,C,"Arándano, néctar natural, con cáscara, sin azúcar",no,,,,,Néctar casero; preparación sin equivalente.
+C147,C,Cereza,no,,,,,"Especie no precisada (cereza dulce, guinda o acerola); kcal 30 vs 63 de cereza dulce."
+C148,C,"Ciruela albaricoque, con cáscara, sin pepa",no,,,,,Variedad o híbrido no identificable en USDA.
+C149,C,"Cidra o limón cidra, sin cáscara, sin pepas",no,,,,,Cidra (Citrus medica) no está en USDA.
+C150,C,Frambuesa,sí,167755,"Raspberries, raw",sugars_g;sat_fat_g,,Frambuesa cruda; macros cercanos.
+C151,C,Mango criollo,sí,169910,"Mangos, raw",sugars_g;sat_fat_g,,Mango criollo crudo; macros cercanos al mango genérico.
+C152,C,Mango Edward,sí,169910,"Mangos, raw",sugars_g;sat_fat_g,,Mango Edward crudo; macros cercanos al mango genérico.
+C153,C,"Mango Edward, néctar natural, sin cáscara, sin azúcar",no,,,,,Néctar casero; preparación sin equivalente.
+C154,C,Mango kafro,sí,169910,"Mangos, raw",sugars_g;sat_fat_g,,Mango Kafro crudo; macros cercanos al mango genérico.
+C155,C,Mango kent,sí,169910,"Mangos, raw",sugars_g,grasa saturada 0.092 > grasa 0,mango de otra variedad; macros del mango genérico
+C156,C,Manzana Royal o gala,no,,,,,dudoso: Manzana Gala cruda; TPCA no indica cáscara (USDA con cáscara).
+C157,C,"Manzana verde nacional, refresco natural, cocido, sin azúcar",no,,,,,Refresco casero de fruta con agua; preparación sin equivalente.
+C158,C,Mora o zarzamora,no,,,,,"dudoso: Mora/zarzamora (Rubus) cruda; en Perú puede ser mora andina (R. glaucus), especie no precisada."
+C159,C,"Noni, con cáscara, sin pepas",no,,,,,Noni (Morinda citrifolia) no está en USDA.
+C160,C,Palta dedo o cocktail,no,,,,,dudoso: Palta cóctel (fruto sin semilla) no está en USDA; grasa más cercana a California (19.1 vs 15.4).
+C161,C,Palta Hass,no,,,,,dudoso: Hass ~ palta California de USDA; grasa TPCA 23.5 vs 15.4.
+C162,C,"Papaya, néctar natural, sin azúcar",no,,,,,Néctar casero; preparación sin equivalente.
+C163,C,Pasa rubia,sí,168164,"Raisins, golden, seedless",sugars_g;sat_fat_g,,Pasa rubia = golden raisins; macros cercanos.
+C164,C,Piña Golden o baby golden,sí,168194,"Pineapple, raw, extra sweet variety",sugars_g,,Piña Golden (MD-2) = variedad extra sweet cruda; macros cercanos.
+C165,C,Piña Hawaiana,sí,168193,"Pineapple, raw, traditional varieties",sugars_g,,"Piña Hawaiana (Cayena lisa) = variedades tradicionales; cruda, macros cercanos."
+C166,C,Piña Selva,no,,,,,macros distintos o nada que completar: nada que completar
+C167,C,"Piña Selva, néctar natural, sin azúcar",no,,,,,Néctar casero; preparación sin equivalente.
+C168,C,Pitajaya roja,no,,,,,Pitahaya (Hylocereus) no está en USDA SR Legacy.
+C169,C,"Plátano bellaco maduro, frito en aceite vegetal",no,,,,,macros distintos o nada que completar: grasa 3.7→7.51
+C170,C,"Uva Red Globe, con cáscara, sin pepas",no,,,,,"dudoso: Uva Red Globe (vinifera) cruda; carb 13.6 vs 18.1, azúcares USDA superarían los carb."
+K1,K,Azúcar granulada o refinada,sí,169655,"Sugars, granulated",sat_fat_g,azúcares 99.8 > carbohidratos disponibles 99.2,Azúcar blanca granulada; macros casi iguales.
+K2,K,Azúcar rubia,sí,168833,"Sugars, brown",sugars_g;sat_fat_g,,Azúcar rubia ~ brown sugar; composición casi idéntica.
+K3,K,Chancaca,no,,,,,Chancaca (panela) no está en USDA; melaza y jarabes son otros productos.
+K4,K,Miel de abeja,sí,169640,Honey,sugars_g;sat_fat_g,,Miel de abeja; macros cercanos.
+K5,K,Miel de caña,no,,,,,dudoso: Jarabe de caña; en Perú 'miel de caña' también designa la melaza.
+K6,K,Mermelada de durazno,no,,,,,dudoso: Mermelada genérica USDA; TPCA con menos azúcar (kcal 196 vs 278).
+K7,K,Mermelada frutilla,sí,169641,Jams and preserves,sugars_g;sat_fat_g;fiber_g,,Mermelada genérica (jams and preserves); macros cercanos.
+K8,K,Mermelada de sauco,sí,169641,Jams and preserves,sugars_g;sat_fat_g,,Mermelada genérica (jams and preserves); macros casi iguales.
+H1,H,Cerveza,sí,168746,"Alcoholic beverage, beer, regular, all",sugars_g;sat_fat_g,,Cerveza regular; equivalente genérico.
+H2,H,Chicha de aguaje,no,,,,,Chicha: bebida regional preparada sin equivalente.
+H3,H,Chicha de cebada,no,,,,,Chicha: bebida regional preparada sin equivalente.
+H4,H,Chicha de jora,no,,,,,Chicha: bebida regional preparada sin equivalente.
+H5,H,Chicha de maíz morado con azúcar,no,,,,,Chicha: bebida regional preparada sin equivalente.
+H6,H,Chicha de maní,no,,,,,Chicha: bebida regional preparada sin equivalente.
+H7,H,Chicha de pijuayo,no,,,,,Chicha: bebida regional preparada sin equivalente.
+H8,H,Chicha de soya,no,,,,,Chicha: bebida regional preparada sin equivalente.
+H9,H,Chicha de yuca (masato),no,,,,,Masato: bebida regional fermentada sin equivalente.
+H10,H,Coca Cola,sí,174852,"Beverages, carbonated, cola, regular",sugars_g;sat_fat_g,,Gaseosa cola regular azucarada; equivalente genérico claro.
+H11,H,Inca Kola,no,,,,,Gaseosa de marca con sabor propio; sin equivalente genérico claro.
+H12,H,Bebida de soya,no,,,,,dudoso: Bebida de soya genérica; no se sabe si es casera o industrial ni si lleva azúcar.
+H13,H,Té sin azúcar,sí,173227,"Beverages, tea, black, brewed, prepared with tap water",sugars_g,grasa saturada 0.002 > grasa 0,Té negro preparado sin azúcar; macros casi iguales.
+H14,H,Vino blanco (grado alcohólico: 12.0),sí,174837,"Alcoholic beverage, wine, table, white",sugars_g;sat_fat_g;fiber_g,,Vino blanco de mesa; kcal casi iguales.
+H15,H,Vino tinto (grado alcohólico: 10.2),sí,173190,"Alcoholic beverage, wine, table, red",sugars_g;sat_fat_g;fiber_g,,Vino tinto de mesa; kcal algo menores por menor grado alcohólico.
+H16,H,Café sin azúcar,no,,,,,dudoso: Café sin azúcar; TPCA no indica si es pasado o instantáneo.
+H17,H,"Ajonjolí, bebida de, natural, sin azúcar",no,,,,,Bebida casera de ajonjolí; preparación sin equivalente.
+H18,H,"Almendra, bebida de, natural, sin azúcar",no,,,,,Bebida casera de almendra (73 kcal); la leche de almendra USDA es otra cosa.
+H19,H,"Arándano y uva, bebida de, envasada",no,,,,,Bebida industrial mixta; solo hay equivalentes de marca.
+H20,H,"Avellana, bebida de, natural, sin azúcar",no,,,,,Bebida casera de avellana; preparación sin equivalente.
+H21,H,"Carambola, refresco de, con azúcar",no,,,,,Refresco casero azucarado; preparación sin equivalente.
+H22,H,"Cebada, agua de , natural, sin azúcar",no,,,,,Agua de cebada casera; preparación sin equivalente.
+H23,H,"Cebada, refresco de, con azúcar",no,,,,,Refresco casero azucarado; preparación sin equivalente.
+H24,H,"Emoliente, con azúcar",no,,,,,Emoliente: bebida regional azucarada sin equivalente.
+H25,H,"Infusión de hierbas, con azúcar",no,,,,,Infusión con azúcar; USDA solo trae infusiones sin azúcar.
+H26,H,"Infusión de hierba luisa, con azúcar",no,,,,,Infusión con azúcar; USDA solo trae infusiones sin azúcar.
+H27,H,"Maíz morado, chicha de, natural, sin azúcar, sin limón",no,,,,,Chicha morada: bebida regional sin equivalente.
+H28,H,"Malta, bebida de, sin alcohol, envasada",sí,174863,"Malt beverage, includes non-alcoholic beer",fiber_g,azúcares 8.05 > carbohidratos disponibles 7.6; grasa saturada 0.024 > grasa 0,Bebida de malta sin alcohol; equivalente genérico con macros cercanos.
+H29,H,"Manzana, refresco de, con azúcar",no,,,,,Refresco casero azucarado; preparación sin equivalente.
+H30,H,"Maracuyá, refresco de, con azúcar",no,,,,,Refresco casero azucarado; preparación sin equivalente.
+H31,H,"Naranja, mandarina y limón, bebida sabor a, envasada",no,,,,,Bebida industrial saborizada mixta; sin equivalente genérico claro.
+H32,H,"Piña, néctar de, con edulcorante, envasada",no,,,,,Néctar industrial con edulcorante; sin equivalente.
+D1,D,Aceite compuesto (vegetal 70% pescado 30%),no,,,,,Mezcla de aceite vegetal y de pescado; USDA no tiene esa mezcla.
+D2,D,"Aceite de pescado, hidrogenado",no,,,,,"Aceite de anchoveta hidrogenado; USDA solo tiene menhaden totalmente hidrogenado (otra especie, otro grado)."
+D3,D,Aceite vegetal de algodón,sí,171024,"Oil, cottonseed, salad or cooking",sugars_g;sat_fat_g,,"Aceite de semilla de algodón para cocinar, mismo producto; 100 % grasa."
+D4,D,Aceite vegetal de girasol,sí,171025,"Oil, sunflower, linoleic, (approx. 65%)",sugars_g;sat_fat_g,,Aceite de girasol común (linoleico); la grasa saturada es casi igual en todas las variantes USDA.
+D5,D,Aceite vegetal de maíz,sí,171029,"Oil, corn, industrial and retail, all purpose salad or cooking",sugars_g;sat_fat_g,,Único aceite de maíz puro en USDA; mismo producto.
+D6,D,Aceite vegetal de maní,sí,171410,"Oil, peanut, salad or cooking",sugars_g;sat_fat_g,,"Aceite de maní para cocinar, mismo producto."
+D7,D,Aceite vegetal de olivo,sí,171413,"Oil, olive, salad or cooking",sugars_g;sat_fat_g,,"Aceite de oliva para cocinar, mismo producto."
+D8,D,Aceite vegetal de palma,sí,171015,"Oil, palm",sugars_g;sat_fat_g,,"Aceite de palma, mismo producto."
+D9,D,Aceite vegetal de soya,sí,171411,"Oil, soybean, salad or cooking",sugars_g;sat_fat_g,,"Aceite de soya para cocinar, no hidrogenado; mismo producto."
+D10,D,Almendra,sí,170567,"Nuts, almonds",sugars_g;sat_fat_g,,Almendra cruda con piel (TPCA no indica tostado); macros parecidos.
+D11,D,Avellana,no,,,,,"Macros muy distintos de Corylus (kcal −21 %, fibra 26 vs 10); posible avellana chilena (Gevuina)."
+D12,D,"Cacao, semillas secas",no,,,,,"USDA no tiene semillas de cacao enteras, solo cacao en polvo desgrasado."
+D13,D,Castaña peruana o nuez de Brasil,sí,170569,"Nuts, brazilnuts, dried, unblanched",sugars_g;sat_fat_g,,Nuez de Brasil seca con piel; macros casi iguales.
+D14,D,"Maní crudo, sin cáscara con piel",sí,172430,"Peanuts, all types, raw",sugars_g;sat_fat_g,,"Maní crudo pelado con piel, variedad no indicada → ""all types""; macros casi iguales."
+D15,D,Maní sancochado,no,,,,,"dudoso: Sancochado ↔ cooked, boiled, pero USDA solo lo tiene con sal y con más agua (kcal −15 %)."
+D16,D,"Maní tostado, sin piel",sí,173806,"Peanuts, all types, dry-roasted, without salt",sugars_g;sat_fat_g,,"Maní tostado sin aceite ni sal ↔ dry-roasted, without salt; macros casi iguales."
+D17,D,Manteca de cerdo,sí,171401,Lard,sugars_g;sat_fat_g,,Manteca de cerdo ↔ lard; 100 % grasa.
+D18,D,Manteca vegetal,no,,,,,dudoso: Manteca vegetal genérica; la peruana suele ser de palma y la USDA de soya/algodón: saturada puede diferir mucho.
+D19,D,Mantequilla,sí,173430,"Butter, without salt",sat_fat_g;fiber_g,azúcares 0.06 > carbohidratos disponibles 0,"Mantequilla sin indicación de sal → ""without salt""; macros parecidos."
+D20,D,Mantequilla con sal,sí,173410,"Butter, salted",sugars_g;sat_fat_g,,"Mantequilla con sal ↔ ""Butter, salted""; macros idénticos."
+D21,D,Margarina vegetal con sal,no,,,,,"dudoso: Margarina genérica 80 % grasa con sal; aceites base distintos (en Perú, palma): grasa saturada incierta."
+D22,D,Nuez,sí,170187,"Nuts, walnuts, english",sugars_g;sat_fat_g,,Nuez de nogal (inglesa) cruda; macros casi iguales.
+D23,D,Cashú o castaña de cashú,no,,,,,"dudoso: Estado no indicado (se asume crudo); grasa TPCA 17 % mayor, más cercana a tostado en aceite (170572)."
+D24,D,"Chía, semilla de",sí,170554,"Seeds, chia seeds, dried",sat_fat_g,,chía seca; proteína y grasa iguales (las kcal difieren por el método de cálculo)
+D25,D,"Linaza, semilla de",sí,169414,"Seeds, flaxseed",sat_fat_g,azúcares 1.55 > carbohidratos disponibles 0.7,"Linaza entera; proteína, grasa, carbohidratos y fibra casi idénticos; kcal difiere solo por método de cálculo."
+D26,D,"Margarina, Astra de La Danesa 60% grasa vegetal",no,,,,,Margarina de marca peruana con formulación propia; sin equivalente genérico claro en USDA.
+D27,D,"Margarina, Dorina Batida al 70% de grasa",no,,,,,Margarina de marca peruana con formulación propia; sin equivalente genérico claro en USDA.
+D28,D,"Margarina, Dorina Clásica al 70% de grasa",no,,,,,Margarina de marca peruana con formulación propia; sin equivalente genérico claro en USDA.
+D29,D,"Margarina, Dorina Light al 50% de grasa",no,,,,,Margarina de marca peruana con formulación propia; sin equivalente genérico claro en USDA.
+D30,D,"Margarina, La Danesa 70% de grasa vegetal",no,,,,,Margarina de marca peruana con formulación propia; sin equivalente genérico claro en USDA.
+D31,D,"Margarina, La Preferida 70% grasa",no,,,,,Margarina de marca peruana con formulación propia; sin equivalente genérico claro en USDA.
+D32,D,"Margarina, Manty 40% de grasa vegetal",no,,,,,Margarina de marca peruana con formulación propia; sin equivalente genérico claro en USDA.
+D33,D,"Margarina, Sello de Oro",no,,,,,Margarina de marca peruana con formulación propia; sin equivalente genérico claro en USDA.
+D34,D,"Margarina, Swis Light",no,,,,,Margarina de marca peruana con formulación propia; sin equivalente genérico claro en USDA.
+D35,D,"Margarina, Swis 60% de grasa",no,,,,,Margarina de marca peruana con formulación propia; sin equivalente genérico claro en USDA.
+D36,D,Ñuña tostada,no,,,,,Ñuña (frijol reventón andino) tostada; sin equivalente en USDA.
+D37,D,Pecana,sí,170182,"Nuts, pecans",sugars_g;sat_fat_g,,Pecana cruda; macros casi iguales.
+D38,D,Sacha Inchi tostado,no,,,,,"Sacha inchi, especie nativa sin equivalente en USDA."
+D39,D,"Ajonjolí, semilla de",sí,170150,"Seeds, sesame seeds, whole, dried",sugars_g;sat_fat_g,,Ajonjolí entero seco; macros idénticos.
+D40,D,"Ajonjolí negro, semilla de",sí,170150,"Seeds, sesame seeds, whole, dried",sugars_g;sat_fat_g,,ajonjolí de la misma especie; macros parecidos
+D41,D,"Girasol, semilla de",sí,170562,"Seeds, sunflower seed kernels, dried",sugars_g;sat_fat_g,,Pepita de girasol cruda sin cáscara (TPCA no indica tostado); macros parecidos.
+D42,D,Aceite vegetal de girasol con adición de EPA y DHA,no,,,,,Aceite de girasol enriquecido con EPA y DHA; producto modificado sin equivalente en USDA.
+D43,D,Aceite vegetal de girasol con canola,no,,,,,Mezcla de aceites de girasol y canola; USDA no tiene esa mezcla.
+D44,D,Aceite vegetal de oliva extravirgen,sí,171413,"Oil, olive, salad or cooking",sugars_g;sat_fat_g;fiber_g,,"Aceite de oliva; USDA no distingue extra virgen, perfil de ácidos grasos equivalente."
+D45,D,Aceite vegetal de sacha Inchi,no,,,,,"Aceite de sacha inchi, especie nativa sin equivalente en USDA."
+D46,D,Mantequilla sin sal,sí,173430,"Butter, without salt",sat_fat_g;fiber_g,azúcares 0.06 > carbohidratos disponibles 0,"Mantequilla sin sal ↔ ""Butter, without salt""; macros parecidos."
+D47,D,"Maní tostado, acaramelado con ajonjolí, envasado",no,,,,,"Maní acaramelado con ajonjolí, golosina compuesta; sin equivalente genérico claro."
+D48,D,Pasta untable de maní con sal,no,,,,,"dudoso: Pasta de maní cremosa con sal; la USDA lleva azúcar y aceite añadidos, formulación peruana desconocida."
+D49,D,Pistasho,no,,,,,dudoso: Estado no indicado (se asume crudo); grasa TPCA 20 % mayor que la USDA.
+E1,E,Almeja blanca,no,,,,,"Almeja peruana (Semele/Gari); la USDA ""mixed species"" son almejas norteamericanas de otros géneros."
+E2,E,"Aska (crustáceo), al estado natural",no,,,,,"Aska, crustáceo local; sin equivalente en USDA."
+E3,E,"Aska, sometido a cocción (crustáceo)",no,,,,,"Aska cocida, crustáceo local; sin equivalente en USDA."
+E4,E,Barquillos,no,,,,,"Barquillo (quitón), molusco local; sin equivalente en USDA."
+E5,E,Camaroncito seco (chino),no,,,,,Camarón seco; USDA no tiene camarón deshidratado.
+E6,E,Camarones frescos,no,,,,,"Especie no indicada; en Perú suele ser camarón de río (Cryphiops caementarius), distinto de los USDA."
+E7,E,Cangrejo,no,,,,,"Cangrejos peruanos (Cancer setosus, Platyxanthus); USDA solo tiene especies norteamericanas distintas."
+E8,E,Cangrejo cocido,no,,,,,Cangrejo peruano cocido; las especies USDA son distintas.
+E9,E,Caracol,no,,,,,"Caracol marino peruano (Thais); el ""snail"" USDA es otra especie."
+E10,E,"Chanque, loco o tolina",no,,,,,"Chanque (Concholepas concholepas), especie nativa; sin equivalente en USDA."
+E11,E,Choros,no,,,,,"Choro (Aulacomya ater); USDA solo tiene mejillón azul (Mytilus edulis), otro género."
+E12,E,Concha de abanico,no,,,,,"USDA mezcla vieiras de varias especies; grasa muy distinta (1.8 vs 0.5), quizá por el coral."
+E13,E,Erizo,no,,,,,Erizo de mar (Loxechinus albus); no existe en USDA.
+E14,E,Langostino blanco,sí,174210,"Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)",sugars_g;sat_fat_g;fiber_g,,"langostino (Litopenaeus), incluido en la mezcla de camarones peneidos; macros casi iguales"
+E15,E,Lapas,no,,,,,"Lapa (Fissurella), especie nativa; sin equivalente en USDA."
+E16,E,Machas,no,,,,,"Macha (Mesodesma donacium), especie nativa; sin equivalente en USDA."
+E17,E,"Pescado acarabuazú, salado deshidratado",no,,,,,Acarahuazú amazónico salado; sin equivalente en USDA.
+E18,E,Pescado anchoveta,no,,,,,"dudoso: Mismo género Engraulis (anchoveta E. ringens vs anchoa europea), crudo; grasa TPCA mayor (8.2 vs 4.8)."
+E19,E,"Pescado atún, en conserva",no,,,,,"dudoso: Medio de conserva y tipo de atún no indicados; la grasa sugiere aceite, macros cercanos a atún blanco en aceite."
+E20,E,"Pescado atún, enlatado en agua",sí,171986,"Fish, tuna, light, canned in water, without salt, drained solids",sugars_g;sat_fat_g;fiber_g,,"Atún enlatado en agua, escurrido; macros idénticos a los USDA."
+E21,E,"Pescado atún, enlatado en aceite",sí,171987,"Fish, tuna, white, canned in oil, without salt, drained solids",sat_fat_g,,"Atún enlatado en aceite, escurrido; macros idénticos a los USDA."
+E22,E,"Pescado atún, fresco",no,,,,,dudoso: Especie de atún no indicada (en Perú abunda el aleta amarilla); macros casi iguales a atún rojo crudo.
+E23,E,Pescado ayanque o cachema,no,,,,,"Cachema (Cynoscion analis); el seatrout USDA es otra especie del género, con grasa 7 veces mayor."
+E24,E,Pescado bacalao fresco,sí,171955,"Fish, cod, Atlantic, raw",sugars_g;sat_fat_g,,Bacalao del Atlántico crudo; macros idénticos.
+E25,E,Pescado bacalao seco salado,sí,174190,"Fish, cod, Atlantic, dried and salted",sugars_g;sat_fat_g;fiber_g,,Bacalao del Atlántico seco salado; macros idénticos.
+E26,E,Pescado bagre,no,,,,,"Bagre peruano; el catfish USDA es Ictalurus, otro género."
+E27,E,Pescado bonito,no,,,,,Bonito (Sarda chiliensis); USDA no tiene bonito.
+E28,E,"Pescado bonito, huevera de",no,,,,,"Huevera de bonito; USDA solo tiene hueva de especies mezcladas, con grasa distinta."
+E29,E,"Pescado bonito fresco, músculo claro",no,,,,,Bonito (Sarda chiliensis); USDA no tiene bonito.
+E30,E,"Pescado bonito fresco, músculo oscuro",no,,,,,Bonito (Sarda chiliensis); USDA no tiene bonito.
+E31,E,"Pescado bonito, pulpa asada",no,,,,,Bonito asado; USDA no tiene bonito.
+E32,E,"Pescado bonito, seco salado",no,,,,,Bonito seco salado; USDA no tiene bonito.
+E33,E,"Pescado boquichico, salado deshidratado",no,,,,,"Boquichico (Prochilodus), especie amazónica sin equivalente en USDA."
+E34,E,"Pescado caballa, en conserva",no,,,,,"Caballa (Scomber) en conserva; USDA solo tiene jurel en conserva, otro género."
+E35,E,"Pescado caballa, fresco",no,,,,,"dudoso: USDA mezcla caballa del Pacífico (Scomber japonicus, misma especie) con jurel; grasa algo menor (7.9 vs 10)."
+E36,E,"Pescado caballa, salado",no,,,,,Caballa salada; la USDA es caballa del Atlántico con grasa muy distinta (25 vs 4).
+E37,E,Pescado cabinza,no,,,,,"Cabinza (Isacia conceptionis), especie local sin equivalente en USDA."
+E38,E,Pescado cabrilla,no,,,,,Cabrilla (Paralabrax humeralis); USDA no tiene Paralabrax.
+E39,E,Pescado carachama,no,,,,,"Carachama, especie amazónica sin equivalente en USDA."
+E40,E,Pescado cazón,no,,,,,"Cazón (Mustelus); el ""shark, mixed species"" USDA tiene grasa 9 veces mayor."
+E41,E,Pescado chita,no,,,,,"Chita (Anisotremus scapularis), especie local sin equivalente en USDA."
+E42,E,"Pescado chita, huevera de",no,,,,,Huevera de chita; especie sin equivalente en USDA.
+E43,E,"Pescado chita, pulpa asada",no,,,,,Chita asada; especie sin equivalente en USDA.
+E44,E,Pescado coco,no,,,,,"Coco (Paralonchurus peruanus), especie local sin equivalente en USDA."
+E45,E,Pescado cojinova,no,,,,,"Cojinova (Seriolella violacea), especie local sin equivalente en USDA."
+E46,E,Pescado congrio,no,,,,,Congrio (Genypterus); los cusk y ling de USDA son otras especies.
+E47,E,Pescado corvina,no,,,,,Corvina (Cilus gilberti); los esciénidos USDA son de otros géneros.
+E48,E,"Pescado fuasaco, con espinas",no,,,,,"Fasaco (Hoplias malabaricus), amazónico; sin equivalente en USDA."
+E49,E,"Pescado jurel, en conserva",sí,175121,"Fish, mackerel, jack, canned, drained solids",sugars_g;sat_fat_g;fiber_g,,"jurel en conserva, mismo género (Trachurus); macros parecidos"
+E50,E,"Pescado jurel, fresco",no,,,,,"USDA mezcla caballa y jurel, con grasa casi 3 veces mayor; no hay jurel fresco solo."
+E51,E,Pescado lenguado,no,,,,,Lenguado (Paralichthys adspersus); USDA mezcla lenguados y difiere mucho en proteína y kcal.
+E52,E,Pescado lisa,sí,175123,"Fish, mullet, striped, raw",sugars_g;sat_fat_g;fiber_g,,"Lisa = Mugil cephalus = striped mullet; crudo, macros parecidos."
+E53,E,"Pescado lorna, fresco",no,,,,,"Lorna (Sciaena deliciosa), especie local sin equivalente en USDA."
+E54,E,"Pescado lorna, pulpa seca salada",no,,,,,Lorna seca salada; especie sin equivalente en USDA.
+E55,E,Pescado machete,no,,,,,"Machete (Ethmidium maculatum), especie local sin equivalente en USDA."
+E56,E,"Pescado maparate, con espinas",no,,,,,"Maparate, especie amazónica sin equivalente en USDA."
+E57,E,"Pescado merluza, fresco",no,,,,,Merluza peruana (Merluccius gayi); USDA no tiene merluza identificada y whiting difiere en grasa.
+E58,E,"Pescado merluza, seco",no,,,,,Merluza seca; sin equivalente en USDA.
+E59,E,"Pescado mero, fresco",no,,,,,"dudoso: Mero ↔ grouper (mezcla de especies); especie peruana no indicada. Crudo, macros parecidos."
+E60,E,"Pescado paiche, seco",no,,,,,"Paiche, especie amazónica nativa sin equivalente en USDA."
+E61,E,Pescado pampanito,no,,,,,Pampanito (Stromateus stellatus); el butterfish USDA es otro género.
+E62,E,"Pescado paña, salado deshidratado",no,,,,,"Paña, especie amazónica sin equivalente en USDA."
+E63,E,Pescado pejerrey,no,,,,,Pejerrey (Odontesthes regia); USDA no lo tiene (smelt es otra familia).
+E64,E,Pescado pejesapo,no,,,,,Pejesapo peruano (Sicyases sanguineus); el monkfish USDA es otra especie.
+E65,E,"Pescado pejesapo, pulpa asada",no,,,,,Pejesapo peruano asado; el monkfish USDA es otra especie.
+E66,E,"Pescado pejesapo, pulpa sancochada",no,,,,,Pejesapo peruano sancochado; el monkfish USDA es otra especie.
+E67,E,"Pescado perico, fresco, pulpa sin piel",sí,171959,"Fish, mahimahi, raw",sat_fat_g;fiber_g,,"Perico = Coryphaena hippurus = mahimahi; crudo, macros parecidos."
+E68,E,Pescado pintadilla,no,,,,,"Pintadilla (Cheilodactylus variegatus), especie local sin equivalente en USDA."
+E69,E,"Pescado ractacara, con espinas",no,,,,,"Ractacara, especie amazónica sin equivalente en USDA."
+E70,E,"Pescado raya, pulpa asada",no,,,,,Raya asada; USDA no tiene raya.
+E71,E,Pescado róbalo,no,,,,,Róbalo (Centropomus); USDA no tiene ese género.
+E72,E,"Pescado sardina, en aceite vegetal, conserva",no,,,,,"Sardina peruana (Sardinops sagax); la USDA en aceite es sardina del Atlántico, otra especie."
+E73,E,"Pescado sardina, en salsa de tomate, conserva",no,,,,,Macros muy distintos de la sardina del Pacífico en tomate USDA (grasa 1.6 vs 10.5).
+E74,E,"Pescado sardina, en grated, conserva",no,,,,,Sardina en grated; USDA no tiene esa presentación.
+E75,E,"Pescado sardina, filete, conserva",no,,,,,Filete de sardina en conserva; sin equivalente de la misma especie en USDA.
+E76,E,"Pescado sardina, fresco",no,,,,,Sardina fresca; USDA no tiene sardina cruda.
+E77,E,"Pescado Tilapia, fresco",sí,175176,"Fish, tilapia, raw",sugars_g;sat_fat_g;fiber_g,,Tilapia (Oreochromis) cruda; macros parecidos.
+E78,E,"Pescado toyo, fresco",no,,,,,"Toyo (Mustelus); el ""shark, mixed species"" USDA tiene grasa muy distinta."
+E79,E,"Pescado toyo, seco salado",no,,,,,Toyo seco salado; sin equivalente en USDA.
+E80,E,Pescado tramboyo,no,,,,,"Tramboyo (Labrisomus philippii), especie local sin equivalente en USDA."
+E81,E,Pescado trucha rosada,sí,175154,"Fish, trout, rainbow, wild, raw",sat_fat_g;fiber_g,,Trucha arcoíris (Oncorhynchus mykiss) cruda; se elige silvestre por grasa más cercana que la de cultivo.
+E82,E,"Pescado trucha, en conserva",no,,,,,Trucha en conserva; USDA no la tiene.
+E83,E,"Pescado trucha, fresca",sí,175154,"Fish, trout, rainbow, wild, raw",sat_fat_g;fiber_g,,Trucha arcoíris cruda (la trucha de Perú); macros casi iguales.
+E84,E,"Pescado yahuarachi, con espinas",no,,,,,"Yahuarachi, especie amazónica sin equivalente en USDA."
+E85,E,"Pescado yuliya, con espinas",no,,,,,"Yuliya, especie amazónica sin equivalente en USDA."
+E86,E,"Pescado zúngaro, salado deshidratado",no,,,,,"Zúngaro salado, especie amazónica sin equivalente en USDA."
+E87,E,Pique,no,,,,,"Pique, pez local sin equivalente en USDA."
+E88,E,Pota,no,,,,,Pota (Dosidicus gigas); el calamar USDA mezcla otros géneros.
+E89,E,"Pota, concentrado proteico de",no,,,,,Concentrado proteico de pota; producto sin equivalente en USDA.
+E90,E,Pulpo,sí,174218,"Mollusks, octopus, common, raw",sugars_g;sat_fat_g;fiber_g,,"pulpo, mismo género (Octopus); macros casi iguales"
+E91,E,"Choro, pulpa cocida, envasado",no,,,,,Choro (Aulacomya ater) cocido y envasado; USDA solo tiene Mytilus edulis.
+E92,E,"Mixtura de mariscos: langostino, mejillones, caracol, concha de abanico, calamar, pota, envasado",no,,,,,Mezcla de mariscos envasada; sin equivalente genérico en USDA.
+E93,E,"Pescado ayanque o cachema, pulpa con piel, sancochado sin sal",no,,,,,Cachema (Cynoscion analis) sancochada; sin equivalente de la especie en USDA.
+E94,E,"Pescado Boquichico, fresco",no,,,,,"Boquichico, especie amazónica sin equivalente en USDA."
+E95,E,"Pescado Cojinova, pulpa con piel, sancochado sin sal",no,,,,,"Cojinova sancochada, especie local sin equivalente en USDA."
+E96,E,"Pescado Doncella, fresco",no,,,,,"Doncella (Pseudoplatystoma), amazónica; sin equivalente en USDA."
+E97,E,"Pescado jurel, pulpa con piel, frita en aceite vegetal, sin sal",no,,,,,Jurel frito; USDA no tiene jurel frito.
+E98,E,"Pescado Jurel, pulpa con piel, sancochado sin sal",no,,,,,"Jurel sancochado; USDA solo tiene caballa y jurel mezclados, cocidos en seco y con más grasa."
+E99,E,"Pescado Paco, fresco",no,,,,,"Paco (Piaractus), amazónico; sin equivalente en USDA."
+E100,E,"Pescado Palometa, fresco",no,,,,,Palometa amazónica (Mylossoma); sin equivalente en USDA.
+E101,E,"Pescado Reyneta, fresco",no,,,,,"Reyneta, especie amazónica sin equivalente en USDA."
+E102,E,"Pez espada, fresco",no,,,,,macros distintos o nada que completar: grasa 14→6.65
+E103,E,"Pescado trucha rosada, pulpa con piel, sancochado sin sal",no,,,,,"dudoso: Trucha arcoíris cocida; TPCA sancochada vs USDA ""dry heat"" (otro método). Macros casi iguales."
+F1,F,"Ballena, carne pulpa de",no,,,,,"Especie de ballena no indicada; USDA solo tiene ballenas árticas (beluga, bowhead)."
+F2,F,"Carnero, cabeza sancochada de",no,,,,,USDA no tiene cabeza de ovino sancochada.
+F3,F,"Carnero, corazón de",sí,174444,"Lamb, New Zealand, imported, heart, raw",sugars_g;sat_fat_g,,Corazón de ovino crudo; carnero y lamb son la misma especie; grasa y kcal cercanas.
+F4,F,"Carnero, hígado de",sí,172615,"Lamb, New Zealand, imported, liver, raw",sugars_g;sat_fat_g,,Hígado de ovino crudo; misma especie; macros cercanos.
+F5,F,"Carnero, panza de (mondongo)",no,,,,,USDA no tiene panza (mondongo) de ovino; solo de res.
+F6,F,"Carnero, patas sancochadas de",no,,,,,USDA no tiene patas de ovino.
+F7,F,"Carnero, pulmón de (bofe)",sí,174359,"Lamb, variety meats and by-products, lungs, raw",sat_fat_g,,pulmón de ovino crudo
+F8,F,"Carnero, riñón",sí,174354,"Lamb, variety meats and by-products, kidneys, raw",sat_fat_g,,Riñón de ovino crudo; misma especie; macros cercanos.
+F9,F,"Carnero, sesos de",sí,174437,"Lamb, New Zealand, imported, brains, raw",sugars_g;sat_fat_g,,Sesos de ovino crudos; misma especie; macros casi iguales.
+F10,F,"Carnero, pulpa gorda",sí,172479,"Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/4"" fat, choice, raw",sat_fat_g,,Carne ovina cruda magra y grasa (compuesto de cortes); macros prácticamente idénticos.
+F11,F,"Carnero, pulpa muy magra",sí,174399,"Lamb, Australian, imported, fresh, composite of trimmed retail cuts, separable lean only, trimmed to 1/8"" fat, raw",sat_fat_g,,Carne ovina cruda solo magra (compuesto de cortes); grasa casi igual.
+F12,F,"Carnero, pulpa semigorda",sí,172545,"Lamb, composite of trimmed retail cuts, separable lean and fat, trimmed to 1/8"" fat, choice, raw",sat_fat_g,,"Carne ovina cruda magra y grasa, recorte 1/8"" (compuesto de cortes); macros cercanos."
+F13,F,"Cerdo, carne sin hueso",sí,167888,"Pork, fresh, composite of trimmed retail cuts (leg, loin, shoulder, and spareribs), separable lean and fat, raw",sat_fat_g,,Carne de cerdo cruda magra y grasa (compuesto de cortes); kcal y grasa cercanas.
+F14,F,"Cerdo, hígado de",sí,167862,"Pork, fresh, variety meats and by-products, liver, raw",sat_fat_g,,Hígado de cerdo crudo; macros cercanos.
+F15,F,"Cerdo, patas semigordas",no,,,,,Estado no indicado; patas de cerdo USDA crudas tienen mucha menos grasa (12.6 vs 22).
+F16,F,"Cerdo, pulmón de (bofe)",sí,167864,"Pork, fresh, variety meats and by-products, lungs, raw",sat_fat_g,,Pulmón de cerdo crudo; macros casi iguales.
+F17,F,"Cerdo, riñón de",no,,,,,macros distintos o nada que completar: grasa 8.8→3.25
+F18,F,"Chivo, carne pulpa de",sí,175303,"Game meat, goat, raw",sat_fat_g,,"Carne de cabra cruda, misma especie; macros cercanos."
+F19,F,"Conejo, carne pulpa de",sí,172521,"Game meat, rabbit, domesticated, composite of cuts, raw",sat_fat_g,,Conejo doméstico crudo; macros casi idénticos.
+F20,F,"Gallina, pechuga de, sin piel",sí,171077,"Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw",sugars_g;sat_fat_g,,pechuga de pollo sin piel cruda (USDA no distingue gallina); macros cercanos
+F21,F,"Gallina, pierna de, sin piel",sí,173614,"Chicken, broilers or fryers, dark meat, drumstick, meat only, raw",sugars_g;sat_fat_g,,pierna de pollo sin piel cruda (USDA no distingue gallina); macros cercanos
+F22,F,"Majaz, carne pulpa de",no,,,,,"Majaz (Cuniculus paca), especie nativa sin equivalente en USDA."
+F23,F,"Motelo, carne pulpa de",no,,,,,"Motelo, tortuga nativa; USDA solo tiene tortuga verde, otra especie."
+F24,F,"Pato, carne de",no,,,,,Grasa y kcal no concuerdan con pato USDA crudo (39 vs 28.6 g); especie de pato no indicada.
+F25,F,"Pavo, carne de",no,,,,,dudoso: Pavo entero crudo con piel; parte no indicada en TPCA; grasa USDA 5.6 vs 8.
+F26,F,"Pollo, carne pulpa",sí,171052,"Chicken, broilers or fryers, meat only, raw",sugars_g;sat_fat_g,,"Pollo, solo carne, crudo; macros idénticos."
+F27,F,"Pollo, corazón de",sí,171458,"Chicken, heart, all classes, raw",sat_fat_g,,Corazón de pollo crudo; macros casi idénticos.
+F28,F,"Pollo, hígado de",sí,171060,"Chicken, liver, all classes, raw",sugars_g;sat_fat_g;fiber_g,,Hígado de pollo crudo; macros cercanos.
+F29,F,"Pollo, sangre de, sancochada sin sal",no,,,,,USDA no tiene sangre de pollo.
+F30,F,"Pollo, sangre cruda de",no,,,,,USDA no tiene sangre de pollo.
+F31,F,"Rana, carne de",sí,168148,"Frog legs, raw",sugars_g;sat_fat_g,,Ancas de rana crudas; macros idénticos a USDA.
+F32,F,"Tortuga charapa, carne de",no,,,,,Charapa (Podocnemis expansa) sin equivalente; tortuga verde USDA es otra especie.
+F33,F,"Res, bazo de",no,,,,,macros distintos o nada que completar: grasa 1.2→3
+F34,F,"Res, cabeza sancochada de",no,,,,,USDA no tiene cabeza de res sancochada.
+F35,F,"Res, carne pulpa de",sí,171759,"Beef, round, top round steak, boneless, separable lean only, trimmed to 0"" fat, select, raw",sugars_g;sat_fat_g,,"pulpa de res = carne magra sin hueso; top round magro, grasa del mismo orden"
+F36,F,"Res, corazón de",sí,174723,"Beef, New Zealand, imported, variety meats and by-products, heart, raw",sugars_g;sat_fat_g,,Corazón de res crudo; macros casi iguales.
+F37,F,"Res, criadillas de",no,,,,,USDA no tiene criadillas de res; solo de cordero.
+F38,F,"Res, hígado de",sí,174729,"Beef, New Zealand, imported, variety meats and by-products, liver, raw",sugars_g;sat_fat_g,,Hígado de res crudo; macros cercanos.
+F39,F,"Res, lengua de",no,,,,,macros distintos o nada que completar: carb 0.3→3.68
+F40,F,"Res, panza de (mondongo)",sí,170599,"Beef, variety meats and by-products, tripe, raw",sugars_g;sat_fat_g,,Mondongo (panza) de res crudo; grasa y kcal cercanas.
+F41,F,"Res, pata sancochada de",no,,,,,USDA no tiene patas de res.
+F42,F,"Res, pulmón de (bofe)",no,,,,,dudoso: Pulmón de res crudo; grasa USDA 2.5 vs 1.1.
+F43,F,"Res, riñón de",sí,169449,"Beef, variety meats and by-products, kidneys, raw",sugars_g;sat_fat_g,,Riñón de res crudo; macros cercanos.
+F44,F,"Res, sesos de",sí,168622,"Beef, variety meats and by-products, brain, raw",sugars_g;sat_fat_g,,Sesos de res crudos; macros cercanos.
+F45,F,"Res, ubre de",no,,,,,USDA no tiene ubre de res.
+F46,F,"Carnero, carne seca sin hueso (chalona)",no,,,,,Chalona (carnero seco salado) sin equivalente en USDA.
+F47,F,"Chicharrón de cerdo, cocido",no,,,,,Chicharrón peruano (cerdo frito en su grasa) sin equivalente en USDA.
+F48,F,Chicharrón de prensa,no,,,,,Preparación regional sin equivalente en USDA.
+F49,F,Chorizo,no,,,,,dudoso: Chorizo de cerdo crudo; USDA es estilo mexicano; proteína 13.6 vs 21.
+F50,F,Jamón del país,no,,,,,"Jamón del país, preparación regional sin equivalente en USDA."
+F51,F,Jamonada,no,,,,,Embutido local (jamonada) sin equivalente genérico claro en USDA.
+F52,F,Mortadela,no,,,,,macros distintos o nada que completar: carb 9.4→3.05; prot 9.8→16.37
+F53,F,Paté,no,,,,,Tipo de paté no indicado; paté de hígado USDA tiene mucha menos grasa (28 vs 49.8).
+F54,F,Queso de chancho,no,,,,,dudoso: Queso de chancho ≈ headcheese; USDA con menos kcal y grasa (157 vs 242).
+F55,F,Relleno,no,,,,,Relleno (morcilla peruana) difiere mucho de blood sausage USDA.
+F56,F,Salchicha blanca chica,no,,,,,Salchicha local sin equivalente genérico claro en USDA.
+F57,F,Salchicha blanca grande,no,,,,,Salchicha local sin equivalente genérico claro en USDA.
+F58,F,Hot Dog,no,,,,,dudoso: Hot dog ≈ frankfurter; carnes no indicadas; grasa USDA 25.8 vs 34.3.
+F59,F,"Salchicha de ""Huacho""",no,,,,,Embutido regional sin equivalente en USDA.
+F60,F,Tocino,no,,,,,dudoso: Tocino ≈ bacon crudo; grasa USDA 37 vs 47.9 y kcal 393 vs 493.
+F61,F,"Alpaca, carne pulpa de",no,,,,,"Alpaca, especie nativa sin equivalente en USDA."
+F62,F,"Carnero, criadillas fritas",no,,,,,dudoso: Criadillas de ovino fritas (USDA remojadas y fritas); kcal 125 vs 97 y grasa mayor.
+F63,F,"Carnero, panza cocida (mondongo)",no,,,,,USDA no tiene panza de ovino cocida.
+F64,F,"Carnero, pierna cocida",no,,,,,"dudoso: Pierna de ovino; TPCA ""cocida"" sin método, USDA asada; macros casi iguales."
+F65,F,"Carnero, sangre cocida",no,,,,,USDA no tiene sangre de ovino.
+F66,F,"Cerdo, carne magra, cruda",sí,168230,"Pork, fresh, loin, whole, separable lean only, raw",sugars_g;sat_fat_g,,"Cerdo magro crudo (lomo, solo magra); macros idénticos."
+F67,F,"Cerdo, corazón de",sí,168267,"Pork, fresh, variety meats and by-products, heart, raw",sugars_g;sat_fat_g;fiber_g,,Corazón de cerdo crudo; macros cercanos.
+F68,F,"Cerdo, costilla con piel y grasa, crudo",no,,,,,dudoso: Costilla de cerdo cruda; USDA spareribs sin piel; macros cercanos.
+F69,F,"Cerdo, cuero o pellejo crocante",no,,,,,macros distintos o nada que completar: carb 4.6→0
+F70,F,"Cerdo, cuero",no,,,,,dudoso: Estado del cuero no indicado; macros parecidos a pork skins fritos.
+F71,F,"Cerdo, lengua cocida de",no,,,,,Macros no concuerdan con lengua de cerdo USDA (proteína 6.1 vs 24).
+F72,F,"Cordero, pierna cruda",sí,174313,"Lamb, leg, whole (shank and sirloin), separable lean only, trimmed to 1/4"" fat, choice, raw",sat_fat_g,,"Pierna de cordero cruda, solo magra; macros idénticos."
+F73,F,"Codorniz, carne cocida de",no,,,,,Codorniz cocida USDA con más grasa y sin carbohidratos (TPCA 9.6 g).
+F74,F,"Cuy, carne de",no,,,,,"Cuy, especie sin equivalente en USDA."
+F75,F,"Llama, carne fresca de",no,,,,,"Llama, especie nativa sin equivalente en USDA."
+F76,F,"Llama, carne seca de (charqui)",no,,,,,"Charqui de llama, especie nativa sin equivalente en USDA."
+F77,F,"Pate de hígado de pollo, envasado",sí,172928,"Pate, chicken liver, canned",sugars_g;sat_fat_g,,Paté de hígado de pollo enlatado; macros idénticos.
+F78,F,"Pollo, alas con piel, crudas",sí,172390,"Chicken, broilers or fryers, wing, meat and skin, raw",sugars_g;sat_fat_g,,Ala de pollo con piel cruda; macros cercanos.
+F79,F,"Pollo, molleja, cruda",sí,171456,"Chicken, gizzard, all classes, raw",sugars_g;sat_fat_g,,Molleja de pollo cruda; macros idénticos.
+F80,F,"Pollo, molleja de, sancochada sin sal",sí,171457,"Chicken, gizzard, all classes, cooked, simmered",sugars_g;sat_fat_g;fiber_g,,Molleja de pollo hervida (simmered); macros cercanos.
+F81,F,"Pollo, pata de, con piel, cruda",no,,,,,dudoso: Patas de pollo; USDA hervidas y TPCA crudas; macros casi iguales.
+F82,F,"Pollo, pechuga de, sin piel, sancochada sin sal",sí,171478,"Chicken, broilers or fryers, breast, meat only, cooked, stewed",sugars_g;sat_fat_g;fiber_g,,Pechuga sin piel cocida en agua (stewed); macros cercanos.
+F83,F,"Pollo, pechuga de, sin piel, frita en aceite vegetal, sin sal",sí,171078,"Chicken, broilers or fryers, breast, meat only, cooked, fried",sugars_g;sat_fat_g;fiber_g,,Pechuga sin piel frita; macros cercanos.
+F84,F,"Pollo, pierna de, con piel, sancochada sin sal",no,,,,,dudoso: Pierna con piel cocida en agua; equivalencia pierna≈drumstick dudosa; grasa USDA 10.6 vs 8.3.
+F85,F,"Pollo, pierna de, con piel, frita en aceite vegetal, sin sal",no,,,,,"dudoso: Pierna frita; USDA drumstick sin piel, TPCA con piel; macros cercanos."
+F86,F,"Pollo, vísceras o menudencia cruda",sí,173641,"Chicken, stewing, giblets, raw",sat_fat_g,,Menudencia de pollo cruda; macros idénticos a giblets USDA.
+F87,F,"Res, bazo de, sancochado sin sal",no,,,,,macros distintos o nada que completar: grasa 2→4.2
+F88,F,"Res, carne frita",no,,,,,Corte y preparación no indicados; carbohidratos sugieren rebozado; sin equivalente.
+F89,F,"Res, carne molida de, cruda",sí,173110,"Beef, ground, 93% lean meat / 7% fat, raw",sugars_g;sat_fat_g;fiber_g,,Carne molida de res cruda 93/7; macros cercanos.
+F90,F,"Res, carne molida de, frita en aceite vegetal, sin sal",no,,,,,dudoso: Molida frita en aceite vs USDA dorada sin aceite (80/20); macros casi iguales.
+F91,F,"Res, charque crudo",no,,,,,Charque sin equivalente; beef dried USDA tiene mucha más agua.
+F92,F,"Res, cuadril, churrasco",sí,172173,"Beef, loin, top sirloin cap steak, boneless, separable lean only, trimmed to 1/8"" fat, all grades, raw",sugars_g;sat_fat_g;fiber_g,,cuadril = top sirloin cap (picaña); macros casi iguales
+F93,F,"Res (ternera), costilla cruda",no,,,,,macros distintos o nada que completar: grasa 1.7→3.89
+F94,F,"Res, hígado de, frito en aceite vegetal, sin sal",sí,168627,"Beef, variety meats and by-products, liver, cooked, pan-fried",sugars_g;sat_fat_g;fiber_g,,Hígado de res frito en sartén; macros cercanos.
+F95,F,"Res, lengua cocida",no,,,,,macros distintos o nada que completar: carb 9.5→3.68
+F96,F,"Res, panza de (mondongo), sancochado sin sal",no,,,,,dudoso: Mondongo de res hervido; USDA kcal 94 vs 67 y grasa 4.1 vs 2.4.
+F97,F,"Res, pata de, con piel y grasa, cruda",no,,,,,USDA no tiene patas de res.
+F98,F,"Res, sangre cocida",no,,,,,USDA no tiene sangre de res.
+F99,F,"Res, sangre cruda",no,,,,,USDA no tiene sangre de res.
+F100,F,"Sajino, carne pulpa de",no,,,,,"Sajino (pecarí), especie sin equivalente en USDA."
+F101,F,"Venado, carne pulpa de",no,,,,,macros distintos o nada que completar: grasa 0.8→2.42
+F102,F,"Venado, carne seca de",no,,,,,USDA no tiene carne seca de venado.
+F103,F,Ziqui - zapa (hormiga),no,,,,,Hormiga comestible sin equivalente en USDA.
+F104,F,"Cabanossi, embutido cocido y ahumado",no,,,,,Embutido específico sin equivalente genérico en USDA.
+F105,F,"Carnero, pulpa de, sin piel, sancochada sin sal",no,,,,,"dudoso: Carne ovina magra cocida; USDA braised, no sancochada; macros cercanos."
+F106,F,Cecina,no,,,,,Cecina (carne seca ahumada) sin equivalente en USDA.
+F107,F,"Cerdo, chuleta de, con piel, frita en aceite vegetal, sin sal",no,,,,,dudoso: Chuleta de cerdo frita; USDA sin piel; macros cercanos.
+F108,F,"Cerdo, pulpa de, sin piel, sancochada sin sal",no,,,,,"dudoso: Cerdo magro cocido; USDA braised, no sancochado; corte no indicado; macros cercanos."
+F109,F,"Cerdo, sangre de, cocida, envasada",no,,,,,USDA no tiene sangre de cerdo.
+F110,F,"Chorizo, embutido de carne de cerdo, frito en aceite vegetal",no,,,,,"USDA solo tiene chorizo crudo, no frito."
+F111,F,"Cuy, pecho de, pulpa con piel, cruda",no,,,,,"Cuy, especie sin equivalente en USDA."
+F112,F,"Cuy, pierna de, pulpa con piel, cruda",no,,,,,"Cuy, especie sin equivalente en USDA."
+F113,F,"Gallina, pierna y encuentro de, pulpa con piel, sancochada sin sal",no,,,,,"dudoso: Pierna y encuentro con piel cocidos en agua; USDA broiler, no gallina; grasa 12.9 vs 10.2."
+F114,F,"Hot dog, embutido de carne de pollo, cerdo y pavo, frito en aceite vegetal",no,,,,,Hot dog frito sin equivalente; USDA solo hervido o a la parrilla.
+F115,F,Jamonada especial,no,,,,,Embutido local sin equivalente genérico claro.
+F116,F,"Majaz, pulpa ahumada de, sancochada sin sal",no,,,,,"Majaz, especie nativa sin equivalente."
+F117,F,"Paté de hígado de pollo, pavo y carne de cerdo",no,,,,,"Paté mixto (pollo, pavo, cerdo) sin equivalente en USDA."
+F118,F,"Pavo, pechuga de, con piel",no,,,,,dudoso: Pechuga de pavo cruda; TPCA dice con piel pero su grasa (1.3) es de pechuga sin piel.
+F119,F,"Pavo, pierna de, con piel",no,,,,,dudoso: Pierna de pavo cruda; TPCA dice con piel pero su grasa (2.6) corresponde a sin piel.
+F120,F,"Pollo, ala de, con piel, sancochada sin sal (brazuelo, centro y punta)",sí,173631,"Chicken, broilers or fryers, wing, meat and skin, cooked, stewed",sugars_g;sat_fat_g;fiber_g,,Ala de pollo con piel cocida en agua (stewed); macros cercanos.
+F121,F,"Pollo, corazón de, sancochado sin sal",no,,,,,dudoso: Corazón de pollo hervido; grasa USDA 7.9 vs 4.9.
+F122,F,"Pollo, encuentro de, con piel, frito en aceite vegetal, sin sal",no,,,,,"dudoso: Encuentro (muslo) frito; USDA sin piel, TPCA con piel; macros cercanos."
+F123,F,"Pollo, encuentro de, con piel, sancochado sin sal",no,,,,,dudoso: Encuentro (muslo) con piel cocido en agua; grasa USDA 14.7 vs 10.8.
+F124,F,"Pollo, hamburguesa de, cruda, envasada",no,,,,,Hamburguesa de pollo comercial; formulación distinta a productos USDA.
+F125,F,"Pollo, hígado de, sancochado sin sal",sí,171061,"Chicken, liver, all classes, cooked, simmered",sugars_g;sat_fat_g;fiber_g,,Hígado de pollo hervido (simmered); macros cercanos.
+F126,F,"Pollo, nuggets de pechuga de, crudo, envasado",no,,,,,Nuggets comerciales crudos; USDA solo precocidos con macros distintos.
+F127,F,"Pollo, pecho y ala de, con piel a la brasa",no,,,,,Pollo a la brasa (preparación regional) y combinación pecho+ala sin equivalente USDA.
+F128,F,"Pollo, pierna y encuentro de, con piel a la brasa",no,,,,,Pollo a la brasa (preparación regional) y pierna+encuentro sin equivalente USDA.
+F129,F,"Res, bofe de, con verduras, cocido, envasado",no,,,,,Producto envasado con verduras sin equivalente.
+F130,F,"Res, hamburguesa de carne de, cruda, envasada",no,,,,,Hamburguesa de res comercial con carbohidratos; sin equivalente genérico.
+F131,F,"Res, osobuco de",sí,169441,"Beef, shank crosscuts, separable lean only, trimmed to 1/4"" fat, choice, raw",sat_fat_g;fiber_g,,"Osobuco = corte transversal de pierna (shank crosscut) crudo, magro; macros cercanos."
+F132,F,"Sajino ahumado, pulpa de, sancochada sin sal",no,,,,,"Sajino, especie sin equivalente en USDA."
+F133,F,"Salchicha de Huacho, frita en aceite vegetal",no,,,,,Embutido regional sin equivalente.
+F134,F,"Tocino, sancochado",no,,,,,USDA no tiene tocino sancochado.
+J1,J,Huevo de charapa,no,,,,,"Huevo de tortuga charapa, especie sin equivalente."
+J2,J,"Huevo de gallina, clara de",sí,172183,"Egg, white, raw, fresh",sat_fat_g,azúcares 0.71 > carbohidratos disponibles 0.7,Clara de huevo de gallina cruda; macros idénticos.
+J3,J,"Huevo de gallina entero, sancochado en agua",sí,173424,"Egg, whole, cooked, hard-boiled",sat_fat_g;fiber_g,azúcares 1.12 > carbohidratos disponibles 0.8,Huevo entero duro (hervido); macros cercanos.
+J4,J,"Huevo de gallina entero, crudo",sí,171287,"Egg, whole, raw, fresh",sugars_g;sat_fat_g;fiber_g,,Huevo entero crudo; macros cercanos.
+J5,J,"Huevo de gallina, yema de",sí,172184,"Egg, yolk, raw, fresh",sugars_g;sat_fat_g,,Yema de huevo cruda; macros cercanos.
+J6,J,Huevo de tortuga motelo,no,,,,,Huevo de tortuga motelo sin equivalente.
+J7,J,Huevo de pata,sí,172189,"Egg, duck, whole, fresh, raw",sugars_g;sat_fat_g,,huevo de pato crudo; macros cercanos
+J8,J,"Huevo de pata, yema de",no,,,,,USDA no tiene yema de huevo de pato.
+J9,J,Huevo de tortuga taricaya,no,,,,,Huevo de tortuga taricaya sin equivalente.
+J10,J,"Huevo de gallina, clara sancochada en agua",no,,,,,USDA no tiene clara de huevo cocida.
+J11,J,"Huevo de gallina, yema sancochada en agua",no,,,,,USDA no tiene yema de huevo cocida.
+J12,J,"Huevo de codorniz, entero crudo",no,,,,,macros distintos o nada que completar: carb 6→0.41
+J13,J,"Huevo de codorniz, entero sancochado en agua",no,,,,,USDA no tiene huevo de codorniz cocido.
+J14,J,"Huevo de codorniz, clara sancochada en agua",no,,,,,USDA no tiene clara de codorniz cocida.
+J15,J,"Huevo de codorniz, yema sancochada en agua",no,,,,,USDA no tiene yema de codorniz cocida.
+J16,J,"Huevo de gallina, entero, frito en aceite vegetal, sin sal",sí,173423,"Egg, whole, cooked, fried",sugars_g;sat_fat_g;fiber_g,,Huevo entero frito; macros cercanos.
+G1,G,"Crema de leche, espesa",sí,170859,"Cream, fluid, heavy whipping",sat_fat_g,azúcares 2.92 > carbohidratos disponibles 2.8,Crema espesa ≈ heavy whipping cream; macros casi iguales.
+G2,G,"Crema de leche, rala",sí,170857,"Cream, fluid, light (coffee cream or table cream)",sugars_g;sat_fat_g,,Crema rala ≈ light cream; macros casi idénticos.
+G3,G,Leche condensada endulzada,sí,171275,"Milk, canned, condensed, sweetened",sat_fat_g,azúcares 54.4 > carbohidratos disponibles 53.7,Leche condensada azucarada; macros casi iguales.
+G4,G,Leche en polvo descremada,sí,170877,"Milk, dry, nonfat, regular, without added vitamin A and vitamin D",sugars_g;sat_fat_g,,Leche en polvo descremada; macros idénticos.
+G5,G,Leche en polvo entera,sí,173454,"Milk, dry, whole, without added vitamin D",sat_fat_g,azúcares 38.42 > carbohidratos disponibles 36.1,Leche en polvo entera; macros cercanos.
+G6,G,Leche evaporada descremada,sí,170878,"Milk, canned, evaporated, nonfat, with added vitamin A and vitamin D",sat_fat_g,azúcares 11.35 > carbohidratos disponibles 10.5,Leche evaporada descremada; macros cercanos.
+G7,G,Leche evaporada entera,sí,171276,"Milk, canned, evaporated, with added vitamin D and without added vitamin A",sugars_g;sat_fat_g,,Leche evaporada entera; macros cercanos.
+G8,G,Leche fresca c/menos de 1% grasa,sí,173441,"Milk, fluid, 1% fat, without added vitamin A and vitamin D",sat_fat_g,azúcares 5.2 > carbohidratos disponibles 4.7,Leche fluida 1 % de grasa; macros casi iguales.
+G9,G,Leche fresca entera (Plusa),sí,172217,"Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D",sugars_g;sat_fat_g,,Leche entera fluida 3.25 %; macros casi iguales.
+G10,G,Leche fresca de cabra,sí,171278,"Milk, goat, fluid, with added vitamin D",sugars_g;sat_fat_g,,Leche de cabra fluida; macros cercanos.
+G11,G,Leche fresca de vaca,sí,171266,"Milk, producer, fluid, 3.7% milkfat",sat_fat_g,,Leche de vaca fresca sin estandarizar (producer milk); macros casi iguales.
+G12,G,Leche materna,sí,171279,"Milk, human, mature, fluid",sugars_g;sat_fat_g,,Leche materna madura; macros idénticos.
+G13,G,Queso fresco de cabra,no,,,,,Queso de cabra blando USDA duplica la grasa; tipo de queso distinto.
+G14,G,Queso fresco de vaca,sí,172223,"Cheese, fresh, queso fresco",sugars_g;sat_fat_g,,Queso fresco; macros cercanos.
+G15,G,Queso mantecoso,no,,,,,Queso regional peruano sin equivalente.
+G16,G,Queso parmesano duro,sí,170848,"Cheese, parmesan, hard",sugars_g;sat_fat_g,,Parmesano duro; macros cercanos.
+G17,G,Yogurt de leche entera,sí,171284,"Yogurt, plain, whole milk",sugars_g;sat_fat_g,,Yogur natural de leche entera; macros idénticos.
+G18,G,Yogurt frutado de leche semidescremada,no,,,,,macros distintos o nada que completar: grasa 2.8→1.15
+G19,G,Yogurt frutado de leche descremada,sí,169898,"Yogurt, fruit variety, nonfat",sugars_g;sat_fat_g,,Yogur frutado descremado; macros idénticos.
+G20,G,Yogurt natural de leche descremada,sí,170887,"Yogurt, plain, skim milk",sugars_g;sat_fat_g,,Yogur natural descremado; macros idénticos.
+G21,G,"Leche fresca de vaca, descremada",no,,,,,macros distintos o nada que completar: nada que completar
+G22,G,"Leche parcialmente descremada sabor ""chocolate"" UHT",no,,,,,dudoso: Leche chocolatada reducida en grasa; grasa USDA 1.9 vs 2.8; formulación comercial variable.
+G23,G,Queso andino,no,,,,,Queso regional peruano sin equivalente.
+G24,G,Queso paria,no,,,,,Queso regional peruano sin equivalente.
+G25,G,Yogurt bebible descremado durazno con calcio,no,,,,,Yogur bebible saborizado comercial sin equivalente.
+G26,G,Yogurt bebible de fresa,no,,,,,Yogur bebible saborizado comercial sin equivalente.
+G27,G,"Leche concentrada endulzada, enriquecida con DHA, zinc y vitaminas",no,,,,,Producto comercial enriquecido sin equivalente.
+G28,G,"Leche concentrada, sin lactosa",no,,,,,"Leche concentrada sin lactosa, producto comercial sin equivalente."
+G29,G,Queso cabaña (cottage),sí,172179,"Cheese, cottage, creamed, large or small curd",sugars_g;sat_fat_g;fiber_g,,Queso cottage cremoso; macros cercanos.
+G30,G,Queso edam,sí,173419,"Cheese, edam",sugars_g;sat_fat_g;fiber_g,,Queso edam; macros cercanos.
+G31,G,"Queso fresco, parcialmente descremado, reducido en grasa",no,,,,,USDA no tiene queso fresco reducido en grasa.
+G32,G,Queso Mozarella,sí,170845,"Cheese, mozzarella, whole milk",sugars_g;sat_fat_g;fiber_g,,Mozzarella de leche entera; macros casi iguales.
+G33,G,Queso ricotta,no,,,,,dudoso: Ricotta semidescremada; grasa USDA 7.9 vs 4.2.
+G34,G,"Yogurt bebible descremado, endulzado con stevia, linaza en almibar y frutos secos",no,,,,,"Yogur bebible comercial con stevia, linaza y frutos secos sin equivalente."
+G35,G,Yogurt bebible parcialmente descremado con mora,no,,,,,Yogur bebible saborizado comercial sin equivalente.
+G36,G,Yogurt bebible parcialmente descremado con sauco,no,,,,,Yogur bebible saborizado comercial sin equivalente.
+G37,G,Yogurt griego descremado con fresas,no,,,,,macros distintos o nada que completar: prot 4.2→8.05
+G38,G,Yogurt griego natural sin azúcar,no,,,,,"Macros no corresponden a yogur griego USDA (proteína 4 vs 9, carbohidratos 7.9 vs 4)."
+T1,T,"Arveja partida, harina de",no,,,,,USDA no tiene harina de arveja; las arvejas partidas en grano son otro estado.
+T2,T,"Arveja, fresca sin vaina",sí,170419,"Peas, green, raw",sugars_g;sat_fat_g,,"Arveja verde fresca desgranada cruda = Peas, green, raw; macros parecidos."
+T3,T,"Arveja, seca sin cáscara",sí,172428,"Peas, green, split, mature seeds, raw",sugars_g;sat_fat_g,,"Arveja seca sin cáscara = arveja partida cruda; prot, grasa y carbohidratos coinciden; kcal TPCA menor por excluir la fibra."
+T4,T,Arvejón,no,,,,,macros distintos o nada que completar: grasa 1.9→3.89
+T5,T,Frejol aguisho,no,,,,,Variedad local no identificada; no se puede confirmar especie ni variedad equivalente.
+T6,T,Frejol amarillo común,sí,173751,"Beans, yellow, mature seeds, raw",sat_fat_g,,"Frejol amarillo (P. vulgaris) = Beans, yellow, crudo; macros coinciden; kcal TPCA menor por excluir la fibra."
+T7,T,Frejol bayo,no,,,,,dudoso: Bayo es P. vulgaris sin equivalente USDA; variedad elegida por macros (grasa).
+T8,T,Frejol bayo americano,no,,,,,"dudoso: Bayo americano, P. vulgaris sin equivalente USDA; navy elegido por macros."
+T9,T,"Frejol zarandaja, chileno, cancate, bocón",sí,175210,"Hyacinth beans, mature seeds, raw",sat_fat_g,,"Zarandaja = Lablab purpureus = hyacinth bean, seco crudo; macros coinciden; kcal TPCA menor por excluir la fibra."
+T10,T,Frejol bountiful bean,no,,,,,dudoso: Cultivar de P. vulgaris sin equivalente USDA; variedad elegida por macros.
+T11,T,Frejol bush bean,no,,,,,dudoso: Bush bean es P. vulgaris sin variedad equivalente; navy elegido por macros.
+T12,T,Frejol caballero,no,,,,,dudoso: Caballero es frejol blanco (P. vulgaris); navy (blanco) por macros; variedad distinta.
+T13,T,Frejol caballero o blanco cocido,no,,,,,macros distintos o nada que completar: prot 5.1→8.33
+T14,T,Frejol california,no,,,,,"dudoso: ""California"" P. vulgaris de clase ambigua; variedad USDA elegida por macros (grasa)."
+T15,T,Frejol canario,sí,173751,"Beans, yellow, mature seeds, raw",sat_fat_g,,"Canario es el frejol amarillo (P. vulgaris) = Beans, yellow crudo; kcal TPCA menor por excluir la fibra."
+T16,T,Frejol canario cocido,no,,,,,macros distintos o nada que completar: carb 15.5→25.28; prot 5.2→9.16
+T17,T,"Frejol canario, fresco (frejol verde)",no,,,,,USDA no tiene frejol amarillo inmaduro fresco; solo pinto inmaduro congelado.
+T18,T,Frejol canario serranito,sí,173751,"Beans, yellow, mature seeds, raw",sat_fat_g,,"canario serranito, un frejol canario (amarillo) como T15"
+T19,T,Frejol caraotas,no,,,,,"dudoso: Caraota es P. vulgaris, usualmente negra; color no indicado; macros como black beans."
+T20,T,Frejol castilla,no,,,,,macros distintos o nada que completar: grasa 2.7→1.26
+T21,T,Frejol chavín,no,,,,,Variedad local no identificada; no se puede confirmar especie ni variedad equivalente.
+T22,T,Frejol chiclayo,sí,173758,"Cowpeas, common (blackeyes, crowder, southern), mature seeds, raw",sugars_g;sat_fat_g,,Frejol chiclayo = caupí (Vigna unguiculata) seco crudo; macros coinciden; kcal TPCA menor por excluir la fibra.
+T23,T,Frejol chiclayo dosmesino fresco,no,,,,,Caupí inmaduro crudo USDA tiene proteína muy distinta (2.95 vs 8.4 g).
+T24,T,Frejol cocacho,no,,,,,Variedad local no identificada; no se puede confirmar especie ni variedad equivalente.
+T25,T,Frejol dulce (Ancash),no,,,,,Variedad local no identificada; no se puede confirmar especie ni variedad equivalente.
+T26,T,Frejol negro,sí,173734,"Beans, black, mature seeds, raw",sugars_g;sat_fat_g,,"Frejol negro seco crudo = Beans, black, raw; grasa y macros coinciden."
+T27,T,Frejol nucya blanco,no,,,,,Variedad local no identificada; no se puede confirmar especie ni variedad equivalente.
+T28,T,Frejol nucya plomo,no,,,,,Variedad local no identificada; no se puede confirmar especie ni variedad equivalente.
+T29,T,Frejol palo,sí,172436,"Pigeon peas (red gram), mature seeds, raw",sat_fat_g;fiber_g,,Frejol palo = gandul (Cajanus cajan) seco crudo; macros coinciden.
+T30,T,"Frejol palo, fresco (Lenteja verde)",no,,,,,"dudoso: Gandul inmaduro crudo; prot y carb coinciden, grasa 0.8 vs 1.64; kcal menor por fibra."
+T31,T,Frejol panamito,sí,173745,"Beans, navy, mature seeds, raw",sugars_g;sat_fat_g,,panamito = frejol blanco pequeño (navy); macros que coinciden
+T32,T,Frejol plomo,no,,,,,dudoso: Plomo es P. vulgaris sin equivalente USDA; variedad elegida por macros (grasa).
+T33,T,Frejol pole bean,no,,,,,dudoso: Pole bean es P. vulgaris sin variedad equivalente; cranberry elegido por macros.
+T34,T,Frejol red kidney,sí,173744,"Beans, kidney, red, mature seeds, raw",sugars_g;sat_fat_g,,"Red kidney seco crudo = Beans, kidney, red, raw; macros coinciden."
+T35,T,Frejol shimpe fresco,no,,,,,Legumbre fresca no identificada; sin equivalente USDA reconocible.
+T36,T,Frejol soya,sí,174270,"Soybeans, mature seeds, raw",sugars_g;sat_fat_g,,"Soya en grano seco crudo = Soybeans, mature seeds, raw; macros coinciden."
+T37,T,Frejol tarhui o chocho cocido con cáscara,no,,,,,Tarwi (Lupinus mutabilis) es especie nativa; los lupins de USDA son otra especie.
+T38,T,"Frejol tarhui o chocho, harina de",no,,,,,Tarwi (Lupinus mutabilis) es especie nativa; USDA no tiene su harina.
+T39,T,"Frejol tarhui o chocho, seco",no,,,,,Tarwi (Lupinus mutabilis) es especie nativa; los lupins de USDA son otra especie.
+T40,T,Frejol terciopelo,no,,,,,Frejol terciopelo (Mucuna) no tiene entrada en USDA.
+T41,T,Frejol vacapaleta,no,,,,,Variedad local no identificada; no se puede confirmar especie ni variedad equivalente.
+T42,T,Frejol white kidney,no,,,,,"dudoso: White kidney (P. vulgaris blanco); USDA ""white"" genérico, no específicamente kidney."
+T43,T,"Garbanzo, cocido",sí,173757,"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt",sugars_g;sat_fat_g,,Garbanzo cocido = chickpeas hervidos sin sal; macros coinciden; kcal TPCA menor por excluir la fibra.
+T44,T,Garbanzo,sí,173756,"Chickpeas (garbanzo beans, bengal gram), mature seeds, raw",sugars_g;sat_fat_g,,"Garbanzo seco crudo = chickpeas, raw; macros coinciden; kcal TPCA menor por excluir la fibra."
+T45,T,Guaba fresco,no,,,,,Guaba (Inga feuillei) es especie nativa sin entrada en USDA.
+T46,T,Guaba seco,no,,,,,Guaba (Inga feuillei) es especie nativa sin entrada en USDA.
+T47,T,"Habas frescas, sin cáscara y sin vaina",no,,,,,macros distintos o nada que completar: carb 25.9→11.7; prot 11.3→5.6
+T48,T,Habas secas con cáscara cruda,sí,175205,"Broadbeans (fava beans), mature seeds, raw",sugars_g;sat_fat_g;fiber_g,,"Haba seca entera cruda = Broadbeans, mature seeds, raw; macros coinciden."
+T49,T,Habas secas sin cáscara,no,,,,,dudoso: Haba seca pelada; USDA es grano entero con cáscara; kcal TPCA menor por excluir la fibra.
+T50,T,Habas secas sin cáscara cocida,no,,,,,dudoso: Haba pelada cocida; USDA hervida con cáscara (sin sal); macros parecidos.
+T51,T,"Habas, harina de",no,,,,,USDA no tiene harina de haba.
+T52,T,Lentejas chicas,sí,172420,"Lentils, raw",sugars_g;sat_fat_g,,"Lenteja seca cruda = Lentils, raw; prot, grasa y carb coinciden; kcal TPCA menor por excluir la fibra."
+T53,T,Lentejas chicas cocidas,no,,,,,"dudoso: Lenteja cocida, pero TPCA más aguada (prot 6.4 vs 9.0; kcal 65 vs 116)."
+T54,T,Lentejas grandes,sí,172420,"Lentils, raw",sugars_g;sat_fat_g,,"Lenteja seca cruda = Lentils, raw; prot, grasa y carb coinciden; kcal TPCA menor por excluir la fibra."
+T55,T,Pallar morado,no,,,,,dudoso: Pallar (lima bean) seco crudo; variedad morada no distinguida en USDA.
+T56,T,Pallar seco,sí,174252,"Lima beans, large, mature seeds, raw",sugars_g;sat_fat_g,,"Pallar = lima bean grande, seco crudo; macros coinciden; kcal TPCA menor por excluir la fibra."
+T57,T,Pallar sin cáscara,no,,,,,dudoso: Pallar seco pelado; USDA es grano entero con cáscara.
+T58,T,"Pallar cocido, con cáscara",sí,174253,"Lima beans, large, mature seeds, cooked, boiled, without salt",sugars_g;sat_fat_g,,Pallar cocido con cáscara = lima grande hervido sin sal; macros coinciden.
+T59,T,"Arveja colantao, fresca",sí,170010,"Peas, edible-podded, raw",sugars_g;sat_fat_g,,"Arveja colantao (holantao) = Peas, edible-podded, raw; macros coinciden."
+T60,T,"Arveja, harina de",no,,,,,USDA no tiene harina de arveja.
+T61,T,"Arveja verde partida, sancochada sin sal",no,,,,,dudoso: Arveja partida hervida sin sal; grasa TPCA 1.8 vs 0.39 en USDA.
+T62,T,Caza o parka,no,,,,,Leguminosa no identificada; sin equivalente USDA reconocible.
+T63,T,Frejol bayo sancochado sin sal,no,,,,,"dudoso: Bayo cocido; P. vulgaris sin equivalente USDA; misma variedad que el bayo crudo, por macros."
+T64,T,Frejol castilla sancochado sin sal,no,,,,,dudoso: Castilla (caupí) hervido sin sal; grasa TPCA 1.8 vs 0.53 en USDA.
+T65,T,Frejol chiclayo marrón,no,,,,,dudoso: Chiclayo marrón = caupí; variedad de color no distinguida; grasa 2.1 vs 1.26.
+T66,T,Frejol chiclayo pindayllo,no,,,,,macros distintos o nada que completar: grasa 2.9→1.26
+T67,T,Frejol chiclayo rojo,no,,,,,dudoso: Chiclayo rojo = caupí; variedad de color no distinguida; grasa 2.5 vs 1.26.
+T68,T,Frejol de Iberia,no,,,,,Variedad amazónica no identificada; no se puede confirmar especie.
+T69,T,Frejol negro sancochado sin sal,no,,,,,dudoso: Frejol negro hervido sin sal; grasa TPCA 1.7 vs 0.54 en USDA.
+T70,T,Frejol ñuña,no,,,,,dudoso: Ñuña es P. vulgaris (reventón) sin equivalente USDA; variedad elegida por macros.
+T71,T,Frejol panamito sancochado sin sal,no,,,,,"dudoso: Panamito ≈ navy, hervido sin sal; equivalencia no confirmada; grasa 1.4 vs 0.62."
+T72,T,"Frejol soya, bebida de, (""leche"" de soya UHT)",sí,172446,"Soymilk, original and vanilla, unfortified",sugars_g;sat_fat_g;fiber_g,,"Bebida de soya natural = Soymilk original, unfortified; macros casi idénticos."
+T73,T,"Frejol soya, cocido",sí,174271,"Soybeans, mature cooked, boiled, without salt",sugars_g;sat_fat_g;fiber_g,,Soya cocida = Soybeans hervidos sin sal; macros coinciden.
+T74,T,"Frejol soya, harina integral",sí,174273,"Soy flour, full-fat, raw",sugars_g;sat_fat_g,,"Harina integral de soya = Soy flour, full-fat, raw; macros coinciden."
+T75,T,"Frejol soya, harina integral tostada",sí,174274,"Soy flour, full-fat, roasted",sugars_g;sat_fat_g;fiber_g,,"Harina integral de soya tostada = Soy flour, full-fat, roasted; macros coinciden."
+T76,T,Frejol ucayalino,no,,,,,Variedad amazónica no identificada; no se puede confirmar especie.
+T77,T,"Frejol zarandaja, chileno, cancate o bocón, sancochado sin sal",sí,175211,"Hyacinth beans, mature seeds, cooked, boiled, without salt",sat_fat_g,,Zarandaja (Lablab) hervida sin sal = hyacinth beans hervidos sin sal; macros coinciden.
+T78,T,"Gigante rojo, cáscara del grano",no,,,,,Semilla no identificada (gigante rojo); sin equivalente USDA.
+T79,T,"Gigante rojo, cáscara fresca del grano",no,,,,,Semilla no identificada (gigante rojo); sin equivalente USDA.
+T80,T,"Gigante rojo, pulpa fresca",no,,,,,Semilla no identificada (gigante rojo); sin equivalente USDA.
+T81,T,"Gigante rojo, pulpa seca",no,,,,,Semilla no identificada (gigante rojo); sin equivalente USDA.
+T82,T,Hemico leguminoso,no,,,,,Leguminosa no identificada; sin equivalente USDA.
+T83,T,Pallar del río Manú,no,,,,,dudoso: Pallar silvestre/local (P. lunatus presunto); macros como lima grande cruda.
+T84,T,Poroto de cumbasa,no,,,,,Variedad amazónica no identificada; no se puede confirmar especie.
+T85,T,"Proteínas, (proteína de soya)",no,,,,,dudoso: Proteína de soya (texturizada) ≈ harina de soya desgrasada; presentación no confirmada.
+T86,T,"Arverja verde, partida, seca",no,,,,,macros distintos o nada que completar: grasa 1.6→3.89
+T87,T,Frejol chuyo,no,,,,,Variedad local no identificada; no se puede confirmar especie ni variedad equivalente.
+T88,T,"Tofu o ""queso"" de soya, crudo",no,,,,,"dudoso: Tofu crudo; coagulante y firmeza no indicados; ""hard, nigari"" es el de macros más cercanos."
+Q1,Q,Al 110 maternizada,no,,,,,Fórmula infantil de marca (AL 110); composición propia del fabricante.
+Q2,Q,Cerelac manzana,no,,,,,Cereal infantil de marca (Cerelac); composición propia del fabricante.
+Q3,Q,Cerelac trigo,no,,,,,Cereal infantil de marca (Cerelac); composición propia del fabricante.
+Q4,Q,Eledón maternizada,no,,,,,Fórmula infantil de marca (Eledón); composición propia del fabricante.
+Q5,Q,Nan maternizada,no,,,,,Fórmula infantil de marca (Nan); composición propia del fabricante.
+Q6,Q,Nestúm cereal mixto,no,,,,,Cereal infantil de marca (Nestúm); composición propia del fabricante.
+Q7,Q,Nestúm tres cereales,no,,,,,Cereal infantil de marca (Nestúm); composición propia del fabricante.
+Q8,Q,Pelargón maternizada,no,,,,,Fórmula infantil de marca (Pelargón); composición propia del fabricante.
+Q9,Q,"Alimento instantáneo en polvo, a base de harina de arroz, para niños a partir de 6 meses de edad",no,,,,,Producto comercial; cereal de arroz infantil USDA difiere (grasa 2.19 vs 0.6).
+Q10,Q,"Alimento complementario en polvo, a base de leche descremada, maltodextrina, vitaminas y minerales, para mayores de 2 años de edad",no,,,,,"Producto comercial compuesto. Ojo: fibra TPCA (20.7) ≈ grasa, posible error de columna."
+Q11,Q,"Alimento lácteo en polvo con leche descremada, prebióticos, probióticos, vitaminas y minerales, para mayores de 2 años de edad",no,,,,,"Producto comercial compuesto. Ojo: fibra TPCA (23.7) ≈ grasa, posible error de columna."
+Q12,Q,"Fórmula infantil, en polvo con DHA, prebióticos, vitaminas y minerales, sin sacarosa y fructosa, niños en crecimiento",no,,,,,"Fórmula comercial; USDA solo tiene fórmulas de marca. Ojo: fibra TPCA ≈ grasa, posible error."
+Q13,Q,"Fórmula láctea infantil, líquida con hierro y prebióticos; a partir de los 6 meses de edad",no,,,,,"Fórmula comercial; USDA solo tiene fórmulas de marca. Ojo: fibra TPCA ≈ grasa, posible error."
+Q14,Q,"Fórmula láctea infantil, en polvo con hierro y probióticos, lactantes a partir de los 6 meses de edad",no,,,,,"Fórmula comercial; USDA solo tiene fórmulas de marca. Ojo: fibra TPCA ≈ grasa, posible error."
+Q15,Q,"Fórmula láctea para lactantes, a base de leche; en polvo, de 0 a 6 meses de edad",no,,,,,"Fórmula comercial; USDA solo tiene fórmulas de marca. Ojo: fibra TPCA ≈ grasa, posible error."
+Q16,Q,"Fórmula láctea para lactantes, a base de leche; en polvo, lactantes a partir de 6 meses de edad",no,,,,,"Fórmula comercial; USDA solo tiene fórmulas de marca. Ojo: fibra TPCA ≈ grasa, posible error."
+Q17,Q,"Fórmula láctea para lactantes, en polvo con DHA, ARA, hierro,vitaminas y minerales; de 0 a 12 meses de edad",no,,,,,"Fórmula comercial; USDA solo tiene fórmulas de marca. Ojo: fibra TPCA ≈ grasa, posible error."
+Q18,Q,"Mezcla de cereales instantánea en polvo (harinas de trigo, arroz, maíz, cebada y avena) con leche descremada en polvo, a partir de 6 meses de edad",no,,,,,Mezcla comercial de cereales con leche; sin equivalente genérico USDA.
+L1,L,Achiote seco,no,,,,,USDA no tiene semilla de achiote (annatto); solo un sazonador sin datos.
+L2,L,Algas,no,,,,,Alga no especificada; no se puede elegir especie.
+L3,L,"Azafrán de raíz, cúrcuma o palillo fresco, sin cáscara",no,,,,,"USDA solo tiene cúrcuma molida, no rizoma fresco."
+L4,L,Café grano sin tostar,no,,,,,USDA no tiene café verde en grano.
+L5,L,Cochayuyo fresco,no,,,,,Cochayuyo (Durvillaea antarctica) no está en USDA.
+L6,L,Cocoa,no,,,,,dudoso: Cocoa en polvo sin azúcar; grasa 17.1 entre cocoa normal (13.7) y alta en grasa (23.7).
+L7,L,Cominos,sí,170923,"Spices, cumin seed",sugars_g;sat_fat_g,,"Comino en semilla = Spices, cumin seed; macros idénticos."
+L8,L,Extracto de algarrobo en polvo,no,,,,,Algarrobo peruano (Prosopis) no es carob (Ceratonia) de USDA.
+L9,L,Champiñones u hongos (Callampa),no,,,,,macros distintos o nada que completar: carb 5.6→3.26
+L10,L,Laurel,no,,,,,USDA solo hoja seca de laurel; TPCA con más agua y grasa muy distinta (1.2 vs 8.4).
+L11,L,Pimienta negra,sí,170931,"Spices, pepper, black",sugars_g;sat_fat_g,,"Pimienta negra = Spices, pepper, black; macros coinciden."
+L12,L,Té hojas secas,no,,,,,USDA no tiene hojas de té secas; solo infusiones o té instantáneo.
+L13,L,Yuyo fresco,no,,,,,Yuyo (Chondracanthus) no está en USDA.
+L14,L,"Ají dulce seco, molido (paprika)",no,,,,,dudoso: Ají dulce seco molido = paprika; kcal 362 vs 282 y grasa 17.9 vs 12.9.
+L15,L,"Algarrobina, líquida",no,,,,,Algarrobina (jarabe de Prosopis) sin equivalente en USDA.
+L16,L,"Anís, semilla",sí,171316,"Spices, anise seed",sat_fat_g,,"Anís en semilla = Spices, anise seed; macros idénticos."
+L17,L,Caldo de res,no,,,,,Caldo casero; el stock USDA tiene macros muy distintos (grasa 0.09 vs 2.4).
+L18,L,"Caldo de pollo, o gallina",no,,,,,Caldo casero con 9.8 g de grasa; el stock USDA es muy distinto.
+L19,L,"Clavo de olor, molido",sí,171321,"Spices, cloves, ground",sugars_g;sat_fat_g,,"Clavo de olor molido = Spices, cloves, ground; TPCA usa valores USDA anteriores."
+L20,L,"Canela, molida",no,,,,,macros distintos o nada que completar: grasa 3.2→1.24
+L21,L,Condimentos o especies molidas no especificadas,no,,,,,"dudoso: Nombre genérico, pero los valores TPCA son idénticos a pimienta de Jamaica (allspice)."
+L22,L,Cushuro o nostoc deshidratada (alga),no,,,,,Cushuro (Nostoc) no está en USDA.
+L23,L,Levadura fresca para pan,no,,,,,Levadura prensada USDA con grasa (1.9 vs 0.3) y proteína muy distintas.
+L24,L,Levadura seca,no,,,,,Levadura seca USDA con grasa muy distinta (7.6 vs 1.2).
+L25,L,"Nuez moscada, molida",sí,171326,"Spices, nutmeg, ground",sugars_g;sat_fat_g,,"Nuez moscada molida = Spices, nutmeg, ground; macros idénticos; kcal TPCA menor por excluir la fibra."
+L26,L,Pimienta blanca,sí,170933,"Spices, pepper, white",sat_fat_g,,"Pimienta blanca = Spices, pepper, white; macros idénticos."
+L27,L,"Salsa envasada, inglesa",sí,171610,"Sauce, worcestershire",sugars_g;sat_fat_g,,"Salsa inglesa = Sauce, worcestershire; macros coinciden."
+L28,L,Setas,no,,,,,Setas sin especie indicada; no se puede elegir entre hongos USDA.
+L29,L,"Vainilla, extracto",sí,173471,Vanilla extract,sugars_g;sat_fat_g,,Extracto de vainilla = Vanilla extract; macros idénticos.
+L30,L,"Alimento granulado con malta, leche, cacao y azúcar, en polvo, para bebida",no,,,,,"Bebida en polvo compuesta (malta, leche, cacao); sin equivalente genérico claro."
+L31,L,"Azafrán de raíz, cúrcuma o palillo en polvo",sí,172231,"Spices, turmeric, ground",sugars_g;sat_fat_g;fiber_g,,"Cúrcuma en polvo = Spices, turmeric, ground; macros parecidos."
+L32,L,"Cachanga, frita en aceite",no,,,,,Preparación regional (cachanga) sin equivalente USDA.
+L33,L,"Caldo de ave, tabletas",no,,,,,Cubitos comerciales; los USDA tienen grasa y carbohidratos muy distintos.
+L34,L,"Caldo de carne, tabletas",no,,,,,Cubitos comerciales; los USDA tienen grasa y carbohidratos muy distintos.
+L35,L,"Camote, hojuela frita en aceite vegetal, endulzado, envasado",no,,,,,TPCA endulzado; USDA sweet potato chips sin endulzar: azúcares no comparables.
+L36,L,"Chicharrón (piel de cerdo, frito en aceite vegetal con sal), envasado",sí,167961,"Snacks, pork skins, plain",sugars_g;sat_fat_g,,"Chicharrón de piel de cerdo envasado = Snacks, pork skins, plain; macros coinciden."
+L37,L,"Chocolate con leche y maní, barra, envasado",no,,,,,Barra de chocolate con maní de marca; USDA solo tiene equivalentes de marca.
+L38,L,Chocolate simple con azúcar (para taza),no,,,,,dudoso: Chocolate de mesa con azúcar ≈ chocolate mexicano (lleva canela); kcal TPCA incoherente.
+L39,L,"Churro relleno con crema pastelera, frito en aceite",no,,,,,Churro relleno: preparación compuesta sin equivalente USDA.
+L40,L,"Churro relleno con majarblanco, frito en aceite",no,,,,,Churro relleno: preparación compuesta sin equivalente USDA.
+L41,L,"Haba, frita en aceite vegetal con sal, envasada",no,,,,,USDA no tiene habas fritas envasadas.
+L42,L,"Mayonesa con sal, envasada",no,,,,,Ninguna mayonesa USDA tiene macros parecidos (grasa 33 y carb 24).
+L43,L,"Papa, al hilo frita en aceite vegetal con sal, envasada",sí,168854,"Snacks, potato sticks",sugars_g;sat_fat_g,,"Papa al hilo frita envasada = Snacks, potato sticks; macros coinciden."
+L44,L,"Papa, hojuela frita en aceite vegetal con sal, envasada",sí,169677,"Snacks, potato chips, plain, salted",sugars_g;sat_fat_g,,"Papa en hojuelas frita con sal = Snacks, potato chips, plain, salted; macros coinciden."
+L45,L,"Pizza americana, (listo para consumo)",no,,,,,Pizza (plato compuesto) sin equivalente genérico claro.
+L46,L,"Plátano, hojuela frita en aceite vegetal con sal (chifles), envasado",sí,173142,"Snacks, plantain chips, salted",sugars_g;sat_fat_g,,"Chifles = Snacks, plantain chips, salted; macros coinciden."
+L47,L,"Ravioles relleno con carne, crudo, envasado",no,,,,,USDA no tiene ravioles de carne crudos; solo enlatados en salsa.
+L48,L,Salsa de soya,sí,174278,Soy sauce made from soy (tamari),sugars_g;sat_fat_g,,Salsa de soya; valores TPCA idénticos a tamari USDA.
+L49,L,"Sopa con fideo precocido y sazonador en polvo sabor a pollo, envasado",sí,171615,"Soup, ramen noodle, chicken flavor, dry",sugars_g;sat_fat_g,,"Fideo instantáneo con sazonador de pollo = ramen noodle, chicken flavor, dry; macros coinciden."
+L50,L,Vinagre,no,,,,,Tipo de vinagre no indicado; carbohidratos (6 g) no coinciden con ningún vinagre USDA.
+L51,L,"Yuquita de harina, frita en aceite con sal",no,,,,,Preparación regional (yuquita) sin equivalente USDA.
