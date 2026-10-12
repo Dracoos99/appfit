@@ -10,6 +10,8 @@ Plan y avance de las fases 6 y 7, para continuar en otra sesión. **Se borra al 
 - **USDA**: Claude propone el emparejamiento de `curated/usda_map.csv` y el dueño lo aprueba alimento por alimento.
 - **Recetas propias**: si a un ingrediente le falta un nutriente, la receta lo muestra como "Sin dato". Nunca se subestima, y no hace falta guardar una marca de parcial.
 - **Fase 7**: criterios de aceptación con los parámetros de `03-motor-calculo.md` §10 tal cual: ventana de 28 días (mínimo 21), al menos 80 % de días completos y 2 pesajes por semana, suavizado 0.7/0.3 y cambio semanal de 10 % como máximo. La app propone y la persona acepta o rechaza. El nuevo objetivo conserva el tipo y el ritmo, y respeta los límites de seguridad.
+- **Platos aprobados** para las recetas estándar: ají de gallina, tallarines verdes, tacu tacu, lomo saltado, arroz con pollo, seco de res, causa limeña, papa a la huancaína, ceviche de pescado y lentejas guisadas.
+- **pdfplumber** (MIT) aprobado como dependencia del pipeline para leer el PDF de TAFERA.
 - **Push**: el dueño autorizó el push de la rama de trabajo. El proxy de la nube no deja subir etiquetas (403): se crean aquí y el dueño las sube desde su PC.
 
 ## Plan
@@ -37,4 +39,5 @@ Plan y avance de las fases 6 y 7, para continuar en otra sesión. **Se borra al 
 
 ## Avance
 
-- Fase 6, parte 1: en curso.
+- Fase 6, parte 1: hecha (migración `0004_recipes`, cálculo, pantallas de receta e ingredientes, porciones personales).
+- Red: hasta ahora el entorno sigue rechazando `www.ins.gob.pe`, `repositorio.ins.gob.pe` y `fdc.nal.usda.gov` (403 del proxy). Comprobar con `curl -sS -o /dev/null -w '%{http_code}' https://fdc.nal.usda.gov` antes de la parte 2.
