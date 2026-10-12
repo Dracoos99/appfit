@@ -3,14 +3,16 @@ import '@/i18n';
 import { render, screen } from '@testing-library/react-native';
 import { DefaultTheme, ThemeProvider } from 'expo-router';
 
-import type { CatalogFood } from './catalog-repository';
+import type { SearchItem } from '@/features/diary/search';
+
 import { FoodSearchResults } from './food-search-results';
 
-function catalogFood(overrides: Partial<CatalogFood>): CatalogFood {
+function catalogFood(overrides: Partial<SearchItem>): SearchItem {
   return {
-    key: 'tpca:B1',
-    source: 'tpca',
-    sourceId: 'B1',
+    origin: 'catalog',
+    foodKey: 'tpca:B1',
+    brand: null,
+    quality: 'table',
     name: 'Acelga, hojas de, sin tallo',
     groupCode: 'B',
     basis: '100g',
@@ -19,7 +21,7 @@ function catalogFood(overrides: Partial<CatalogFood>): CatalogFood {
   };
 }
 
-async function renderResults(foods: CatalogFood[]) {
+async function renderResults(foods: SearchItem[]) {
   await render(
     <ThemeProvider value={DefaultTheme}>
       <FoodSearchResults foods={foods} />
@@ -30,9 +32,9 @@ async function renderResults(foods: CatalogFood[]) {
 describe('FoodSearchResults', () => {
   it('shows each food with its group, its kcal and the plural count', async () => {
     await renderResults([
-      catalogFood({ key: 'tpca:B11', name: 'Ají dulce', energyKcal: 17 }),
+      catalogFood({ foodKey: 'tpca:B11', name: 'Ají dulce', energyKcal: 17 }),
       catalogFood({
-        key: 'tpca:SS155',
+        foodKey: 'tpca:SS155',
         name: 'Lomo saltado con arroz',
         groupCode: 'SS',
         energyKcal: 161,

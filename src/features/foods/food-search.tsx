@@ -5,13 +5,15 @@ import { StyleSheet, Text, TextInput, View } from 'react-native';
 
 import { useCatalogDb } from '@/db/bundled-databases-provider';
 
-import { type CatalogFood, searchCatalog } from './catalog-repository';
+import type { SearchItem } from '@/features/diary/search';
+
+import { searchCatalog } from './catalog-repository';
 import { FoodSearchResults } from './food-search-results';
 import { toFtsQuery } from './fts-query';
 
 type SearchState =
   | { status: 'idle' }
-  | { status: 'done'; foods: CatalogFood[] }
+  | { status: 'done'; foods: SearchItem[] }
   | { status: 'error'; message: string };
 
 export function FoodSearch() {

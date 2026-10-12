@@ -1,0 +1,55 @@
+import type { FoodSnapshot } from '@/features/diary/entry-from-food';
+import { NUTRIENT_KEYS, type NutritionValues } from '@/features/diary/nutrition';
+
+/** A serving of catalog.db (food_servings): label and weight in grams. */
+export type Serving = { label: string; grams: number; isDefault: boolean };
+
+/** Everything the food detail shows, from catalog.db, off.db or the own foods. */
+export type FoodDetail = FoodSnapshot & {
+  /** Where the values come from, for the confidence label. */
+  source: 'tpca' | 'curated' | 'off' | 'custom';
+  kind: 'generic' | 'dish' | 'branded' | null;
+  /** Energy range of a group S dish across strata. */
+  energyKcalMin: number | null;
+  energyKcalMax: number | null;
+  /** catalog.db provenance: footnote origin of the TPCA, strata used. */
+  provenance: { tpca_note?: string; origin?: string; strata?: string[] } | null;
+  servings: Serving[];
+};
+
+type NutritionRow = {
+  energy_kcal: number | null;
+  protein_g: number | null;
+  fat_g: number | null;
+  carbs_total_g: number | null;
+  carbs_avail_g: number | null;
+  fiber_g: number | null;
+  sugars_g: number | null;
+  sat_fat_g: number | null;
+  sodium_mg: number | null;
+};
+
+const COLUMN: Record<keyof NutritionValues, keyof NutritionRow> = {
+  energyKcal: 'energy_kcal',
+  proteinG: 'protein_g',
+  fatG: 'fat_g',
+  carbsTotalG: 'carbs_total_g',
+  carbsAvailG: 'carbs_avail_g',
+  fiberG: 'fiber_g',
+  sugarsG: 'sugars_g',
+  satFatG: 'sat_fat_g',
+  sodiumMg: 'sodium_mg',
+};
+
+/** The nine nutritional columns shared by foods, products and own foods. */
+export const NUTRITION_SQL = Object.values(COLUMN).join(', ');
+
+export function valuesFromRow(row: NutritionRow): NutritionValues {
+  const values = {} as NutritionValues;
+  for (const key of NUTRIENT_KEYS) {
+    values[key] = row[COLUMN[key]];
+  }
+  return values;
+}
+
+export type { NutritionRow };

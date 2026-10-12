@@ -101,7 +101,7 @@ CREATE TABLE meta (key TEXT PRIMARY KEY, value TEXT NOT NULL);
 
 # Same query as src/features/foods/catalog-repository.ts.
 SEARCH_SQL = """
-SELECT f.source, f.source_id, f.name, f.group_code, f.basis, f.energy_kcal
+SELECT f.source, f.source_id, f.name, f.brand, f.group_code, f.quality, f.basis, f.energy_kcal
 FROM foods_fts
 JOIN foods f ON f.id = foods_fts.rowid
 WHERE foods_fts MATCH ?

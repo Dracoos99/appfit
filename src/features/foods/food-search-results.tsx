@@ -4,11 +4,12 @@ import { FlatList, StyleSheet, Text, View } from 'react-native';
 
 import { formatKcal } from '@/i18n/format';
 
-import type { CatalogFood } from './catalog-repository';
+import type { SearchItem } from '@/features/diary/search';
+
 import { isFoodGroupCode } from './food-groups';
 
 type Props = {
-  foods: CatalogFood[];
+  foods: SearchItem[];
 };
 
 // No visual design yet (docs/05-estilos.md): navigation theme colors keep the text
@@ -17,7 +18,7 @@ export function FoodSearchResults({ foods }: Props) {
   const { t } = useTranslation();
   const { colors } = useTheme();
 
-  function describe(food: CatalogFood): string {
+  function describe(food: SearchItem): string {
     const group = isFoodGroupCode(food.groupCode) ? t(`foodGroups.${food.groupCode}`) : null;
     // A missing value is "sin dato", never 0 (CLAUDE.md, domain rules).
     const energy =
@@ -38,7 +39,7 @@ export function FoodSearchResults({ foods }: Props) {
   return (
     <FlatList
       data={foods}
-      keyExtractor={(food) => food.key}
+      keyExtractor={(food) => `${food.origin}|${food.foodKey}`}
       keyboardShouldPersistTaps="handled"
       ListHeaderComponent={
         <Text style={[styles.message, { color: colors.text }]}>
