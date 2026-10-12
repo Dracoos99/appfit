@@ -9,6 +9,8 @@ export type FoodDetail = FoodSnapshot & {
   /** Where the values come from, for the confidence label. */
   source: 'tpca' | 'curated' | 'off' | 'custom';
   kind: 'generic' | 'dish' | 'branded' | null;
+  /** Sold to be prepared (powder, concentrate): its octagons would apply once prepared. */
+  needsPreparation: boolean;
   /** Energy range of a group S dish across strata. */
   energyKcalMin: number | null;
   energyKcalMax: number | null;

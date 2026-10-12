@@ -14,16 +14,16 @@ def make_source(path):
           SELECT * FROM (VALUES
             ('7750000000001',
              [{{'lang': 'es', 'text': 'Galleta'}}],
-             'es', 'Marca X', ['en:peru'],
+             'es', 'Marca X', ['en:peru'], ['en:snacks', 'en:biscuits'],
              [{{'name': 'energy-kcal', '100g': 440.0::FLOAT}}, {{'name': 'proteins', '100g': 9.0::FLOAT}},
               {{'name': 'sodium', '100g': 0.4::FLOAT}}, {{'name': 'salt', '100g': 1.0::FLOAT}}],
              '100g', 'g', 0.5::FLOAT, 1760140800::BIGINT),
             ('3017620422003',
              [{{'lang': 'fr', 'text': 'Pâte à tartiner'}}],
-             'fr', 'Marca Y', ['en:france'],
+             'fr', 'Marca Y', ['en:france'], ['en:spreads'],
              [{{'name': 'energy-kcal', '100g': 539.0::FLOAT}}],
              '100g', 'g', 0.9::FLOAT, 1760140800::BIGINT)
-          ) AS t(code, product_name, lang, brands, countries_tags, nutriments,
+          ) AS t(code, product_name, lang, brands, countries_tags, categories_tags, nutriments,
                  nutrition_data_per, product_quantity_unit, completeness, last_modified_t)
         ) TO '{path.as_posix()}' (FORMAT parquet)
         """
@@ -49,3 +49,4 @@ def test_extracts_only_peruvian_products_with_flat_nutrients(tmp_path):
     assert row["completeness"] == 0.5
     assert row["fat_100g"] is None  # not reported
     assert row["last_modified_t"] == 1760140800
+    assert row["categories_tags"] == ["en:snacks", "en:biscuits"]

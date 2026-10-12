@@ -71,7 +71,13 @@ Solo existe en PDF. Su extracción se hace en la fase 6. Hasta entonces, los pes
   - `energy_kcal` solo desde `energy-kcal`; los productos que solo traen kJ quedan sin kcal.
   - `sodium_mg` solo desde `sodium` (cambio de g a mg), nunca desde la sal.
   - Open Food Facts guarda un solo valor de carbohidratos, el de la etiqueta. Va a `carbs_total_g`, porque las etiquetas peruanas siguen el formato estadounidense ("Carbohidratos totales"); en productos con etiqueta europea es en realidad el disponible. `carbs_avail_g` queda vacío en `off.db`.
-  - No hay un indicador fiable de líquidos. `basis='100ml'` si `nutrition_data_per='100ml'` o `product_quantity_unit='ml'`; si no, `'100g'`. Se revisa en la fase 4, cuando los octógonos dependan de esto.
+  - Líquido o sólido (revisado en la fase 4, decisión F4-1). Para los líquidos, los valores "100g" de Open Food Facts son por 100 ml, así que la regla solo decide cómo se lee cada producto y no supone ninguna densidad. En orden:
+    1. `basis='100ml'` si `nutrition_data_per='100ml'` o `product_quantity_unit='ml'`.
+    2. `'100g'` si `product_quantity_unit='g'`: la guía INACAL GP 110:2022 (4.1.2) clasifica por la unidad del contenido neto declarado, así que un yogur bebible vendido en gramos es sólido.
+    3. Sin unidad, `'100ml'` si `categories_tags` incluye `en:beverages`. Solo el 35 % de los productos trae categorías.
+    4. Si no, `'100g'`.
+  - `needs_preparation=1` si alguna categoría indica un producto para preparar (`en:beverage-preparations`, `en:instant-beverages`, `en:dehydrated-beverages`, `en:dried-products-to-be-rehydrated`, `en:syrups`, `en:instant-coffees`, `en:cocoa-and-chocolate-powders`). Conserva la base de lo que se vende. La guía GP 110 (4.1.4) evalúa estos productos ya preparados, así que la app no les calcula octógonos.
+  - Con el extracto del 11 de octubre de 2026: 177 productos por 100 ml (antes 129) y 46 para preparar. Las categorías tienen errores (hay un café instantáneo marcado solo como bebida); el reporte da los conteos en cada generación.
   - Nombre: la entrada en español, si no la del idioma principal, si no la primera no vacía. Un producto sin nombre se conserva para la búsqueda por código.
 - **API para productos que no estén en el catálogo**: `GET /api/v3/product/{código}.json`. El límite es de 15 consultas por minuto por IP para lectura de productos y exige un `User-Agent` propio con el formato `NombreApp/Versión (correo)`. La búsqueda por texto no debe usarse para autocompletar.
 - **Licencia y lo que exige**:
@@ -88,7 +94,7 @@ Solo existe en PDF. Su extracción se hace en la fase 6. Hasta entonces, los pes
 
 ### Octógonos
 
-La app puede calcular las advertencias de la Ley 30021 cuando el producto tiene los datos necesarios. Parámetros vigentes de la segunda fase (desde septiembre de 2021), con el criterio "mayor o igual a":
+La app puede calcular las advertencias de la Ley 30021 cuando el producto tiene los datos necesarios. Parámetros vigentes de la segunda fase (desde el 17 de septiembre de 2021), con el criterio "mayor o igual a". Verificados el 11 de octubre de 2026 contra el Art. 4 del DS 017-2017-SA y la guía INACAL GP 110:2022:
 
 | Nutriente | Sólidos (por 100 g) | Bebidas (por 100 ml) |
 |---|---|---|
@@ -96,10 +102,12 @@ La app puede calcular las advertencias de la Ley 30021 cuando el producto tiene 
 | Azúcar total | 10 g | 5 g |
 | Grasas saturadas | 4 g | 3 g |
 
-- Un producto se trata como bebida cuando su campo `basis` es `100ml`, y como sólido cuando es `100g`.
+- Un producto se trata como bebida cuando su campo `basis` es `100ml`, y como sólido cuando es `100g`. El azúcar que se compara es el total, con los azúcares naturales incluidos (definición del reglamento modificada por el DS 012-2018-SA).
+- Un producto con `needs_preparation` no se evalúa: la guía GP 110 (4.1.4) usa el producto ya preparado, y la etiqueta da los valores del polvo o del concentrado.
 - El octógono de grasas trans no se calcula en la primera versión, porque la norma remite a otra regulación y ninguna de las fuentes trae ese dato de forma confiable.
 - Como las TPCA no traen azúcares ni grasa saturada, los octógonos solo se calculan para productos con datos de etiqueta.
-- Hubo un proyecto de 2022 para cambiar los parámetros a valores por 100 kcal y no se pudo confirmar si se adoptó, así que conviene revisar El Peruano antes de fijar los umbrales en el código.
+- El proyecto de 2022 que pasaba los parámetros a valores por 100 kcal (RM 526-2022/MINSA, publicada para comentarios el 19 de julio de 2022) no se aprobó. Las modificaciones posteriores del Manual (por ejemplo, el DS 017-2023-SA) solo tratan de los adhesivos. Cualquier cambio de parámetros debe anunciarse con 12 meses de anticipación (Art. 4).
+- Leyenda oficial: "ALTO EN SODIO", "ALTO EN AZÚCAR" o "ALTO EN GRASAS SATURADAS" dentro del octógono negro y "EVITAR SU CONSUMO EXCESIVO" debajo. La app dibuja los suyos con la nota de que los calculó ella.
 
 ## 5. USDA FoodData Central
 
@@ -180,7 +188,7 @@ Reglas:
 
 ### `off.db` (solo lectura, generado por el pipeline)
 
-Una tabla `products` con las mismas columnas nutricionales que `foods`, `barcode` como clave primaria, más `name`, `brand`, `basis`, `completeness` y `last_modified` (UTC, ISO 8601). Tiene su propio índice FTS5 (`products_fts`, sobre nombre y marca) y su tabla `meta` con `off_version`, la fecha del dato más reciente (`off_snapshot`), la atribución de la ODbL y la nota sobre los carbohidratos.
+Una tabla `products` con las mismas columnas nutricionales que `foods`, `barcode` como clave primaria, más `name`, `brand`, `basis`, `needs_preparation` (desde `schema_version` 2, fase 4), `completeness` y `last_modified` (UTC, ISO 8601). Tiene su propio índice FTS5 (`products_fts`, sobre nombre y marca) y su tabla `meta` con `off_version`, la fecha del dato más reciente (`off_snapshot`), la atribución de la ODbL y la nota sobre los carbohidratos.
 
 ### `user.db` (lectura y escritura, con migraciones)
 
@@ -291,9 +299,10 @@ Resuelto en la fase 1 (11 de octubre de 2026):
 - Las 1 103 filas de la web corresponden a los 567 códigos del PDF.
 - Completitud de Open Food Facts: ver la sección 4.
 
+Resuelto en la fase 4: el proyecto de 2022 que cambiaba los parámetros de los octógonos no se adoptó (sección 4, "Octógonos").
+
 Sigue pendiente:
 
-- Si el proyecto de 2022 que cambiaba los parámetros de los octógonos fue adoptado.
 - Ubicación actual de la "Tabla de Composición de Alimentos Industrializados" de 2002, cuyo enlace oficial está roto.
 - Términos de reutilización de datos de la web de las TPCA: la web no tiene términos de uso ni cláusula de reutilización. El PDF autoriza la reproducción citando la fuente.
 
@@ -317,6 +326,10 @@ Sigue pendiente:
 - [Estudio sobre declaración nutricional en productos de Lima (Rev Peru Med Exp Salud Publica, 2023)](https://scielosp.org/article/rpmesp/2023.v40n2/141-149/en)
 - [DS 017-2017-SA, reglamento de la Ley 30021 (parámetros técnicos)](https://faolex.fao.org/docs/pdf/per171696.pdf)
 - [Manual de Advertencias Publicitarias, DS 012-2018-SA](https://busquedas.elperuano.pe/normaslegales/aprueban-manual-de-advertencias-publicitarias-en-el-marco-de-decreto-supremo-n-012-2018-sa-1660606-1/)
+- [DS 017-2017-SA, texto con la tabla del Art. 4](https://www.fger.org/wp-content/uploads/2025/07/2_decreto_supre_017_de_alimentacion.pdf)
+- [Guía INACAL GP 110:2022 (clasificación de bebidas y sólidos, 4.1)](https://alertas-v3.directoriolegislativo.org/wp-content/uploads/2022/12/Gu%C3%ADa-peruana-110.pdf)
+- [RM 526-2022/MINSA, proyecto de parámetros por 100 kcal](https://busquedas.elperuano.pe/dispositivo/NL/2087682-1)
+- [DS 017-2023-SA, modificación del Manual (adhesivos)](https://busquedas.elperuano.pe/normaslegales/decreto-supremo-que-modifica-el-manual-de-advertencias-publi-decreto-supremo-n-017-2023-sa-2191835-1/)
 - [FatSecret Platform: ediciones de la API](https://platform.fatsecret.com/api-editions)
 - [Edamam Food Database API](https://developer.edamam.com/food-database-api)
 - [FAO/INFOODS: tablas de América Latina](https://www.fao.org/infoods/infoods/tables-and-databases/latin-america/en/)

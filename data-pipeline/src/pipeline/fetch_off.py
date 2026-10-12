@@ -68,6 +68,7 @@ def extract_peru(con: duckdb.DuckDBPyConnection, source: str, dest: Path) -> Non
         f"""
         COPY (
           SELECT code, product_name, lang, brands, nutrition_data_per, product_quantity_unit,
+                 categories_tags,
                  CAST(CAST(completeness AS VARCHAR) AS DOUBLE) AS completeness,
                  last_modified_t,
                  {nutrients}

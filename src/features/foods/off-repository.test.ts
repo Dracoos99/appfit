@@ -31,6 +31,14 @@ describe('off.db repository (bundled file)', () => {
     expect(product?.values.energyKcal).toBe(sample.energy_kcal);
   });
 
+  it('reads whether a product is a beverage and whether it is sold to be prepared', async () => {
+    // A soda known only by its category, now per 100 ml (docs/02 §4).
+    expect((await getProduct(db, '7750236000246'))?.basis).toBe('100ml');
+    // Instant noodles: their warnings would apply to the prepared dish.
+    expect((await getProduct(db, '0041789002984'))?.needsPreparation).toBe(true);
+    expect((await getProduct(db, sample.barcode))?.needsPreparation).toBe(false);
+  });
+
   it('returns null for an unknown barcode', async () => {
     expect(await getProduct(db, '0000000000000')).toBeNull();
   });

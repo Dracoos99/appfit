@@ -42,10 +42,13 @@ export async function getProduct(db: SQLiteDatabase, barcode: string): Promise<F
       name: string | null;
       brand: string | null;
       basis: '100g' | '100ml';
+      needs_preparation: number;
     }
-  >(`SELECT barcode, name, brand, basis, ${NUTRITION_SQL} FROM products WHERE barcode = ?`, [
-    barcode,
-  ]);
+  >(
+    `SELECT barcode, name, brand, basis, needs_preparation, ${NUTRITION_SQL}
+     FROM products WHERE barcode = ?`,
+    [barcode],
+  );
   if (row === null) {
     return null;
   }
@@ -60,6 +63,7 @@ export async function getProduct(db: SQLiteDatabase, barcode: string): Promise<F
     quality: 'label',
     basis: row.basis,
     values: valuesFromRow(row),
+    needsPreparation: row.needs_preparation === 1,
     energyKcalMin: null,
     energyKcalMax: null,
     provenance: null,

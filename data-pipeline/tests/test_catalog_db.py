@@ -160,12 +160,15 @@ def test_writes_off_products_with_search_and_meta(tmp_path):
     version = write_off(
         path,
         [product("7750000000001", "Galleta de soda", "Field", energy_kcal=440.0),
-         product("7750000000002", None, None)],
+         product("7750000000002", None, None, needs_preparation=True)],
     )  # fmt: skip
 
-    assert rows(path, "SELECT barcode, name, brand, energy_kcal FROM products ORDER BY barcode") == [
-        ("7750000000001", "Galleta de soda", "Field", 440.0),
-        ("7750000000002", None, None, None),
+    assert rows(
+        path,
+        "SELECT barcode, name, brand, energy_kcal, needs_preparation FROM products ORDER BY barcode",
+    ) == [
+        ("7750000000001", "Galleta de soda", "Field", 440.0, 0),
+        ("7750000000002", None, None, None, 1),
     ]
     found = rows(
         path,
@@ -177,4 +180,5 @@ def test_writes_off_products_with_search_and_meta(tmp_path):
     meta = dict(rows(path, "SELECT key, value FROM meta"))
     assert meta["off_version"] == version
     assert meta["off_snapshot"] == "2025-10-11T00:00:00Z"
+    assert meta["schema_version"] == "2"
     assert "Open Database License" in meta["attribution"]

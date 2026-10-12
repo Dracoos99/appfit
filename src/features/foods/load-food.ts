@@ -31,6 +31,7 @@ export function customFoodDetail(food: CustomFood): FoodDetail {
     quality: null,
     basis: food.basis,
     values: customValues(food),
+    needsPreparation: false,
     energyKcalMin: null,
     energyKcalMax: null,
     provenance: null,

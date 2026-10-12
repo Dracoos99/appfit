@@ -175,6 +175,10 @@ def render(data: QualityInput) -> str:
         off_rows.append([column, present, _pct(present, len(products))])
     unnamed = sum(p.name is None for p in products)
     off_rows.append(["con nombre", len(products) - unnamed, _pct(len(products) - unnamed, len(products))])
+    liquids = sum(p.basis == "100ml" for p in products)
+    off_rows.append(["por 100 ml (bebidas)", liquids, _pct(liquids, len(products))])
+    to_prepare = sum(p.needs_preparation for p in products)
+    off_rows.append(["para preparar (sin octógonos)", to_prepare, _pct(to_prepare, len(products))])
     lines += _table(["Dato presente", "Productos", "%"], off_rows)
     lines += ["", f"Excluidos ({len(data.off.excluded)}):", ""]
     lines += _table(

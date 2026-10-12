@@ -32,6 +32,32 @@ _GRAM_LIMITED = ("protein_g", "fat_g", "carbs_total_g", "fiber_g", "sugars_g", "
 # about 9.4 kcal/g and some oil labels declare 929. Above 950 it is an entry error.
 _MAX_KCAL = 950
 
+# Categories of Open Food Facts (categories_tags carries every ancestor).
+_BEVERAGE = "en:beverages"
+_TO_PREPARE = frozenset({
+    "en:beverage-preparations",
+    "en:instant-beverages",
+    "en:dehydrated-beverages",
+    "en:dried-products-to-be-rehydrated",
+    "en:syrups",
+    "en:instant-coffees",
+    "en:cocoa-and-chocolate-powders",
+})  # fmt: skip
+
+
+def _basis(row, needs_preparation: bool) -> str:
+    """Liquid or solid, by the declared net content first (INACAL GP 110:2022, 4.1.2).
+
+    Without a unit, a beverage category marks a liquid; for liquids the "100g" values
+    of Open Food Facts are per 100 ml. A product to prepare keeps the basis of what is
+    sold. No density is assumed anywhere.
+    """
+    if row["nutrition_data_per"] == "100ml" or row["product_quantity_unit"] == "ml":
+        return "100ml"
+    if row["product_quantity_unit"] == "g" or needs_preparation:
+        return "100g"
+    return "100ml" if _BEVERAGE in (row.get("categories_tags") or []) else "100g"
+
 
 @dataclass(frozen=True)
 class Excluded:
@@ -91,13 +117,14 @@ def normalize_products(rows: list[dict]) -> NormalizedProducts:
 
         if code in products:
             raise ValueError(f"Duplicate barcode {code} in the Open Food Facts extract")
-        liquid = row["nutrition_data_per"] == "100ml" or row["product_quantity_unit"] == "ml"
+        needs_preparation = bool(_TO_PREPARE.intersection(row.get("categories_tags") or []))
         modified = row["last_modified_t"]
         products[code] = Product(
             barcode=code,
             name=name,
             brand=(row["brands"] or "").strip() or None,
-            basis="100ml" if liquid else "100g",
+            basis=_basis(row, needs_preparation),
+            needs_preparation=needs_preparation,
             completeness=row["completeness"],
             last_modified=None
             if modified is None

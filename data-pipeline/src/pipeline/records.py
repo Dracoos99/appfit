@@ -55,6 +55,9 @@ class Product:
     basis: str  # '100g' | '100ml'
     completeness: float | None
     last_modified: str | None  # ISO 8601, UTC
+    # Sold to be prepared (powder, concentrate, dried): its warnings would apply to the
+    # prepared product (INACAL GP 110:2022, 4.1.4), so the app does not compute them.
+    needs_preparation: bool = False
     energy_kcal: float | None = None
     protein_g: float | None = None
     fat_g: float | None = None

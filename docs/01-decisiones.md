@@ -41,11 +41,11 @@ Alternativas y cuándo convendrían:
 | Estado de interfaz | `zustand` | Los datos se leen de SQLite con consultas reactivas. `useLiveQuery` de Drizzle exige abrir la base con `enableChangeListener` y solo observa la tabla principal de la consulta |
 | Formularios | `react-hook-form` 7 + `zod` 4 + `@hookform/resolvers` 5 | Validación de perfil y de alimentos propios |
 | Estilos | `StyleSheet` de React Native con tokens tipados | Decisión A2. Sin librerías de estilos. Ver `05-estilos.md` |
-| Gráficos | `victory-native` 42.x (Skia 2) | Quedarse en la 42 mientras se use el SDK 57: la siguiente versión pasa a Skia 3. Alternativa más simple: `react-native-gifted-charts` |
+| Gráficos | SVG propio con `react-native-svg` (F5-1) | Como pide la guía (Chart: "SVG, sin librería"). Se descartó `victory-native`, que arrastra Skia |
 | Diseño | Estilo de la guía "Instrumento Sereno", con tema claro y oscuro | Ver `05-estilos.md` |
 | Íconos | Propios, como componentes TypeScript dibujados con `react-native-svg` | Viene en el SDK 57 (15.15.4) y no necesita otra herramienta. Instalado en la fase 2 (F2-3) |
 | Escáner | `expo-camera` (`CameraView`) | Lee EAN-13, EAN-8, UPC-A y UPC-E con ML Kit, sin conexión |
-| Recordatorios | `expo-notifications` | Notificaciones locales programadas. Sin alarma exacta pueden llegar hasta una hora tarde: se decide en la fase 5 |
+| Recordatorios | `expo-notifications` y `@react-native-community/datetimepicker` para elegir la hora | Notificaciones locales diarias e inexactas (F5-2) |
 | Respaldo | `expo-file-system`, `expo-sharing` y `expo-document-picker` | Respaldo en JSON, restauración y exportación a CSV. La API nueva de `expo-file-system` (`File`, `Directory`) incluye `File.pickFileAsync`, que podría reemplazar a `expo-document-picker` |
 | Fechas | `Intl.DateTimeFormat` con `es-PE` y aritmética propia sobre la fecha local (F3-9) | `date-fns` 4 queda como opción si hace falta más; no está instalado |
 | Textos | `i18next` + `react-i18next` | Español de Perú como único idioma al inicio. Hermes no trae `Intl.PluralRules`: se resolvió en la fase 0 con el polyfill `intl-pluralrules`, que `src/i18n/index.ts` importa antes que i18next. Los textos están en `src/i18n/es-PE.json` con las claves tipadas, así que `tsc` rechaza una clave que no exista. Los plurales llevan `_one`, `_many` y `_other`. Limitación conocida de `intl-pluralrules` 2.0.1: aplica la regla sobre el número ya formateado con separador de miles, así que en el teléfono los millones exactos usan `_other` ("1,000,000 resultados") y no `_many`, que sí usa Jest con las reglas de Node |
@@ -202,6 +202,20 @@ Tomadas el 11 de octubre de 2026. Las cuatro primeras las aprobó el dueño al p
 | F3-12 | Deshacer | Agregar, quitar y copiar se hacen al instante y ofrecen "Deshacer" durante 6 segundos, con una barra montada una sola vez en el layout raíz (store de Zustand) | Regla de la guía: lo que se puede deshacer no pide confirmación. El borrado lógico lo hace sencillo |
 | F3-13 | Copiar | "Copiar de otro día" copia una comida a la misma comida del día elegido, desde los últimos 14 días que la tengan. Con el día vacío, Hoy ofrece copiar el día anterior completo | Es el uso común: repetir el desayuno o el almuerzo de un día parecido |
 | F3-14 | Porciones en el detalle | La cantidad empieza en la última usada de ese alimento, si no en su porción por defecto, si no en 100. Atajos de 50, 100, 150 y 200, y las porciones del alimento cuando existan | `food_servings` está vacía hasta que `curated/servings.csv` tenga filas o se extraiga TAFERA (fase 6) |
+
+## Decisiones de las fases 4 y 5 (al planificarlas)
+
+Tomadas con el dueño el 11 de octubre de 2026. El dueño pidió hacer las dos fases seguidas y dejar las pruebas en el teléfono de las fases 3, 4 y 5 para el final.
+
+| # | Decisión | Resultado | Motivo o consecuencia |
+|---|---|---|---|
+| F4-1 | Bebidas de Open Food Facts | Se identifican por la unidad declarada y, sin unidad, por la categoría `en:beverages`. Los productos para preparar llevan `needs_preparation` y no tienen octógonos. Detalle en `02-datos-alimentos.md` §4 | La regla anterior dejaba unas 50 bebidas como sólidos, con los umbrales de los sólidos. Para los líquidos, los valores de Open Food Facts ya son por 100 ml: no se supone ninguna densidad |
+| F4-2 | User-Agent de la app | `AppFit/<versión> (jose.montoya.delpozo@gmail.com)`, en una sola constante | Formato que exige Open Food Facts. El dueño aceptó que el correo quede dentro del APK |
+| F4-3 | API de Open Food Facts | `/api/v3/product/{código}.json` con `fields`, 8 s de espera, límite propio de 15 consultas por minuto y caché en `off_cache`, que guarda también los "no encontrado" durante 7 días | La v3.5 cambia `nutriments` por un formato en desarrollo. Pasarse del límite da 503 y puede bloquear la IP. Sin conexión, el escáner sigue con los datos locales |
+| F4-4 | Escáner | `expo-camera` con `recordAudioAndroid: false` | El plugin agrega el permiso de micrófono por defecto, y la app no graba audio |
+| F5-1 | Gráficos | SVG propio con `react-native-svg` | Ya está instalado y es lo que pide la guía. Solo hacen falta una línea (peso) y barras (kcal) |
+| F5-2 | Recordatorios | Inexactos, sin el permiso `SCHEDULE_EXACT_ALARM` | Android puede dispararlos hasta una hora después de la hora elegida, nunca antes. La alarma exacta exige que la persona la active a mano en los ajustes del sistema, y la app no podría comprobarlo sin código nativo propio. `expo-notifications` los reprograma después de un reinicio |
+| F5-3 | Hora de los recordatorios | Selector nativo `@react-native-community/datetimepicker` | Es el reloj de Android de siempre. Entra en la misma development build que los demás paquetes nativos |
 
 ## Fuentes
 

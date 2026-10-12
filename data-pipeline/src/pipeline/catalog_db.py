@@ -17,6 +17,8 @@ from pipeline.parse_tpca import NUTRIENT_UNITS
 from pipeline.records import NUTRITION_COLUMNS, Food, Product
 
 SCHEMA_VERSION = "1"
+# off.db 2 (phase 4): needs_preparation.
+OFF_SCHEMA_VERSION = "2"
 TOKENIZE = "unicode61 remove_diacritics 2"  # "aji" finds "ají"; "ñ" folds to "n"
 
 CATALOG_SCHEMA = f"""
@@ -82,6 +84,7 @@ CREATE TABLE products (
   name TEXT,
   brand TEXT,
   basis TEXT NOT NULL,
+  needs_preparation INTEGER NOT NULL DEFAULT 0,
   energy_kcal REAL,
   protein_g REAL,
   fat_g REAL,
@@ -213,8 +216,8 @@ def write_catalog(
 
 
 def write_off(path: Path, products: list[Product]) -> str:
-    version = _version({"schema": SCHEMA_VERSION, "products": [asdict(p) for p in products]})
-    columns = ["barcode", "name", "brand", "basis", *NUTRITION_COLUMNS]
+    version = _version({"schema": OFF_SCHEMA_VERSION, "products": [asdict(p) for p in products]})
+    columns = ["barcode", "name", "brand", "basis", "needs_preparation", *NUTRITION_COLUMNS]
     columns += ["completeness", "last_modified"]
     insert = (
         f"INSERT INTO products (rowid, {', '.join(columns)}) "
@@ -233,7 +236,7 @@ def write_off(path: Path, products: list[Product]) -> str:
             )
         meta = {
             "off_version": version,
-            "schema_version": SCHEMA_VERSION,
+            "schema_version": OFF_SCHEMA_VERSION,
             "off_snapshot": max(snapshots) if snapshots else "",
             "attribution": OFF_ATTRIBUTION,
             "license": "ODbL 1.0",

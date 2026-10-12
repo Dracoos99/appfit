@@ -13,6 +13,7 @@ def off_row(**overrides):
         "brands": "Marca X",
         "nutrition_data_per": "100g",
         "product_quantity_unit": "g",
+        "categories_tags": None,
         "completeness": 0.5,
         "last_modified_t": 1760140800,  # 2025-10-11T00:00:00Z
         "energy_kcal_100g": 440.0,
@@ -81,13 +82,44 @@ def test_name_prefers_spanish_then_main_then_any(names, lang, expected):
 
 
 @pytest.mark.parametrize(
-    ("per", "unit", "expected"),
-    [("100g", "g", "100g"), ("100ml", None, "100ml"), ("serving", "ml", "100ml"), (None, None, "100g")],
+    ("per", "unit", "categories", "expected"),
+    [
+        ("100g", "g", None, "100g"),
+        ("100ml", None, None, "100ml"),
+        ("serving", "ml", None, "100ml"),
+        (None, None, None, "100g"),
+        # Without a declared unit, a beverage category says it is a liquid; for liquids
+        # Open Food Facts' "100g" values are per 100 ml.
+        (None, None, ["en:beverages", "en:sodas"], "100ml"),
+        ("100g", None, ["en:beverages"], "100ml"),
+        # A net content declared in grams is a solid (INACAL GP 110:2022, 4.1.2).
+        (None, "g", ["en:beverages", "en:drinkable-yogurts"], "100g"),
+        # A product to prepare keeps the basis of what is sold.
+        (None, None, ["en:beverages", "en:instant-beverages"], "100g"),
+    ],
 )
-def test_basis(per, unit, expected):
-    [product] = normalize_products([off_row(nutrition_data_per=per, product_quantity_unit=unit)]).products
+def test_basis(per, unit, categories, expected):
+    row = off_row(nutrition_data_per=per, product_quantity_unit=unit, categories_tags=categories)
+    [product] = normalize_products([row]).products
 
     assert product.basis == expected
+
+
+@pytest.mark.parametrize(
+    ("categories", "expected"),
+    [
+        (["en:beverages", "en:instant-beverages"], True),
+        (["en:dried-products-to-be-rehydrated", "en:instant-noodles"], True),
+        (["en:syrups"], True),
+        (["en:cocoa-and-chocolate-powders"], True),
+        (["en:beverages", "en:sodas"], False),
+        (None, False),
+    ],
+)
+def test_marks_products_to_prepare(categories, expected):
+    [product] = normalize_products([off_row(categories_tags=categories)]).products
+
+    assert product.needs_preparation is expected
 
 
 @pytest.mark.parametrize("code", ["12345678", "012345678905", "7751271011003"])

@@ -36,7 +36,10 @@ def make_input(golden_rows=30):
     )
     off = NormalizedProducts(
         products=[Product("7750000000001", "Galleta", "X", "100g", 0.5, None, energy_kcal=440.0,
-                          protein_g=9.0, fat_g=15.0, carbs_total_g=68.0)],  # fmt: skip
+                          protein_g=9.0, fat_g=15.0, carbs_total_g=68.0),
+                  Product("7750000000002", "Gaseosa", "Y", "100ml", 0.5, None),
+                  Product("7750000000003", "Refresco en polvo", "Z", "100g", 0.5, None,
+                          needs_preparation=True)],  # fmt: skip
         excluded=[Excluded("7750000000009", "Raro", "fat_g > 100 g por 100 g (120.0)")],
     )
     return QualityInput(
@@ -66,6 +69,8 @@ def test_lists_counts_coverage_and_findings():
     assert "7750000000009" in report and "fat_g > 100" in report
     assert "SS335" in report  # full dish list
     assert "abc123abc123" in report
+    assert "| por 100 ml (bebidas) | 1 |" in report
+    assert "| para preparar (sin octógonos) | 1 |" in report
 
 
 def test_says_when_the_control_sample_was_skipped():

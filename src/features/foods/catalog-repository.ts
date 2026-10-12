@@ -102,6 +102,7 @@ export async function getCatalogFood(
     quality: row.quality,
     basis: row.basis,
     values: valuesFromRow(row),
+    needsPreparation: false,
     energyKcalMin: row.energy_kcal_min,
     energyKcalMax: row.energy_kcal_max,
     provenance: row.provenance === null ? null : JSON.parse(row.provenance),
