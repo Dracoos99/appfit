@@ -12,7 +12,7 @@ from types import SimpleNamespace
 
 import pytest
 
-from pipeline.paths import ASSETS_DB_DIR, GOLDEN_PATH
+from pipeline.paths import ASSETS_DB_DIR, CURATED_DIR, GOLDEN_PATH
 from pipeline.validate import (
     EXPECTED_DISHES,
     EXPECTED_FOOD_ROWS,
@@ -54,6 +54,24 @@ def test_catalog_has_every_food_and_dish():
     assert (recipes, bases) == (19, 10)
 
 
+
+def test_catalog_completes_with_usda_exactly_the_mapped_foods():
+    with (CURATED_DIR / "usda_map.csv").open(encoding="utf-8", newline="") as file:
+        mapped = {row["source_id"]: int(row["fdc_id"]) for row in csv.DictReader(file)}
+    with closing(connect("catalog.db")) as conn:
+        completed = {
+            source_id: json.loads(values)
+            for source_id, values in conn.execute(
+                "SELECT source_id, json_extract(provenance, '$.completed') FROM foods "
+                "WHERE source = 'tpca' AND json_extract(provenance, '$.completed') IS NOT NULL"
+            )
+        }
+    assert len(mapped) == 289
+    assert set(completed) == set(mapped)
+    for source_id, values in completed.items():
+        assert {value["fdc_id"] for value in values.values()} == {mapped[source_id]}
+
+
 def test_catalog_search_finds_accented_names():
     with closing(connect("catalog.db")) as conn:
         check_search(conn)
@@ -81,9 +99,11 @@ def test_committed_catalog_matches_the_control_sample():
     if not filled:
         pytest.skip("tests/golden_tpca.csv está vacío: falta copiar la muestra de control")
 
-    columns = ", ".join(("source_id", *GOLDEN_COLUMNS))
+    columns = ", ".join(("source_id", *GOLDEN_COLUMNS, "provenance"))
     with closing(connect("catalog.db")) as conn:
         cursor = conn.execute(f"SELECT {columns} FROM foods")
         names = [d[0] for d in cursor.description]
-        foods = [SimpleNamespace(**dict(zip(names, row))) for row in cursor]
+        rows = [dict(zip(names, row)) for row in cursor]
+    # provenance says which values came from USDA, and those are not in the TPCA sample.
+    foods = [SimpleNamespace(**{**row, "provenance": json.loads(row["provenance"] or "null")}) for row in rows]
     check_golden(GOLDEN_PATH, foods)
