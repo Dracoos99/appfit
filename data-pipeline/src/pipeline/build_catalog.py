@@ -64,7 +64,8 @@ def run(refresh: bool = False, skip_golden: bool = False) -> None:
     tpca_ids = {food.source_id for food in foods + dishes.foods}
 
     # Phase 6: sugars, saturated fat and fiber from USDA, only where usda_map.csv says so.
-    usda_map = load_usda_map(CURATED_DIR / "usda_map.csv", tpca_ids)
+    # Only TPCA foods: a group S dish is a mix of foods, not something USDA can describe.
+    usda_map = load_usda_map(CURATED_DIR / "usda_map.csv", {food.source_id for food in foods})
     if usda_map:
         foods = apply_usda(foods, usda_map, read_sr_legacy(fetch_sr_legacy(fetcher, RAW_DIR)))
 

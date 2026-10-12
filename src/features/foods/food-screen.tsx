@@ -1,6 +1,6 @@
 import { useLiveQuery } from 'drizzle-orm/expo-sqlite';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { useEffect, useMemo, useState } from 'react';
+import { useFocusEffect, useLocalSearchParams, useRouter } from 'expo-router';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { StyleSheet, View } from 'react-native';
 
@@ -83,6 +83,12 @@ export function FoodScreen() {
     [ref],
   );
 
+  // Read again each time the screen comes back to the front: a recipe edited on top of it
+  // shows its new values. The amount is set only on the first read.
+  const [reads, setReads] = useState(0);
+  useFocusEffect(useCallback(() => setReads((count) => count + 1), []));
+  const amountSet = useRef(false);
+
   useEffect(() => {
     if (ref === null) return;
     let cancelled = false;
@@ -92,18 +98,21 @@ export function FoodScreen() {
         setLoaded({ status: 'missing' });
         return;
       }
-      const amount = initialAmount({
-        lastAmount: lastAmount(userDb, ref),
-        defaultServingGrams: food.servings.find((serving) => serving.isDefault)?.grams ?? null,
-        labelServing: food.servingAmount,
-      });
-      setText(String(amount));
+      if (!amountSet.current) {
+        amountSet.current = true;
+        const amount = initialAmount({
+          lastAmount: lastAmount(userDb, ref),
+          defaultServingGrams: food.servings.find((serving) => serving.isDefault)?.grams ?? null,
+          labelServing: food.servingAmount,
+        });
+        setText(String(amount));
+      }
       setLoaded({ status: 'ready', food });
     });
     return () => {
       cancelled = true;
     };
-  }, [ref, catalog, off]);
+  }, [ref, catalog, off, reads]);
 
   if (ref === null || loaded.status === 'missing') {
     return (
@@ -196,7 +205,8 @@ export function FoodScreen() {
         text={text}
         onChangeText={setText}
         amount={typed}
-        servings={allServings}
+        // Servings are raw amounts: weighing cooked, only the plain shortcuts apply.
+        servings={cookedMethod === null ? allServings : []}
       />
       {food.cookingFactors.length > 0 ? (
         <View style={styles.cooked}>

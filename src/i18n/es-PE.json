@@ -581,7 +581,10 @@
     "table_favorites": "Favoritos",
     "table_day_status": "Días marcados",
     "table_off_cache": "Productos de Open Food Facts guardados",
-    "table_water_log": "Tomas de agua"
+    "table_water_log": "Tomas de agua",
+    "table_recipes": "Recetas propias",
+    "table_recipe_items": "Ingredientes de tus recetas",
+    "table_saved_servings": "Porciones guardadas"
   },
   "csv": {
     "date": "Fecha",

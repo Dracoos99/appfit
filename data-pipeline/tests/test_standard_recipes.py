@@ -73,3 +73,19 @@ def test_rejects_an_ingredient_per_100_ml():
     milk = food("J1", basis="100ml", energy_kcal=60.0)
     with pytest.raises(ValueError, match="J1"):
         build_dishes([DISH], [DishItem("dish-arroz-con-pollo", "J1", 200.0, "src")], [milk])
+
+
+def test_a_recipe_notes_the_values_its_ingredients_got_from_usda():
+    usda = {"source": "USDA FoodData Central, SR Legacy", "fdc_id": 168880}
+    rice = food("A12", energy_kcal=358.0, fiber_g=1.3, provenance={"completed": {"fiber_g": usda}})
+    chicken = food("G3", energy_kcal=120.0, fiber_g=0.0)
+    [dish], _items, _servings = build_dishes([DISH], ITEMS, [rice, chicken])
+
+    assert dish.provenance["completed"] == {
+        "fiber_g": {"source": "USDA FoodData Central, SR Legacy", "ingredients": ["A12"]}
+    }
+
+
+def test_a_recipe_without_usda_values_has_no_note():
+    [dish], _items, _servings = build_dishes([DISH], ITEMS, [RICE, CHICKEN])
+    assert "completed" not in dish.provenance

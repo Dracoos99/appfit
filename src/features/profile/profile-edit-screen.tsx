@@ -20,7 +20,7 @@ import {
 } from '@/db/user-repository';
 
 import { ActivityChoice, PersonalDataFields } from './form-sections';
-import { buildGoal, configFromGoal } from './goal-builder';
+import { buildGoal, configFromGoal, keptTdee } from './goal-builder';
 import { makePersonalDataSchema, type PersonalData, type PersonalDataForm } from './profile-form';
 
 /** Edit personal data. Saving recalculates the goal with them, as a new history row. */
@@ -69,11 +69,13 @@ export function ProfileEditScreen() {
       addWeight(userDb, appEnv, { date: today, weightKg: data.weightKg });
     }
     const current = configFromGoal(initial.goal);
+    // New personal data keep an accepted adaptive expenditure (F7-4).
     const rebuilt = buildGoal(
       { ...data, activityLevel: activity },
       current.goal,
       current.macros,
       today,
+      keptTdee(initial.goal),
     );
     if (rebuilt.status === 'ok') {
       addGoal(userDb, appEnv, rebuilt.data);

@@ -17,7 +17,7 @@ import { addGoal, getCurrentGoal, getLatestWeight, getProfile } from '@/db/user-
 import { formatKcal, formatNumber } from '@/i18n/format';
 import { space } from '@/theme';
 
-import { buildGoal, configFromGoal, type MacroConfig } from './goal-builder';
+import { buildGoal, configFromGoal, keptTdee, type MacroConfig } from './goal-builder';
 import { MacroStats } from './goal-display';
 import { viewFromBuilt } from './goal-view';
 import { parseDecimal } from './profile-form';
@@ -76,7 +76,10 @@ export function MacrosScreen() {
               carbsG: read('carbsG') as number,
             };
 
-  const built = config ? buildGoal(profile, configFromGoal(goal).goal, config, today) : null;
+  // Changing the macros keeps the goal's expenditure, adaptive or not (F7-4).
+  const built = config
+    ? buildGoal(profile, configFromGoal(goal).goal, config, today, keptTdee(goal))
+    : null;
   const target = built && built.status !== 'blocked' ? built.result.targetKcal : goal.targetKcal;
   const field = (key: keyof typeof texts, label: string, unit: string) => (
     <TextField

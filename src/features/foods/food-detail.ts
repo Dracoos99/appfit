@@ -25,7 +25,8 @@ export type FoodDetail = FoodSnapshot & {
     servings?: number;
     final_cooked_grams?: number;
     /** Nutrients completed from USDA (phase 6), with the FoodData Central id. */
-    completed?: Record<string, { source: string; fdc_id: number }>;
+    /** A recipe notes the ingredients that brought the value instead of an fdc_id. */
+    completed?: Record<string, { source: string; fdc_id?: number; ingredients?: string[] }>;
   } | null;
   servings: Serving[];
   /** TAFERA table II (phase 6): raw grams = cooked grams × factor, per cooking method. */

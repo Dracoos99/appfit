@@ -155,6 +155,11 @@ export function RecipeScreen() {
       return;
     }
     const id = saveRecipe(userDb, appEnv, { ...result.data, id: editingId });
+    if (editingId !== undefined) {
+      // Back to the recipe's detail below, which reads it again when it is in front.
+      router.back();
+      return;
+    }
     router.replace({ pathname: '/food', params: { origin: 'recipe', key: id, date, meal } });
   }
 

@@ -106,3 +106,11 @@ export function configFromGoal(goal: Goal): { goal: GoalInput; macros: MacroConf
         : { mode: 'auto', proteinGPerKg: goal.proteinGPerKg };
   return { goal: { type: goal.goalType, ratePct: goal.ratePct }, macros };
 }
+
+/**
+ * The expenditure an edited goal keeps: an accepted adaptive TDEE (phase 7) stays when the
+ * macros, the goal or the personal data change; only a new adaptive proposal replaces it.
+ */
+export function keptTdee(goal: Pick<Goal, 'tdee' | 'tdeeSource'>): { tdee?: number } {
+  return goal.tdeeSource === 'adaptive' ? { tdee: goal.tdee } : {};
+}

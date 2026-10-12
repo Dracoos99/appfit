@@ -19,7 +19,7 @@ import {
 } from '@/db/user-repository';
 
 import { GoalChoice } from './form-sections';
-import { buildGoal, configFromGoal } from './goal-builder';
+import { buildGoal, configFromGoal, keptTdee } from './goal-builder';
 import { GoalBlocked, GoalExplanation, GoalHero, MacroStats } from './goal-display';
 import { viewFromBuilt } from './goal-view';
 import { parseDecimal } from './profile-form';
@@ -58,7 +58,14 @@ export function GoalEditScreen() {
     activityLevel: initial.profile.activityLevel,
     weightKg: weightValid ? weightKg : initial.weight.weightKg,
   };
-  const built = buildGoal(profile, goal, current.macros, today);
+  // A new goal type or rate keeps an accepted adaptive expenditure (F7-4).
+  const built = buildGoal(
+    profile,
+    goal,
+    current.macros,
+    today,
+    initial.goal ? keptTdee(initial.goal) : {},
+  );
   const view = built.status === 'ok' ? viewFromBuilt(built, profile) : null;
 
   function save() {

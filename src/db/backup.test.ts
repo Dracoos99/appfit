@@ -105,3 +105,12 @@ describe('deleteAllRows', () => {
     expect(query.sql.toLowerCase()).toContain('where');
   });
 });
+
+describe('restore labels', () => {
+  it('has a label in es-PE.json for every table of user.db', () => {
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const restore = require('@/i18n/es-PE.json').restore as Record<string, string>;
+    const missing = Object.keys(USER_TABLES).filter((name) => !restore[`table_${name}`]);
+    expect(missing).toEqual([]);
+  });
+});

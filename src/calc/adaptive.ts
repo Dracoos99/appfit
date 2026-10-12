@@ -119,15 +119,9 @@ export function adaptiveTdee(input: AdaptiveInput): AdaptiveResult {
   };
   const reasons: InsufficientReason[] = [];
   if (elapsedDays < ADAPTIVE.minDays) reasons.push('few_days');
-  if (elapsedDays === 0 || usable.length < ADAPTIVE.minCompleteShare * (elapsedDays + 1)) {
-    reasons.push('few_complete_days');
-  }
-  if (
-    elapsedDays === 0 ||
-    weighings < Math.ceil((ADAPTIVE.minWeighingsPerWeek * elapsedDays) / 7)
-  ) {
-    reasons.push('few_weighings');
-  }
+  // The same minimums the screen shows: with fewer than 21 days, counted over 21.
+  if (usable.length < counts.requiredUsableDays) reasons.push('few_complete_days');
+  if (weighings < counts.requiredWeighings) reasons.push('few_weighings');
   if (reasons.length > 0 || !first || !last) {
     return { status: 'insufficient', reasons, ...counts };
   }

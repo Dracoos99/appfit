@@ -1,7 +1,7 @@
 import type { ProfileInput } from '@/calc';
 import type { Goal } from '@/db/user-repository';
 
-import { buildGoal, configFromGoal } from './goal-builder';
+import { buildGoal, configFromGoal, keptTdee } from './goal-builder';
 
 const TODAY = '2026-10-11';
 const CASE_A: ProfileInput = {
@@ -138,5 +138,12 @@ describe('configFromGoal', () => {
       goal: { type: 'surplus', ratePct: 0.25 },
       macros: { mode: 'auto', proteinGPerKg: 2.2 },
     });
+  });
+});
+
+describe('keptTdee', () => {
+  it('keeps an accepted adaptive expenditure and nothing from the formula', () => {
+    expect(keptTdee({ tdee: 2630, tdeeSource: 'adaptive' })).toEqual({ tdee: 2630 });
+    expect(keptTdee({ tdee: 2400, tdeeSource: 'formula' })).toEqual({});
   });
 });

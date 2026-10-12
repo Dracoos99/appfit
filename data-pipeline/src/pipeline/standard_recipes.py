@@ -7,6 +7,7 @@ in the recipe, as in the app's own recipes (decision F6-1).
 
 from pipeline.curated import Dish, DishItem, Serving
 from pipeline.records import NUTRITION_COLUMNS, Food
+from pipeline.usda import USDA_SOURCE
 
 RECIPE_VERSION = "Recetas estándar de AppFit"
 
@@ -22,6 +23,8 @@ def build_dishes(
     for dish in dishes:
         ingredients = [item for item in items if item.dish_id == dish.dish_id]
         values = {}
+        # A value an ingredient got from USDA (phase 6) is noted in the recipe too.
+        completed: dict[str, dict] = {}
         for column in NUTRITION_COLUMNS:
             total = 0.0
             for item in ingredients:
@@ -37,6 +40,13 @@ def build_dishes(
                     break
                 total += value * item.grams_raw / 100
             values[column] = None if total is None else total * 100 / dish.final_cooked_grams
+            from_usda = [
+                item.ingredient_source_id
+                for item in ingredients
+                if column in ((by_id[item.ingredient_source_id].provenance or {}).get("completed") or {})
+            ]
+            if values[column] is not None and from_usda:
+                completed[column] = {"source": USDA_SOURCE, "ingredients": from_usda}
         recipes.append(
             Food(
                 source="curated",
@@ -52,6 +62,7 @@ def build_dishes(
                     "recipe_source": dish.source,
                     "servings": dish.servings,
                     "final_cooked_grams": dish.final_cooked_grams,
+                    **({"completed": completed} if completed else {}),
                 },
                 **values,
             )

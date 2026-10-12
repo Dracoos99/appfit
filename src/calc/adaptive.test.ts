@@ -112,6 +112,25 @@ describe('adaptiveTdee', () => {
     });
   });
 
+  it('judges a short window by the minimums it shows, counted over 21 days', () => {
+    const base = input();
+    // 10 elapsed days, all complete and weighed every other day: enough for 10 days, not 21.
+    const result = adaptiveTdee({
+      ...base,
+      trend: base.trend.slice(-11),
+      // Weighings every other day from day 20: 5 in the window, and 21 days need 6.
+      weighingDates: base.weighingDates.filter((d) => d >= base.trend[19].date),
+    });
+    expect(result).toMatchObject({
+      status: 'insufficient',
+      reasons: ['few_days', 'few_complete_days', 'few_weighings'],
+      usableDays: 11,
+      requiredUsableDays: 18,
+      weighings: 5,
+      requiredWeighings: 6,
+    });
+  });
+
   it('lists every reason that is missing, and estimates nothing without weighings', () => {
     expect(adaptiveTdee({ ...input(), trend: [], weighingDates: [], days: [] })).toMatchObject({
       status: 'insufficient',
