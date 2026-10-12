@@ -142,7 +142,7 @@ Cómo se cubren los criterios:
 - Corregir el catálogo: `src/features/diary/catalog-correction.test.ts` cambia la fila de una copia real de `catalog.db` y el registro guardado no cambia.
 - Grupo S: `food-parts.test.tsx` y `food-row.test.tsx` comprueban la etiqueta y el rango.
 
-**Estado**: implementada, pendiente de las pruebas en el teléfono.
+**Estado**: cerrada el 11 de octubre de 2026, etiqueta `fase-3`, por decisión del dueño sin las pruebas en el teléfono. Se harán junto con las de las fases 4 y 5, con los pasos de `desarrollo.md`. Las pruebas automáticas, el linter, los tipos, `expo export` y `expo-doctor` pasaron.
 
 ## Fase 4 · Código de barras y productos
 
